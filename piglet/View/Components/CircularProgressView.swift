@@ -11,7 +11,7 @@ struct CircularProgressView: View {
     var primary: PiggyBank
     var size: Double
     var isEdit: Bool
-    @Binding var draft: PiggyBankDraft
+    @Binding var icon: String
     @Binding var showIcons: Bool
     var progress: Double {
         primary.progress ?? 0
@@ -37,7 +37,7 @@ struct CircularProgressView: View {
             Button(action:{
                 if isEdit { withAnimation { showIcons.toggle() } }
             }, label: {
-                Image(systemName: draft.icon)
+                Image(systemName: icon)
                     .font(.largeTitle)
                     .foregroundColor(isEdit ? Color.primary : Color.gray)
             })

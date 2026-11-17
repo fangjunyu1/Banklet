@@ -164,14 +164,6 @@ struct HomeView: View {
             HomeDeleteSheet(item: $selectedDeleteItem)
                 .presentationDetents([.height(300), .height(350)])
         }
-        // 检查存钱罐的定期存款逻辑
-        .onChange(of: scenePhase) { _, newValue in
-            // 如果应用为活跃状态
-            if newValue == .active {
-                print("检查定期存款逻辑")
-                SavingsScheduler.processAutoDeposits(context: context, piggyBank: allPiggyBank)
-            }
-        }
     }
     
     // 存款概览

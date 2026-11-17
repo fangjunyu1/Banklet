@@ -296,7 +296,6 @@
 		1DC5248E2ECD913200E48964 /* ActivityCompleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC5248D2ECD913100E48964 /* ActivityCompleteView.swift */; };
 		1DC524902ECDCDF000E48964 /* HomeActivityViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC5248F2ECDCDEF00E48964 /* HomeActivityViewModel.swift */; };
 		1DC524922ECDDC7600E48964 /* CreateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC524912ECDDC6D00E48964 /* CreateView.swift */; };
-		1DC524952ECDDFBF00E48964 /* CreateViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC524942ECDDFB900E48964 /* CreateViewModel.swift */; };
 		1DC55DBF2D40BE16008A8D5A /* SpacedContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC55DBE2D40BE16008A8D5A /* SpacedContainer.swift */; };
 		1DCAA82D2EDFC4DF00460337 /* ClockHandRotationKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1DCAA82C2EDFC4DF00460337 /* ClockHandRotationKit */; };
 		1DCB0C552D3759D00037153C /* GeneralView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DCB0C542D3759D00037153C /* GeneralView.swift */; };
@@ -674,7 +673,6 @@
 		1DC5248D2ECD913100E48964 /* ActivityCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityCompleteView.swift; sourceTree = "<group>"; };
 		1DC5248F2ECDCDEF00E48964 /* HomeActivityViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeActivityViewModel.swift; sourceTree = "<group>"; };
 		1DC524912ECDDC6D00E48964 /* CreateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateView.swift; sourceTree = "<group>"; };
-		1DC524942ECDDFB900E48964 /* CreateViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateViewModel.swift; sourceTree = "<group>"; };
 		1DC55DBE2D40BE16008A8D5A /* SpacedContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpacedContainer.swift; sourceTree = "<group>"; };
 		1DC6C8252C0B5D4E008A6C92 /* piglet.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = piglet.entitlements; sourceTree = "<group>"; };
 		1DCB0C542D3759D00037153C /* GeneralView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralView.swift; sourceTree = "<group>"; };
@@ -1177,9 +1175,8 @@
 				1D45CAE42FCFCA7100BA028B /* AvatarImage.swift */,
 				1D45CADE2FCFC39200BA028B /* ImagePickerViewController.swift */,
 				1D42C27E2ED9890A007A890A /* IdleTimerManager.swift */,
-				1D7728442ED08D880046B35B /* HomeViewModel.swift */,
 				1D7728402ED06DEE0046B35B /* TradeViewModel.swift */,
-				1DC524942ECDDFB900E48964 /* CreateViewModel.swift */,
+				1D7728442ED08D880046B35B /* HomeViewModel.swift */,
 				1DC5248F2ECDCDEF00E48964 /* HomeActivityViewModel.swift */,
 				1D8C38652ECC14FF00F7CAD5 /* ActiveViewModel.swift */,
 			);
@@ -1664,7 +1661,6 @@
 				1D3E13D72D49ADCC00747D20 /* AnimationView.swift in Sources */,
 				1D45CAE32FCFC66A00BA028B /* iCloudFileManager.swift in Sources */,
 				1DC5248E2ECD913200E48964 /* ActivityCompleteView.swift in Sources */,
-				1DC524952ECDDFBF00E48964 /* CreateViewModel.swift in Sources */,
 				1DE765B92D36718C00A55D36 /* HomeMoreInformationView.swift in Sources */,
 				1DD14EE42EC06B0600325DF7 /* BackgroundImgView.swift in Sources */,
 				1D5FE1AA2EE0102500E14155 /* HomePrimaryBankButtonView.swift in Sources */,
@@ -2069,7 +2065,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/piglet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 63;
+				CURRENT_PROJECT_VERSION = 64;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -2121,7 +2117,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/pigletRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 63;
+				CURRENT_PROJECT_VERSION = 64;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;

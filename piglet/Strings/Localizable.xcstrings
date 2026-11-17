@@ -4,6 +4,18 @@
     "%lld" : {
 
     },
+    "%lld Day" : {
+      "comment" : "某某日",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 日"
+          }
+        }
+      }
+    },
     "A lifetime membership is a one-time purchase that is valid indefinitely and requires no renewal." : {
       "comment" : "永久会员一次购买，永久有效，无需续费。",
       "extractionState" : "manual",
@@ -34969,6 +34981,18 @@
         }
       }
     },
+    "Expiration" : {
+      "comment" : "截止日期",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "截止日期"
+          }
+        }
+      }
+    },
     "Expiration date" : {
       "comment" : "截止日期",
       "extractionState" : "manual",
@@ -60701,6 +60725,18 @@
         }
       }
     },
+    "Per Deposit" : {
+      "comment" : "每次存入（短UI标题）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次存入"
+          }
+        }
+      }
+    },
     "Permanently valid" : {
       "comment" : "永久有效:暂不用",
       "extractionState" : "manual",
@@ -69185,6 +69221,18 @@
         }
       }
     },
+    "Recurring" : {
+      "comment" : "定期存款（短UI标题）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "定期存款"
+          }
+        }
+      }
+    },
     "Regular" : {
       "comment" : "定期",
       "extractionState" : "manual",
@@ -76187,6 +76235,18 @@
         }
       }
     },
+    "Select" : {
+      "comment" : "选择",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择"
+          }
+        }
+      }
+    },
     "Select a specific deadline." : {
       "comment" : "选取具体的截止日期。",
       "extractionState" : "manual",
@@ -78745,6 +78805,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定存錢筒名稱"
+          }
+        }
+      }
+    },
+    "Set the recurring deposit schedule." : {
+      "comment" : "设置定期存款计划。",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置定期存款计划。"
           }
         }
       }
@@ -82423,6 +82495,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "创建成功"
+          }
+        }
+      }
+    },
+    "Target" : {
+      "comment" : "目标金额（短UI标题）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目标金额"
           }
         }
       }

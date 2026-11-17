@@ -27,7 +27,7 @@ struct HomeMoreInformationView: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 20) {
-                CircularProgressView(primary: primary, size: 100,isEdit: isEdit, draft: $draft,showIcons: $showIcons)
+//                CircularProgressView(primary: primary, size: 100,isEdit: isEdit, draft: $draft,showIcons: $showIcons)
                 HomeMoreInfomationNameView(name: "Name",number: .string($draft.name,$isFocused),isEdit:isEdit)
                 // 存钱罐图标列表
                 HomeMoreInformationIconList(showIcons: showIcons,draft: $draft)
@@ -75,12 +75,12 @@ struct HomeMoreInformationView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: {
                     if isEdit {
-                        draft.nextDepositDate =  SavingsScheduler.nearestFutureDailyTime(draft:draft)
+//                        draft.nextDepositDate =  SavingsScheduler.nearestFutureDailyTime(draft:draft)
                         draft.apply(to: primary, context: context)
                     } else {
-                        draft.nextDepositDate =
-                        SavingsScheduler.nearestFutureDailyTime(
-                            draft: draft)
+//                        draft.nextDepositDate =
+//                        SavingsScheduler.nearestFutureDailyTime(
+//                            draft: draft)
                     }
                     withAnimation {
                         isEdit.toggle()
