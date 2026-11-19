@@ -74,14 +74,15 @@ struct HomeMoreInformationView: View {
             // 编辑视图
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: {
-                    if isEdit {
+                    // 每次修改存钱罐时，都需要重新计算定期存款时间
+//                    if isEdit {
 //                        draft.nextDepositDate =  SavingsScheduler.nearestFutureDailyTime(draft:draft)
-                        draft.apply(to: primary, context: context)
-                    } else {
+//                        draft.apply(to: primary, context: context)
+//                    } else {
 //                        draft.nextDepositDate =
 //                        SavingsScheduler.nearestFutureDailyTime(
 //                            draft: draft)
-                    }
+//                    }
                     withAnimation {
                         isEdit.toggle()
                         showIcons = false

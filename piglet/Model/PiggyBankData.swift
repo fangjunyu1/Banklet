@@ -30,15 +30,4 @@ extension PiggyBankData {
     var getImg: String {
         IconList.getTextureName(name: icon)
     }
-    
-    // 初始定期存款时间
-    var nextDepositDate: Date {
-//        SavingsScheduler.calculateNextDate(
-//            type: fixedDepositType,
-//            lastDate: fixedDepositTime,
-//            weekday: fixedDepositWeekday,
-//            day: fixedDepositDay
-//        )
-        return Date()
-    }
 }

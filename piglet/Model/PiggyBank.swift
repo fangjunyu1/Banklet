@@ -123,7 +123,7 @@ extension PiggyBank {
         if dataVersion >= 2 {
             return nil
         }
-
+        
         return initialAmount
     }
     
@@ -132,7 +132,7 @@ extension PiggyBank {
         if dataVersion >= 2 {
             return optionalTargetAmount
         }
-
+        
         return targetAmount
     }
     
@@ -143,15 +143,22 @@ extension PiggyBank {
         }
         
         return Currency.currencySymbol
-                + " "
-                + effectiveTargetAmount.formattedWithTwoDecimalPlaces()
+        + " "
+        + effectiveTargetAmount.formattedWithTwoDecimalPlaces()
+    }
+    
+    // 定期存款金额（字符串），示例： $100.0
+    var fixedDepositAmountText: String {  // 目标金额的String文本
+        return Currency.currencySymbol
+        + " "
+        + fixedDepositAmount.formattedWithTwoDecimalPlaces()
     }
     
     // 距离目标还差
-//    var difference: Double {
-//        let differenceNum = targetAmount - amount
-//        return max(targetAmount - amount, 0)
-//    }
+    //    var difference: Double {
+    //        let differenceNum = targetAmount - amount
+    //        return max(targetAmount - amount, 0)
+    //    }
     
     
     // 获取贴纸图片
@@ -164,6 +171,72 @@ extension PiggyBank {
         isPinned ? 1 : 0
     }
     
+}
+
+// MARK: 计算下一次定期存款时间
+extension PiggyBank {
+    
+    // 计算下一次自动存款时间
+    func calculateNextDepositDate(
+        after date: Date = Date()
+    ) -> Date? {
+        
+        let calendar = Calendar.current
+        
+        var components = DateComponents()
+
+        if let fixedDepositType = FixedDepositEnum(rawValue: fixedDepositType) {
+            
+            switch fixedDepositType {
+                
+            case .Daily:
+                let timeComponents = calendar.dateComponents(
+                    [.hour, .minute],
+                    from: fixedDepositTime
+                )
+                
+                components.hour = timeComponents.hour
+                components.minute = timeComponents.minute
+                
+            case .Weekly:
+                components.weekday = fixedDepositWeekday
+                
+                // 每周固定在 9:00 存款
+                components.hour = 9
+                components.minute = 0
+                
+            case .Monthly:
+                components.day = fixedDepositDay
+                
+                // 每月固定在 9:00 存款
+                components.hour = 9
+                components.minute = 0
+                
+            case .Yearly:
+                let timeComponents = calendar.dateComponents(
+                    [.month, .day],
+                    from: fixedDepositTime
+                )
+                
+                components.month = timeComponents.month
+                components.day = timeComponents.day
+                components.hour = 9
+                components.minute = 0
+            }
+            
+            components.second = 0
+        } else {
+            print("当前定期存款类型有误，无法完成初始化")
+        }
+        
+        return calendar.nextDate(
+            after: date,
+            matching: components,
+            matchingPolicy: .previousTimePreservingSmallerComponents,
+            repeatedTimePolicy: .first,
+            direction: .forward
+        )
+    }
 }
 
 // MARK: PiggyBank 静态预览数据
@@ -198,9 +271,9 @@ extension PiggyBank {
     
     
     static var PiggyBanks: [PiggyBank] {
-
+        
         let now = Date()
-
+        
         // 1. 奔驰车
         let piggyBank1 = PiggyBank(
             name: "奔驰车",
@@ -210,7 +283,7 @@ extension PiggyBank {
             optionalExpirationDate: now.addingTimeInterval(86400 * 365),
             isFixedDeposit: false
         )
-
+        
         // 2. iPhone 15 Pro Max
         let piggyBank2 = PiggyBank(
             name: "iPhone 15 Pro Max",
@@ -219,7 +292,7 @@ extension PiggyBank {
             creationDate: now.addingTimeInterval(-86400 * 120),
             optionalExpirationDate: now.addingTimeInterval(86400 * 60)
         )
-
+        
         // 3. 新房子
         let piggyBank3 = PiggyBank(
             name: "新房子",
@@ -228,7 +301,7 @@ extension PiggyBank {
             creationDate: now.addingTimeInterval(-86400 * 300),
             optionalExpirationDate: now.addingTimeInterval(86400 * 730)
         )
-
+        
         // 4. 大疆无人机
         let piggyBank4 = PiggyBank(
             name: "大疆",
@@ -236,7 +309,7 @@ extension PiggyBank {
             optionalTargetAmount: 6_000,
             creationDate: now.addingTimeInterval(-86400 * 90)
         )
-
+        
         // 5. Action 4
         let piggyBank5 = PiggyBank(
             name: "Action 4",
@@ -244,7 +317,7 @@ extension PiggyBank {
             optionalTargetAmount: 2_500,
             creationDate: now.addingTimeInterval(-86400 * 60)
         )
-
+        
         // 6. 未来初音
         let piggyBank6 = PiggyBank(
             name: "未来初音",
@@ -252,7 +325,7 @@ extension PiggyBank {
             optionalTargetAmount: 3_000,
             creationDate: now.addingTimeInterval(-86400 * 45)
         )
-
+        
         // 7. 游艇
         let piggyBank7 = PiggyBank(
             name: "游艇",
@@ -260,7 +333,7 @@ extension PiggyBank {
             optionalTargetAmount: 1_000_000,
             creationDate: now.addingTimeInterval(-86400 * 200)
         )
-
+        
         // 8. 天鹅洗衣机
         let piggyBank8 = PiggyBank(
             name: "天鹅洗衣机",
@@ -268,7 +341,7 @@ extension PiggyBank {
             optionalTargetAmount: 3_500,
             creationDate: now.addingTimeInterval(-86400 * 30)
         )
-
+        
         // 9. 奔驰房车
         let piggyBank9 = PiggyBank(
             name: "奔驰房车",
@@ -276,7 +349,7 @@ extension PiggyBank {
             optionalTargetAmount: 300_000,
             creationDate: now.addingTimeInterval(-86400 * 150)
         )
-
+        
         // 10. 捷安特
         let piggyBank10 = PiggyBank(
             name: "捷安特",
@@ -284,7 +357,7 @@ extension PiggyBank {
             optionalTargetAmount: 8_000,
             creationDate: now.addingTimeInterval(-86400 * 80)
         )
-
+        
         // 11. 新房
         let piggyBank11 = PiggyBank(
             name: "新房",
@@ -292,7 +365,7 @@ extension PiggyBank {
             optionalTargetAmount: 1_500_000,
             creationDate: now.addingTimeInterval(-86400 * 250)
         )
-
+        
         // 12. 爬山
         let piggyBank12 = PiggyBank(
             name: "爬山",
@@ -300,7 +373,7 @@ extension PiggyBank {
             optionalTargetAmount: 5_000,
             creationDate: now.addingTimeInterval(-86400 * 20)
         )
-
+        
         // 13. 边牧
         let piggyBank13 = PiggyBank(
             name: "边牧",
@@ -308,7 +381,7 @@ extension PiggyBank {
             optionalTargetAmount: 8_000,
             creationDate: now.addingTimeInterval(-86400 * 100)
         )
-
+        
         return [
             piggyBank1,
             piggyBank2,

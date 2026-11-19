@@ -51,6 +51,26 @@ struct Title3Modifier: ViewModifier {
     }
 }
 
+// 灰色详细信息内容文字
+struct TitleInfoModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.subheadline)
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            .frame(width: 80, alignment: .leading)
+    }
+}
+
+// 灰色详细信息内容文字
+struct FootInfoModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.footnote)
+            .foregroundStyle(.gray)
+    }
+}
+
 // 灰色注释文字
 struct FootNoteModifier: ViewModifier {
     func body(content: Content) -> some View {

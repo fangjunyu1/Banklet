@@ -13,6 +13,8 @@ struct CreateView: View {
     @Environment(\.modelContext) var context
     // 临时创建存钱罐保存的数据
     @State private var piggyBank = PiggyBankData()
+    // 创建成功后保存的存钱罐
+    @State private var createdPiggyBank: PiggyBank?
     // 是否完成
     @State private var isCompleted = false
     
@@ -26,7 +28,7 @@ struct CreateView: View {
     @FocusState private var isFixedFocus: Bool
     
     // 创建存钱罐
-    func createPiggyBank() {
+    func createPiggyBank() -> Bool {
         // 检查存钱罐未命名的场景
         let name = piggyBank.name.isEmpty ? "PiggyBank" : piggyBank.name
         // 创建存钱罐
@@ -39,16 +41,29 @@ struct CreateView: View {
             isFixedDeposit: piggyBank.isFixedDeposit,
             fixedDepositType: piggyBank.fixedDepositType,
             fixedDepositAmount: piggyBank.fixedDepositAmount ?? 0,
-            nextDepositDate: piggyBank.nextDepositDate,
+            nextDepositDate: Date(),
             fixedDepositWeekday: piggyBank.fixedDepositWeekday,
             fixedDepositDay: piggyBank.fixedDepositDay,
             fixedDepositTime: piggyBank.fixedDepositTime,
         )
+        // 如果启用了定期存款，计算首次存款时间
+        if newPiggyBank.isFixedDeposit {
+            guard let nextDate = newPiggyBank.calculateNextDepositDate() else {
+                return false
+            }
+
+            newPiggyBank.nextDepositDate = nextDate
+        }
         context.insert(newPiggyBank)
         do {
             try context.save()
+            
+            // 保存成功后，记录创建的存钱罐
+            createdPiggyBank = newPiggyBank
+            return true
         } catch {
             print("Fetch failed:", error)
+            return false
         }
     }
     
@@ -75,14 +90,15 @@ struct CreateView: View {
                         createExpirationView
                     }  else {
                         // 创建完成，返回存钱罐字段
-                        
+                        createInfoView
                     }
                 }
+                .frame(maxWidth: 500)
                 
                 // 存钱罐按钮
                 createButtonView
                 
-                Spacer()
+                Color.clear.frame(height: 100)
             }
             .padding(.horizontal,40)
             .padding(.top,30)
@@ -109,9 +125,9 @@ struct CreateView: View {
             NavigationStack {
                 VStack {
                     Spacer()
-
+                    
                     pickerContent(for: picker)
-
+                    
                     Spacer()
                 }
                 .navigationTitle("Select")
@@ -138,9 +154,6 @@ struct CreateView: View {
                     }
                 }
             }
-        }
-        .safeAreaInset(edge: .bottom) {
-            Color.clear.frame(height: 100)
         }
     }
     
@@ -186,10 +199,7 @@ struct CreateView: View {
         return VStack {
             HStack(spacing: 15) {
                 Text("Name")
-                    .font(.subheadline)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                    .frame(width: 60, alignment: .leading)
+                    .modifier(TitleInfoModifier())
                 TextField("Set the name of the piggy bank", text: $piggyBank.name)
                     .frame(height: 22)
                     .font(.subheadline)
@@ -219,10 +229,7 @@ struct CreateView: View {
         VStack {
             HStack(spacing: 15) {
                 Text("Target")
-                    .font(.subheadline)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                    .frame(width: 60, alignment: .leading)
+                    .modifier(TitleInfoModifier())
                 TextField(value: $piggyBank.optionalTargetAmount, format: .number) {
                     Text(verbatim: "0")
                 }
@@ -238,28 +245,64 @@ struct CreateView: View {
         }
     }
     
-    // MARK: 定期存款
-    private var createRegularView: some View {
+    // MARK: 根据存入类型返回存入时间字符串
+    private func ReturnsStoredTimed(
+        type: FixedDepositEnum,
+        time: Date,
+        weekday: Int,
+        day: Int
+    ) -> String {
         
         // 计算星期名称
-        func weekdayName(_ weekday: Int) -> String {
-            let symbols = Calendar.current.weekdaySymbols
-
-            guard (1...7).contains(weekday) else {
-                return ""
-            }
-
-            return symbols[weekday - 1]
+        let symbols = Calendar.current.weekdaySymbols
+        var weekdayString: String = ""
+        if (1...7).contains(weekday) {
+            weekdayString = symbols[weekday - 1]
+        } else {
+            weekdayString = ""
         }
+        
+        let timeString = switch type {
+        case .Daily:
+            time.formatted(
+                date: .omitted,
+                time: .shortened
+            )
+        case .Weekly:
+            weekdayString
+        case .Monthly:
+            String(localized: "\(day) Day")
+        case .Yearly:
+            time.formatted(
+                date: .abbreviated,
+                time: .omitted
+            )
+        }
+        
+        return timeString
+    }
+    
+    // 计算定期存款类型返回的 Picker 选项
+    private func calculateActivePicker(type: FixedDepositEnum) -> CreatePickerType {
+        switch type {
+        case .Daily:
+                .dailyTime
+        case .Weekly:
+                .weekly
+        case .Monthly:
+                .monthly
+        case .Yearly:
+                .yearly
+        }
+    }
+    // MARK: 定期存款
+    private var createRegularView: some View {
         
         return VStack {
             // 开启定期存款
             HStack(spacing: 15) {
                 Text("Recurring")
-                    .font(.subheadline)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                    .frame(width: 60, alignment: .leading)
+                    .modifier(TitleInfoModifier())
                 Spacer()
                 Toggle(isOn: $piggyBank.isFixedDeposit.animation(.bouncy)) {
                     Text(verbatim: "")
@@ -289,47 +332,13 @@ struct CreateView: View {
                 .padding(.vertical, 5)
                 
                 // 根据定期类型显示对应位置
-                switch piggyBank.fixedDepositType {
-                    
-                case .Daily:
-                    CreateSettingRow(
-                        title: "Deposit time",
-                        value: LocalizedStringKey(piggyBank.fixedDepositTime.formatted(
-                            date: .omitted,
-                            time: .shortened
-                        ))
-                    ) {
-                        // 点击并弹出每天选择 Sheet
-                        activePicker = .dailyTime
-                    }
-                case .Weekly:
-                    CreateSettingRow(
-                        title: "Deposit time",
-                        value: LocalizedStringKey(weekdayName(piggyBank.fixedDepositWeekday))
-                    ) {
-                        // 点击并弹出每周选择 Sheet
-                        activePicker = .weekly
-                    }
-                case .Monthly:
-                    CreateSettingRow(
-                        title: "Deposit time",
-                        value: "\(piggyBank.fixedDepositDay) Day"
-                    ) {
-                        // 点击并弹出每周选择 Sheet
-                        activePicker = .monthly
-                    }
-                case .Yearly:
-                    CreateSettingRow(
-                        title: "Deposit time",
-                        value: LocalizedStringKey(piggyBank.fixedDepositTime.formatted(
-                            date: .abbreviated,
-                            time: .omitted))
-                    ) {
-                        // 点击并弹出每周选择 Sheet
-                        activePicker = .yearly
-                    }
+                CreateSettingRow(
+                    title: "Deposit time",
+                    value: LocalizedStringKey(ReturnsStoredTimed(type:  piggyBank.fixedDepositType, time: piggyBank.fixedDepositTime, weekday: piggyBank.fixedDepositWeekday, day: piggyBank.fixedDepositDay))
+                ) {
+                    // 点击并弹出每天选择 Sheet
+                    activePicker = calculateActivePicker(type: piggyBank.fixedDepositType)
                 }
-                
                 CreateFootNoteView(
                     footNote: .footNote("Set the recurring deposit schedule.")
                 )
@@ -339,10 +348,7 @@ struct CreateView: View {
             if piggyBank.isFixedDeposit {
                 HStack(spacing: 15) {
                     Text("Per Deposit")
-                        .font(.subheadline)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.5)
-                        .frame(width: 60, alignment: .leading)
+                        .modifier(TitleInfoModifier())
                     TextField(value: $piggyBank.fixedDepositAmount, format: .number) {
                         Text(verbatim: "0")
                     }
@@ -364,10 +370,7 @@ struct CreateView: View {
         VStack {
             HStack(spacing: 10) {
                 Text("Expiration date")
-                    .font(.subheadline)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                    .frame(width: 60, alignment: .leading)
+                    .modifier(TitleInfoModifier())
                 
                 Spacer()
                 
@@ -393,7 +396,6 @@ struct CreateView: View {
             .modifier(CreateInputModifier())
             .transition(.move(edge: .top).combined(with: .opacity))
             
-            
             // 如果开启截止日期，显示截止日期字段
             if let date = piggyBank.optionalExpirationDate {
                 CreateSettingRow(
@@ -411,6 +413,118 @@ struct CreateView: View {
         }
     }
     
+    // MARK: 详细信息通用行
+    private func infoRow(
+        title: LocalizedStringKey,
+        value: String
+    ) -> some View {
+        HStack {
+            Text(title)
+                .modifier(TitleInfoModifier())
+            
+            Spacer()
+            
+            Text(verbatim: value)
+                .modifier(FootInfoModifier())
+        }
+    }
+    
+    // MARK: 定期存款类型转换方法 -> 返回定期存款类型
+    private func recurringTypeName(_ rawValue: String) -> String {
+        switch FixedDepositEnum(rawValue: rawValue) {
+        case .Daily:
+            return String(localized: "Daily")
+        case .Weekly:
+            return String(localized: "Weekly")
+        case .Monthly:
+            return String(localized: "Monthly")
+        case .Yearly:
+            return String(localized: "Yearly")
+        case .none:
+            return ""
+        }
+    }
+    
+    // MARK: 用户创建存钱罐后，显示存钱罐字段
+    @ViewBuilder
+    private var createInfoView: some View {
+        if let piggyBank = createdPiggyBank {
+            CreateFootNoteView(footNote: .footNote("Details"))
+            VStack(spacing: 14) {
+                // 存钱罐名称
+                infoRow(title: "Name", value: piggyBank.name)
+                
+                // 存钱罐目标金额
+                if let amount = piggyBank.targetAmountText {
+                    Divider()
+                        .padding(.horizontal, 10)
+                    // 存钱罐目标金额
+                    infoRow(title: "Target", value: amount)
+                }
+                
+                // 存钱罐定期存款
+                if piggyBank.isFixedDeposit, let type = FixedDepositEnum(rawValue: piggyBank.fixedDepositType) {
+                    Divider()
+                        .padding(.horizontal, 10)
+                    // 定期存款
+                    infoRow(
+                        title: "Recurring",
+                        value: recurringTypeName(piggyBank.fixedDepositType)
+                    )
+                    
+                    Divider()
+                        .padding(.horizontal, 10)
+                    
+                    // 存入时间
+                    infoRow(
+                        title: "Deposit time",
+                        value: ReturnsStoredTimed(type:  type, time: piggyBank.fixedDepositTime, weekday: piggyBank.fixedDepositWeekday, day: piggyBank.fixedDepositDay)
+                    )
+                    
+                    Divider()
+                        .padding(.horizontal, 10)
+                    
+                    // 定期存款金额
+                    infoRow(
+                        title: "Per Deposit",
+                        value: piggyBank.fixedDepositAmountText
+                    )
+                    
+                    Divider()
+                        .padding(.horizontal, 10)
+                    
+                    // 下一次存入时间（触发时间）
+                    infoRow(
+                        title: "Trigger time",
+                        value: piggyBank.nextDepositDate.formatted(
+                            date: .abbreviated,
+                            time: .omitted
+                        )
+                    )
+                }
+                
+                // 存钱罐截止日期
+                if let expirationDate = piggyBank.optionalExpirationDate {
+                    Divider()
+                        .padding(.horizontal, 10)
+                    // 存钱罐目标金额
+                    infoRow(title: "Expiration", value: expirationDate.formatted(
+                        date: .abbreviated,
+                        time: .omitted
+                    ))
+                }
+            }
+            .padding(.vertical, 12)
+            .padding(.horizontal, 14)
+            .frame(maxWidth: 400)
+            .background {
+                RoundedRectangle(cornerRadius: 10)
+                    .foregroundStyle(Color("defaultBackground"))
+                    .cornerRadius(10)
+            }
+        }
+    }
+    
     // MARK: 完成按钮
     private var createButtonView: some View {
         Button(action: {
@@ -422,11 +536,14 @@ struct CreateView: View {
                 dismiss()
             } else {
                 // 创建存钱罐
-                createPiggyBank()
-                // 保存并播放完成音效
-                SoundManager.shared.playSound(named: "success")
-                // 标记完成状态
-                isCompleted.toggle()
+                if createPiggyBank() {
+                    // 保存并播放完成音效
+                    SoundManager.shared.playSound(named: "success")
+                    // 标记完成状态
+                    isCompleted = true
+                } else {
+                    print("创建失败")
+                }
             }
         }, label: {
             Text(isCompleted ? "Completed" :  "Continue")
@@ -438,16 +555,14 @@ struct CreateView: View {
     @ViewBuilder
     private func pickerContent(for picker: CreatePickerType) -> some View {
         switch picker {
-
+            
         case .dailyTime:
-            DatePicker(
-                "Deposit time",
-                selection: $piggyBank.fixedDepositTime,
-                displayedComponents: .hourAndMinute
-            )
+            DatePicker(selection: $piggyBank.fixedDepositTime, displayedComponents: .hourAndMinute) {
+                Text(verbatim: "Deposit time")
+            }
             .datePickerStyle(.wheel)
             .labelsHidden()
-
+            
         case .weekly:
             HStack(spacing: 0) {
                 ForEach(1...7, id: \.self) { weekday in
@@ -478,31 +593,30 @@ struct CreateView: View {
                 }
             }
             .padding(.horizontal)
-
+            
         case .monthly:
-            Picker(
-                "Deposit day",
-                selection: $piggyBank.fixedDepositDay
-            ) {
+            Picker(selection: $piggyBank.fixedDepositDay, content: {
                 ForEach(1...31, id: \.self) { day in
                     Text("\(day) Day")
                         .tag(day)
                 }
+            }) {
+                Text(verbatim: "Deposit day")
             }
             .pickerStyle(.wheel)
-
+            
         case .yearly:
             DatePicker(
-                "Deposit date",
                 selection: $piggyBank.fixedDepositTime,
                 displayedComponents: .date
-            )
+            ) {
+                Text(verbatim: "Deposit date")
+            }
             .datePickerStyle(.wheel)
             .labelsHidden()
-
+            
         case .expiration:
             DatePicker(
-                "Expiration date",
                 selection: Binding(
                     get: {
                         piggyBank.optionalExpirationDate ?? Date()
@@ -512,7 +626,9 @@ struct CreateView: View {
                     }
                 ),
                 displayedComponents: .date
-            )
+            ) {
+                Text(verbatim: "Expiration date")
+            }
             .datePickerStyle(.wheel)
             .labelsHidden()
         }
@@ -526,7 +642,6 @@ struct CreateInputModifier: ViewModifier {
             .frame(height: 22)
             .padding(.vertical, 12)
             .padding(.horizontal, 14)
-            .frame(maxWidth: 400)
             .background {
                 RoundedRectangle(cornerRadius: 10)
                     .stroke(AppColor.gray.opacity(0.2), lineWidth: 8)
@@ -567,10 +682,7 @@ struct CreateSettingRow: View {
         Button(action: action) {
             HStack(spacing: 15) {
                 Text(title)
-                    .font(.subheadline)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                    .frame(width: 60, alignment: .leading)
+                    .modifier(TitleInfoModifier())
                 
                 Spacer()
                 

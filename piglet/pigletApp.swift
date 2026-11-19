@@ -19,6 +19,17 @@ struct pigletApp: App {
     @State private var sound = SoundManager.shared  // 音乐
     @State var avatarImage = AvatarImage.shared // 用户头像
     
+    @MainActor
+    private func processAutoDeposits() {
+        do {
+            try SavingsScheduler.processAutoDeposits(
+                context: modelContainerManager.context
+            )
+        } catch {
+            print("自动存款处理失败：\(error)")
+        }
+    }
+    
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -45,7 +56,7 @@ struct pigletApp: App {
                     // 如果应用为活跃状态
                     if newValue == .active {
                         print("检查定期存款逻辑")
-                        // SavingsScheduler.processAutoDeposits(context: context, piggyBank: allPiggyBank)
+                        processAutoDeposits()
                     }
                 }
         }
