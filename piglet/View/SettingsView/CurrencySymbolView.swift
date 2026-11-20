@@ -16,7 +16,7 @@ struct CurrencySymbolView: View {
         withAnimation {
             appStorage.CurrencySymbol = Currency.currencySymbolText(currency: currency)
         }
-        print("当前货币符号:\(appStorage.CurrencySymbol)")
+        print("当前货币符号: \(appStorage.CurrencySymbol)")
     }
     
     private var allCurrencySymbol: [Currency] {
@@ -49,9 +49,10 @@ struct CurrencySymbolView: View {
                 Footnote(text:"All Currencies")
                 Spacer()
             }
+            let currencies = Array(allCurrencySymbol.enumerated())
             // 全部币种
             ScrollView {
-                ForEach(Array(allCurrencySymbol).enumerated(), id: \.offset) { index, currency in
+                ForEach(Array(allCurrencySymbol.enumerated()), id: \.offset) { index, currency in
                     let lastIndex = Currency.currencySymbolList.count - 1
                     Button(action: {
                         changeSymbols(currency: currency)
