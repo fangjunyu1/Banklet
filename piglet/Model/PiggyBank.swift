@@ -39,6 +39,7 @@ class PiggyBank {
     var optionalCompletionDate: Date? = nil   // 完成日期
     var sortOrder: Int = 0  // 排序字段
     var customImageFilename: String? = nil  // 自定义愿望图片的文件名
+    var backgroundImageNames: [String] = [] // 自定义背景图片的文件名
     var bankType: String = PiggyBankType.normal.rawValue    // 存钱罐类型
     
     // MARK: 旧字段（废弃），仅数据版本 1 使用
