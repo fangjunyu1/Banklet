@@ -21,6 +21,7 @@ struct AsyncOutlinedImageView: View {
     let filename: String
     
     @State private var image: UIImage?
+    @State private var loadedFilename: String?
     
     init(filename: String) {
         self.filename = filename
@@ -54,6 +55,8 @@ struct AsyncOutlinedImageView: View {
             ImageManager.cacheImage(image, for: filename)
             
             _image = State(initialValue: image)
+            
+            loadedFilename = filename
         }
     }
     
@@ -69,16 +72,22 @@ struct AsyncOutlinedImageView: View {
             }
         }
         .task(id: filename) {
+            print("当前图片文件名：\(filename)")
             
-            // 如果已经有缓存图片，不需要重新加载
-            if image != nil {
-                return
-            }
+            // 当前图片已经对应目标文件
+                if loadedFilename == filename {
+                    return
+                }
+            
+            image = nil
+            loadedFilename = nil
             
             do {
+                print("更换当前图片：\(filename)")
                 image = try await ImageManager.loadImage(
                     filename: filename
                 )
+                loadedFilename = filename
             } catch {
                 print("图片加载失败：\(error)")
             }
