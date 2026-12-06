@@ -7,14 +7,54 @@
 
 import SwiftUI
 
+struct ToastMessage: Identifiable {
+    let id = UUID()
+    let message: String
+    let status: ToastStatus
+}
+
+enum ToastStatus {
+    case success
+    case error
+    case warning
+    case info
+}
+
 struct ToastView: View {
     let message: String
-
+    let status: ToastStatus
+    
+    private var icon: String {
+        switch status {
+        case .success:
+            "checkmark.circle.fill"
+        case .error:
+            "xmark.circle.fill"
+        case .warning:
+            "exclamationmark.triangle.fill"
+        case .info:
+            "info.circle.fill"
+        }
+    }
+    
+    private var tint: Color {
+        switch status {
+        case .success:
+                .green
+        case .error:
+                .red
+        case .warning:
+                .orange
+        case .info:
+                .blue
+        }
+    }
+    
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "exclamationmark.circle.fill")
-                .foregroundStyle(.red)
-
+            Image(systemName: icon)
+                .foregroundStyle(tint)
+            
             Text(LocalizedStringKey(message))
                 .font(.subheadline)
                 .foregroundStyle(.primary)
@@ -27,5 +67,5 @@ struct ToastView: View {
 }
 
 #Preview {
-    ToastView(message: "Camera access is denied.")
+    ToastView(message: "Camera access is denied.", status: .success)
 }

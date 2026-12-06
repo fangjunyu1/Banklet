@@ -8,7 +8,7 @@
 import SwiftUI
 
 extension View {
-    func toast(message: Binding<String?>) -> some View {
-        modifier(ToastViewModifier(message: message))
+    func toast(toast: Binding<ToastMessage?>) -> some View {
+        modifier(ToastViewModifier(toast: toast))
     }
 }

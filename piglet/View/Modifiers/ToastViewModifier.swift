@@ -8,30 +8,33 @@
 import SwiftUI
 
 struct ToastViewModifier: ViewModifier {
-    @Binding var message: String?
-
+    @Binding var toast: ToastMessage?
+    
     func body(content: Content) -> some View {
         content
             .overlay(alignment: .bottom) {
-                if let message {
-                    ToastView(message: message)
-                        .padding(.bottom, 30)
-                        .transition(
-                            .move(edge: .bottom).combined(with: .opacity)
+                if let toast {
+                    ToastView(
+                        message: toast.message,
+                        status: toast.status
+                    )
+                    .padding(.bottom, 50)
+                    .transition(
+                        .move(edge: .bottom).combined(with: .opacity)
+                    )
+                    .task(id: toast.id) {
+                        try? await Task.sleep(
+                            nanoseconds: 2_000_000_000
                         )
-                        .task(id: message) {
-                            try? await Task.sleep(
-                                nanoseconds: 2_000_000_000
-                            )
-
-                            guard !Task.isCancelled else { return }
-
-                            withAnimation {
-                                self.message = nil
-                            }
+                        
+                        guard !Task.isCancelled else { return }
+                        
+                        withAnimation {
+                            self.toast = nil
                         }
+                    }
                 }
             }
-            .animation(.easeInOut(duration: 0.25), value: message)
+            .animation(.easeInOut(duration: 0.25), value: toast?.id)
     }
 }

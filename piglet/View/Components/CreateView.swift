@@ -20,7 +20,7 @@ struct CreateView: View {
     // 临时保存的 UIImage 图片
     @State private var selectedImage: UIImage? = nil
     // 吐司提示
-    @State private var toastMessage: String?
+    @State private var toast: ToastMessage?
     
     // Sheet
     @State private var isShowIcon = false   // 图标 Sheet
@@ -78,7 +78,10 @@ struct CreateView: View {
         // 检查设备是否支持相机
         if type == .camera &&
             !UIImagePickerController.isSourceTypeAvailable(.camera) {
-            toastMessage = "Camera is unavailable."
+            toast = ToastMessage(
+                message: "Camera is unavailable.",
+                status: .error
+            )
             return
         }
         // 清空当前的 UIImage 图片
@@ -106,9 +109,12 @@ struct CreateView: View {
             // 获取旧图片文件名
             let oldFilename = piggyBank.customImageFilename
             
+            print("更新前图片文件名:\(piggyBank.customImageFilename ?? "nil")")
+            
             // 更新图片文件名
             piggyBank.customImageFilename = newFilename
             
+            print("更新后图片文件名:\(piggyBank.customImageFilename ?? "nil")")
             // 删除旧图片
             if let oldFilename, oldFilename != newFilename {
                 do {
@@ -122,7 +128,11 @@ struct CreateView: View {
             
             print("图片保存成功")
         } catch {
-            toastMessage = "Image cutout failed"
+            
+            toast = ToastMessage(
+                message: "Image cutout failed",
+                status: .error
+            )
             print("error")
         }
     }
@@ -182,7 +192,7 @@ struct CreateView: View {
             .padding(.horizontal,40)
             .padding(.top,30)
         }
-        .toast(message: $toastMessage)
+        .toast(toast: $toast)
         .navigationTitle("Create")
         .navigationBarTitleDisplayMode(.inline)
         .background {

@@ -38,6 +38,8 @@ struct HomeView: View {
     @State private var selectedTab: ProgressStatusTab = .all
     @State private var hiddenAmount = false
     @State private var selectedDeleteItem: PiggyBank? = nil
+    // 吐司提示
+    @State private var toastMessage: ToastMessage?
     
     let columns = [
         GridItem(.adaptive(minimum: 160, maximum: 200)),
@@ -152,6 +154,7 @@ struct HomeView: View {
             }
 
         }
+        .toast(toast: $toastMessage)
         .navigationTitle("Piggy Bank")
         .frame(maxWidth: .infinity,maxHeight: .infinity)
         .onGeometryChange(for: CGFloat.self) { geometry in
@@ -161,7 +164,9 @@ struct HomeView: View {
             containerWidth = newWidth
         }
         .sheet(item: $selectedDeleteItem) { item in
-            HomeDeleteSheet(item: $selectedDeleteItem)
+            HomeDeleteSheet(
+                toast: $toastMessage,
+                item: $selectedDeleteItem)
                 .presentationDetents([.height(300), .height(350)])
         }
     }
@@ -522,6 +527,7 @@ struct HomeView: View {
 private struct HomeDeleteSheet: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.modelContext) var context
+    @Binding var toast: ToastMessage?
     @Binding var item: PiggyBank?
     var body: some View {
         VStack {
@@ -642,8 +648,18 @@ private struct HomeDeleteSheet: View {
                         // 关闭当前视图
                         self.item = nil
                         
+                        toast = ToastMessage(
+                            message: "Deleted successfully",
+                            status: .success
+                        )
+                        
                         print("删除成功")
+                        
                     } catch {
+                        toast = ToastMessage(
+                            message: "Failed to delete",
+                            status: .error
+                        )
                         print("删除存钱罐失败: \(error)")
                     }
                 } label: {

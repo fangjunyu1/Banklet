@@ -27308,6 +27308,18 @@
         }
       }
     },
+    "Deleted successfully" : {
+      "comment" : "删除成功",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除成功"
+          }
+        }
+      }
+    },
     "Deposit" : {
       "comment" : "存入（存钱按钮）",
       "extractionState" : "manual",
@@ -35757,6 +35769,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "到期時間"
+          }
+        }
+      }
+    },
+    "Failed to delete" : {
+      "comment" : "删除失败",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除失败"
           }
         }
       }
