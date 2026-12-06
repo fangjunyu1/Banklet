@@ -17,10 +17,15 @@ struct CreateView: View {
     @State private var createdPiggyBank: PiggyBank?
     // 是否完成
     @State private var isCompleted = false
+    // 临时保存的 UIImage 图片
+    @State private var selectedImage: UIImage? = nil
+    // 吐司提示
+    @State private var toastMessage: String?
     
     // Sheet
     @State private var isShowIcon = false   // 图标 Sheet
     @State private var activePicker: CreatePickerType?  // 通用 Sheet（定期存款和截止日期）
+    @State private var imagePickerType: CreateImagePickerType?
     
     // 焦点
     @FocusState private var isNameFocus: Bool
@@ -45,13 +50,14 @@ struct CreateView: View {
             fixedDepositWeekday: piggyBank.fixedDepositWeekday,
             fixedDepositDay: piggyBank.fixedDepositDay,
             fixedDepositTime: piggyBank.fixedDepositTime,
+            customImageFileName: piggyBank.customImageFilename
         )
         // 如果启用了定期存款，计算首次存款时间
         if newPiggyBank.isFixedDeposit {
             guard let nextDate = newPiggyBank.calculateNextDepositDate() else {
                 return false
             }
-
+            
             newPiggyBank.nextDepositDate = nextDate
         }
         context.insert(newPiggyBank)
@@ -64,6 +70,79 @@ struct CreateView: View {
         } catch {
             print("Fetch failed:", error)
             return false
+        }
+    }
+    
+    // 获取用户拍摄/选择图片
+    func presentImagePicker(_ type: CreateImagePickerType) {
+        // 检查设备是否支持相机
+        if type == .camera &&
+            !UIImagePickerController.isSourceTypeAvailable(.camera) {
+            toastMessage = "Camera is unavailable."
+            return
+        }
+        // 清空当前的 UIImage 图片
+        selectedImage = nil
+        // 弹出相机/图库 Sheet
+        imagePickerType = type
+    }
+    
+    // 获取用户的拍摄/选择的图片并进行抠图
+    func removeBackground(from source: UIImage) {
+        // 使用 Vision 进行图片主体提取
+        do {
+            // 标准化原始图片方向
+            let normalizedSource = source.normalizedOrientation()
+            
+            // 使用 Vision 提取前景
+            let foreground = try InstanceMask.foregroundInstance(from: normalizedSource)
+            
+            // 标准化前景图片方向
+            let normalizedForeground = foreground.normalizedOrientation()
+            
+            // 保存到 iCloud
+            let newFilename = try ImageManager.saveImage(normalizedForeground)
+            
+            // 获取旧图片文件名
+            let oldFilename = piggyBank.customImageFilename
+            
+            // 更新图片文件名
+            piggyBank.customImageFilename = newFilename
+            
+            // 删除旧图片
+            if let oldFilename, oldFilename != newFilename {
+                do {
+                    print("检测到旧图片，删除旧图片")
+                    try ImageManager.deleteImage(filename: oldFilename)
+                } catch {
+                    // 旧图片删除失败不影响新图片使用
+                    print("旧图片删除失败：\(error)")
+                }
+            }
+            
+            print("图片保存成功")
+        } catch {
+            toastMessage = "Image cutout failed"
+            print("error")
+        }
+    }
+    
+    // 清除自定义图片
+    func clearCustomImage() {
+
+        guard let filename = piggyBank.customImageFilename else {
+            return
+        }
+
+        // 清除图片引用
+        piggyBank.customImageFilename = nil
+
+        // 删除旧图片
+        do {
+            try ImageManager.deleteImage(filename: filename)
+            print("旧图片删除成功")
+        } catch {
+            print("旧图片删除失败：\(error)")
         }
     }
     
@@ -103,6 +182,7 @@ struct CreateView: View {
             .padding(.horizontal,40)
             .padding(.top,30)
         }
+        .toast(message: $toastMessage)
         .navigationTitle("Create")
         .navigationBarTitleDisplayMode(.inline)
         .background {
@@ -114,9 +194,17 @@ struct CreateView: View {
             isCompleted = false
         }
         .sheet(isPresented: $isShowIcon) {
-            SelectIconView(iconName: $piggyBank.icon) {
-                isShowIcon.toggle()
-            }
+            SelectIconView(
+                iconName: $piggyBank.icon,
+                onSelect: {
+                    clearCustomImage()
+                    // 关闭 Sheet
+                    isShowIcon = false
+                },
+                onDismiss: {
+                    // 仅关闭 Sheet，不修改图片
+                    isShowIcon = false
+                })
             .background {
                 Background()
             }
@@ -177,16 +265,52 @@ struct CreateView: View {
     // MARK: 存钱罐图标视图
     private var createIconView: some View {
         // 存钱罐贴纸
-        OutlinedImageView(
-            name: piggyBank.getImg
-        )
-        .frame(maxWidth: 120)
-        .frame(maxHeight: 120)
-        .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
-        .onTapGesture {
-            if !isCompleted {
-                isShowIcon.toggle()
+        Menu {
+            Button("Take Photo") {
+                // 打开相机
+                presentImagePicker(.camera)
             }
+            Button("Choose from Photos") {
+                // 打开照片图库
+                presentImagePicker(.photoLibrary)
+            }
+            
+            Button("Choose Icon") {
+                // 打开图标库
+                if !isCompleted {
+                    isShowIcon.toggle()
+                }
+            }
+        } label: {
+            Group {
+                if let name = piggyBank.customImageFilename {
+                    // 显示自定义图片
+                    AsyncOutlinedImageView(
+                        filename: name
+                    )
+                } else {
+                    // 显示默认图标
+                    OutlinedImageView(
+                        name: piggyBank.getImg
+                    )
+                }
+            }
+            .frame(maxWidth: 120)
+            .frame(maxHeight: 120)
+            .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
+        }
+        .sheet(
+            item: $imagePickerType,
+            onDismiss: {
+                guard let image = selectedImage else { return }
+                removeBackground(from: image)
+            }
+        ) { type in
+            ImagePicker(
+                sourceType: type.sourceType,
+                selectedImage: $selectedImage
+            )
+            .ignoresSafeArea()
         }
     }
     
@@ -210,6 +334,7 @@ struct CreateView: View {
                             piggyBank.name = String(piggyBank.name.prefix(30))
                         }
                     }
+                    .submitLabel(.done)
             }
             .modifier(CreateInputModifier())
             .transition(.move(edge: .top).combined(with: .opacity))
@@ -715,6 +840,22 @@ enum CreatePickerType: Identifiable {
     case expiration
     
     var id: Self { self }
+}
+
+enum CreateImagePickerType: Identifiable, Equatable {
+    case camera
+    case photoLibrary
+    
+    var id: Self { self }
+    
+    var sourceType: UIImagePickerController.SourceType {
+        switch self {
+        case .camera:
+            return .camera
+        case .photoLibrary:
+            return .photoLibrary
+        }
+    }
 }
 
 #Preview {

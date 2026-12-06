@@ -1,0 +1,88 @@
+//
+//  AsyncOutlinedImageView.swift
+//  piglet
+//
+//  Created by 方君宇 on 2026/12/5.
+//
+//  封装显示 FileManager iCloud 文件夹的图标视图
+//
+
+import SwiftUI
+import UIKit
+
+enum ImageLoadingState {
+    case loading
+    case loaded(UIImage)
+    case failed
+}
+
+struct AsyncOutlinedImageView: View {
+    
+    let filename: String
+    
+    @State private var image: UIImage?
+    
+    init(filename: String) {
+        self.filename = filename
+        
+        // 1. 检查 Asset 图片
+        if filename.hasPrefix("asset:") {
+            let name = String(filename.dropFirst(6))
+            _image = State(initialValue: UIImage(named: name))
+            return
+        }
+        
+        // 2、 检查内存缓存
+        if let image = ImageManager.cachedImage(for: filename) {
+            _image = State(initialValue: image)
+            return
+        }
+        
+        // 3. 检查图片命名
+        guard filename.hasPrefix("custom:") else {
+            return
+        }
+        
+        // 4. 检查本地磁盘缓存
+        let name = String(filename.dropFirst(7))
+        
+        if let cacheURL = try? ImageManager.cachedImagesDirectory()
+            .appendingPathComponent(name),
+           let image = UIImage(contentsOfFile: cacheURL.path) {
+            
+            // 保存到内存缓存
+            ImageManager.cacheImage(image, for: filename)
+            
+            _image = State(initialValue: image)
+        }
+    }
+    
+    var body: some View {
+        
+        Group {
+            if let image {
+                OutlinedImageView(
+                    image: image
+                )
+            } else {
+                ProgressView()
+            }
+        }
+        .task(id: filename) {
+            
+            // 如果已经有缓存图片，不需要重新加载
+            if image != nil {
+                return
+            }
+            
+            do {
+                image = try await ImageManager.loadImage(
+                    filename: filename
+                )
+            } catch {
+                print("图片加载失败：\(error)")
+            }
+        }
+    }
+}
+

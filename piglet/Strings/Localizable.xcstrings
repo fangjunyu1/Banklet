@@ -16929,6 +16929,18 @@
         }
       }
     },
+    "Camera is unavailable." : {
+      "comment" : "相机不可用",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相机不可用"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "comment" : "取消",
       "extractionState" : "manual",
@@ -18407,6 +18419,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择图标"
+          }
+        }
+      }
+    },
+    "Choose from Photos" : {
+      "comment" : "从相册选择",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从相册选择"
+          }
+        }
+      }
+    },
+    "Choose Icon" : {
+      "comment" : "选择默认图标",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择默认图标"
           }
         }
       }
@@ -42710,6 +42746,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "以色列新謝克爾"
+          }
+        }
+      }
+    },
+    "Image cutout failed" : {
+      "comment" : "抠图失败",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "抠图失败"
           }
         }
       }
@@ -82495,6 +82543,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "创建成功"
+          }
+        }
+      }
+    },
+    "Take Photo" : {
+      "comment" : "拍摄照片",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍摄照片"
           }
         }
       }

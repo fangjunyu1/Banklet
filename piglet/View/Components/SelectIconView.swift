@@ -9,7 +9,9 @@ import SwiftUI
 
 struct SelectIconView:  View {
     @Binding var iconName: String
-    let action: () -> Void
+    let onSelect: () -> Void
+    let onDismiss: () -> Void
+    
     let columns = [
         GridItem(.adaptive(minimum: 80, maximum: 120))
     ]
@@ -31,7 +33,7 @@ struct SelectIconView:  View {
                 Spacer()
                 
                 Button {
-                    action()
+                    onDismiss()
                 } label: {
                     Image(systemName: "xmark")
                         .font(.system(size: 14, weight: .semibold))
@@ -53,7 +55,7 @@ struct SelectIconView:  View {
                     ForEach(IconList.list, id: \.self) { item in
                         Button {
                             iconName = item
-                            action()
+                            onSelect()
                         } label: {
                             OutlinedImageView(name: item)
                                 .frame(maxWidth: 80, maxHeight: 80)

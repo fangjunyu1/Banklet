@@ -22,6 +22,8 @@ struct PiggyBankData {
     var fixedDepositDay: Int = 1    // 定期存款-每月（1-31）
     var fixedDepositTime: Date = Date() // 定期存款-每天时分 / 每年月日
     var optionalCompletionDate: Date? = nil // 完成日期，当存起罐满的时候，更新完成时间
+    var customImageFilename: String? = nil   // 自定义愿望图片的文件名
+    var backgroundImageNames: [String] = []   // 自定义愿望图片的文件名
 }
 
 extension PiggyBankData {

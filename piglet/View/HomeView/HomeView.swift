@@ -349,10 +349,20 @@ struct HomeView: View {
                 }
                 
                 // 存钱罐贴纸
-                OutlinedImageView(
-                    name: piggyBank.getImg
-                )
-                .frame(width: 120)
+                Group {
+                    if let name = piggyBank.customImageFileName {
+                        // 显示自定义图片
+                        AsyncOutlinedImageView(
+                            filename: name
+                        )
+                    } else {
+                        // 显示默认图标
+                        OutlinedImageView(
+                            name: piggyBank.getImg
+                        )
+                    }
+                }
+                .frame(width: 140)
                 //                .frame(maxHeight: 150)
                 .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
                 
@@ -543,9 +553,20 @@ private struct HomeDeleteSheet: View {
                 HStack {
                     // 存钱罐贴纸
                     if let item = item {
-                        OutlinedImageView(
-                            name: item.getImg
-                        )
+                        // 存钱罐贴纸
+                        Group {
+                            if let name = item.customImageFileName {
+                                // 显示自定义图片
+                                AsyncOutlinedImageView(
+                                    filename: name
+                                )
+                            } else {
+                                // 显示默认图标
+                                OutlinedImageView(
+                                    name: item.getImg
+                                )
+                            }
+                        }
                         .frame(maxWidth: 150)
                         .frame(maxHeight: 130)
                         .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
@@ -608,15 +629,22 @@ private struct HomeDeleteSheet: View {
                 
                 Button(role: .destructive) {
                     guard let item else { return }
-                    
-                    context.delete(item)
-                    self.item = nil
-                    
                     do {
+                        // 删除存钱罐的全部图片
+                        try ImageManager.deleteAllImage(piggyBank: item)
+                        
+                        // 删除存钱罐
+                        context.delete(item)
+                        
+                        // 保存数据
                         try context.save()
+                        
+                        // 关闭当前视图
+                        self.item = nil
+                        
                         print("删除成功")
                     } catch {
-                        print("删除存钱罐失败：\(error)")
+                        print("删除存钱罐失败: \(error)")
                     }
                 } label: {
                     Text("Delete")

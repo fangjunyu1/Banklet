@@ -38,8 +38,8 @@ class PiggyBank {
     // 新字段，数据版本 2
     var optionalCompletionDate: Date? = nil   // 完成日期
     var sortOrder: Int = 0  // 排序字段
-    var customImageFilename: String? = nil  // 自定义愿望图片的文件名
-    var backgroundImageNames: [String] = [] // 自定义背景图片的文件名
+    var customImageFileName: String? = nil  // 自定义愿望图片的文件名
+    var displayImageFileList: [String] = [] // 自定义展示图片的文件名
     var bankType: String = PiggyBankType.normal.rawValue    // 存钱罐类型
     
     // MARK: 旧字段（废弃），仅数据版本 1 使用
@@ -69,6 +69,9 @@ class PiggyBank {
         fixedDepositDay: Int = 1,   // 定期存款-日（1-31）
         fixedDepositTime: Date = Date(),    // 定期存款-每天/每年
         optionalCompletionDate: Date? = nil,  // 完成日期
+        sortOrder: Int = 0, // 排序字段
+        customImageFileName: String? = nil, // 自定义愿望图片的文件名
+        displayImageFileList: [String] = [], // 自定义展示图片的文件名
         bankType: PiggyBankType = PiggyBankType.normal   // 存钱罐类型
     ) {
         self.dataVersion = dataVersion  // 数据版本
@@ -85,6 +88,9 @@ class PiggyBank {
         self.fixedDepositDay = fixedDepositDay     // 定期存款-日（1-31）
         self.fixedDepositTime = fixedDepositTime   // 定期存款-每天/每年
         self.optionalCompletionDate = optionalCompletionDate    // 新字段，可选完成日期
+        self.sortOrder = sortOrder  // 排序字段
+        self.customImageFileName = customImageFileName  // 自定义愿望图片的文件名
+        self.displayImageFileList = displayImageFileList  // 自定义展示图片的文件名
         self.bankType = bankType.rawValue    // 存钱罐类型
     }
 }

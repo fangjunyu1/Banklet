@@ -49,6 +49,7 @@ struct CoreImageBorderView: View {
 
 struct PiggyBankDetailView: View {
     @Environment(\.colorScheme) var colorScheme
+    @Environment(\.dismiss) var dismiss
     // 当前存钱罐
     var piggyBank: PiggyBank
     let namespace: Namespace.ID
@@ -64,9 +65,20 @@ struct PiggyBankDetailView: View {
                 VStack {
                     VStack(spacing: 0) {
                         // 存钱罐图标
-                        OutlinedImageView(
-                            name: piggyBank.getImg
-                        )
+                        // 存钱罐贴纸
+                        Group {
+                            if let name = piggyBank.customImageFileName {
+                                // 显示自定义图片
+                                AsyncOutlinedImageView(
+                                    filename: name
+                                )
+                            } else {
+                                // 显示默认图标
+                                OutlinedImageView(
+                                    name: piggyBank.getImg
+                                )
+                            }
+                        }
                         .frame(maxWidth: 150)
                                                 
                         // 存钱罐名称
@@ -97,6 +109,7 @@ struct PiggyBankDetailView: View {
                     
                     Button(role: .destructive) {
                         onDelete()
+                        dismiss()
                     } label: {
                         Text("Delete")
                             .fontWeight(.bold)
