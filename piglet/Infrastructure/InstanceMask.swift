@@ -35,7 +35,7 @@ struct InstanceMask {
             let imageBuffer = try observation.generateMaskedImage(
                 ofInstances: instances,
                 from: handler,
-                croppedToInstancesExtent: false
+                croppedToInstancesExtent: true
             )
             
             let ciImage = CIImage(cvPixelBuffer: imageBuffer)

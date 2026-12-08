@@ -368,7 +368,6 @@ struct HomeView: View {
                     }
                 }
                 .frame(width: 140)
-                //                .frame(maxHeight: 150)
                 .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
                 
                 // 存钱罐名称
@@ -437,7 +436,7 @@ struct HomeView: View {
                 // 在 iOS 18 中新增缩放导航转场动画
                 // navigationTransition 标记目标页面的导航转场效果
                 if #available(iOS 18.0, *) {
-                    PiggyBankDetailView(
+                    HomeDetailView(
                         piggyBank: piggyBank,
                         namespace: namespace
                     ) {
@@ -450,7 +449,7 @@ struct HomeView: View {
                         )
                     )
                 } else {
-                    PiggyBankDetailView(
+                    HomeDetailView(
                         piggyBank: piggyBank,
                         namespace: namespace
                     ) {

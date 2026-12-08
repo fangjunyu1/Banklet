@@ -259,7 +259,7 @@
 		1D7728432ED08C800046B35B /* TradeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7728422ED08C7E0046B35B /* TradeView.swift */; };
 		1D7728452ED08D8D0046B35B /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7728442ED08D880046B35B /* HomeViewModel.swift */; };
 		1D7A24B62EB49781008D4437 /* CustomProgressViewStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7A24B52EB49774008D4437 /* CustomProgressViewStyle.swift */; };
-		1D7A6F103093831400964A45 /* PiggyBankDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7A6F0F3093831100964A45 /* PiggyBankDetailView.swift */; };
+		1D7A6F103093831400964A45 /* HomeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7A6F0F3093831100964A45 /* HomeDetailView.swift */; };
 		1D7CDF38308A3ECA0029FA3C /* FontModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7CDF37308A3EC60029FA3C /* FontModifier.swift */; };
 		1D7CDF3A308A3EF10029FA3C /* ButtonModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7CDF39308A3EF00029FA3C /* ButtonModifier.swift */; };
 		1D7D4D3F2D224F45001EE006 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1D7D4D3D2D224F45001EE006 /* InfoPlist.strings */; };
@@ -625,7 +625,7 @@
 		1D7728422ED08C7E0046B35B /* TradeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeView.swift; sourceTree = "<group>"; };
 		1D7728442ED08D880046B35B /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		1D7A24B52EB49774008D4437 /* CustomProgressViewStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomProgressViewStyle.swift; sourceTree = "<group>"; };
-		1D7A6F0F3093831100964A45 /* PiggyBankDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiggyBankDetailView.swift; sourceTree = "<group>"; };
+		1D7A6F0F3093831100964A45 /* HomeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDetailView.swift; sourceTree = "<group>"; };
 		1D7CDF37308A3EC60029FA3C /* FontModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontModifier.swift; sourceTree = "<group>"; };
 		1D7CDF39308A3EF00029FA3C /* ButtonModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonModifier.swift; sourceTree = "<group>"; };
 		1D7D4D3E2D224F45001EE006 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -1132,7 +1132,7 @@
 			isa = PBXGroup;
 			children = (
 				1DE736002EB64D2400573C1A /* HomeView.swift */,
-				1D7A6F0F3093831100964A45 /* PiggyBankDetailView.swift */,
+				1D7A6F0F3093831100964A45 /* HomeDetailView.swift */,
 				1D5FE1A92EE0102300E14155 /* HomePrimaryBankButtonView.swift */,
 				1DE765B82D36718C00A55D36 /* HomeMoreInformationView.swift */,
 				1D1124592EE14DBB00E87CCC /* HomePrimaryBankAdvancedFeatures.swift */,
@@ -1797,7 +1797,7 @@
 				1D7A24B62EB49781008D4437 /* CustomProgressViewStyle.swift in Sources */,
 				1DE736092EB64EDA00573C1A /* HomeTab.swift in Sources */,
 				1D66C4D72EBDFAC400001CF5 /* MailView.swift in Sources */,
-				1D7A6F103093831400964A45 /* PiggyBankDetailView.swift in Sources */,
+				1D7A6F103093831400964A45 /* HomeDetailView.swift in Sources */,
 				1DBE0BDE30AF28A000A88DE3 /* ImageManager.swift in Sources */,
 				1DC55DBF2D40BE16008A8D5A /* SpacedContainer.swift in Sources */,
 			);
@@ -2097,7 +2097,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/piglet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 70;
+				CURRENT_PROJECT_VERSION = 71;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -2149,7 +2149,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/pigletRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 70;
+				CURRENT_PROJECT_VERSION = 71;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
