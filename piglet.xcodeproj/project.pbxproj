@@ -198,7 +198,6 @@
 		1D0D91212D472E7E00F287DA /* AppIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D0D91202D472E7E00F287DA /* AppIconView.swift */; };
 		1D0DF1302C10B78E0098565F /* triggerNetworkRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D0DF12F2C10B78E0098565F /* triggerNetworkRequest.swift */; };
 		1D1124562EE1115500E87CCC /* PiggyBankDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1124552EE1115300E87CCC /* PiggyBankDraft.swift */; };
-		1D11245A2EE14DBD00E87CCC /* HomePrimaryBankAdvancedFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1124592EE14DBB00E87CCC /* HomePrimaryBankAdvancedFeatures.swift */; };
 		1D1237A22FD11F460052FDD6 /* ProductResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1237A12FD11F450052FDD6 /* ProductResultView.swift */; };
 		1D1237A82FD1203B0052FDD6 /* CurrentPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1237A72FD1203A0052FDD6 /* CurrentPlanView.swift */; };
 		1D12F0742D6745DC00EEF511 /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1D12F0732D6745DC00EEF511 /* WatchConnectivity.framework */; };
@@ -246,7 +245,6 @@
 		1D5354652EBA3E5B00738441 /* HomeSettingsEnum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D5354642EBA3E5400738441 /* HomeSettingsEnum.swift */; };
 		1D59D73B2D37F66F00BC449D /* BiometricAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D59D73A2D37F66F00BC449D /* BiometricAuth.swift */; };
 		1D5D778F2D91894F0044DEE5 /* Int.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D5D778E2D91894F0044DEE5 /* Int.swift */; };
-		1D5FE1AA2EE0102500E14155 /* HomePrimaryBankButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D5FE1A92EE0102300E14155 /* HomePrimaryBankButtonView.swift */; };
 		1D66C4D12EBDB92A00001CF5 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D66C4D02EBDB92900001CF5 /* WebView.swift */; };
 		1D66C4D32EBDC61100001CF5 /* SafariView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D66C4D22EBDC61000001CF5 /* SafariView.swift */; };
 		1D66C4D52EBDD75C00001CF5 /* Mail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D66C4D42EBDD75B00001CF5 /* Mail.swift */; };
@@ -255,7 +253,6 @@
 		1D6E81222ECDFF9800C88269 /* ToastTipsModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D6E81212ECDFF9600C88269 /* ToastTipsModifier.swift */; };
 		1D6E81252ECE07A100C88269 /* ModelContainerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D6E81242ECE079F00C88269 /* ModelContainerManager.swift */; };
 		1D749EBD2D59A3F000D04A07 /* CurrencySymbols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D749EBC2D59A3F000D04A07 /* CurrencySymbols.swift */; };
-		1D7728412ED06DF20046B35B /* TradeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7728402ED06DEE0046B35B /* TradeViewModel.swift */; };
 		1D7728432ED08C800046B35B /* TradeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7728422ED08C7E0046B35B /* TradeView.swift */; };
 		1D7728452ED08D8D0046B35B /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7728442ED08D880046B35B /* HomeViewModel.swift */; };
 		1D7A24B62EB49781008D4437 /* CustomProgressViewStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7A24B52EB49774008D4437 /* CustomProgressViewStyle.swift */; };
@@ -293,7 +290,6 @@
 		1DB8B3C92ED34801002AD2D1 /* success.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 1DB8B3C82ED34801002AD2D1 /* success.mp3 */; };
 		1DBBB0CD2ECA02DF00FFE2A0 /* KeyboardAdaptive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DBBB0CC2ECA02DC00FFE2A0 /* KeyboardAdaptive.swift */; };
 		1DBCF4102EB8483000B85BF4 /* AccessTimesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DBCF40F2EB8482900B85BF4 /* AccessTimesView.swift */; };
-		1DBCF4122EB8653F00B85BF4 /* SavingsRecordRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DBCF4112EB8653E00B85BF4 /* SavingsRecordRow.swift */; };
 		1DBCF41D2EB8DB6400B85BF4 /* EmailHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DBCF41C2EB8DB6300B85BF4 /* EmailHelper.swift */; };
 		1DBDB12130C3E58100B91D26 /* AsyncOutlinedImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DBDB12030C3E58000B91D26 /* AsyncOutlinedImageView.swift */; };
 		1DBDB12330C46A7200B91D26 /* UIImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DBDB12230C46A7100B91D26 /* UIImage.swift */; };
@@ -550,7 +546,6 @@
 		1D0FA7042D225A9D00ABF5F6 /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uk; path = uk.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		1D0FA7052D225A9E00ABF5F6 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		1D1124552EE1115300E87CCC /* PiggyBankDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiggyBankDraft.swift; sourceTree = "<group>"; };
-		1D1124592EE14DBB00E87CCC /* HomePrimaryBankAdvancedFeatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePrimaryBankAdvancedFeatures.swift; sourceTree = "<group>"; };
 		1D1237A12FD11F450052FDD6 /* ProductResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductResultView.swift; sourceTree = "<group>"; };
 		1D1237A72FD1203A0052FDD6 /* CurrentPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrentPlanView.swift; sourceTree = "<group>"; };
 		1D12F0732D6745DC00EEF511 /* WatchConnectivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchConnectivity.framework; path = System/Library/Frameworks/WatchConnectivity.framework; sourceTree = SDKROOT; };
@@ -611,7 +606,6 @@
 		1D5354642EBA3E5400738441 /* HomeSettingsEnum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSettingsEnum.swift; sourceTree = "<group>"; };
 		1D59D73A2D37F66F00BC449D /* BiometricAuth.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BiometricAuth.swift; sourceTree = "<group>"; };
 		1D5D778E2D91894F0044DEE5 /* Int.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Int.swift; sourceTree = "<group>"; };
-		1D5FE1A92EE0102300E14155 /* HomePrimaryBankButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePrimaryBankButtonView.swift; sourceTree = "<group>"; };
 		1D601B852C0747FD00052528 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		1D66C4D02EBDB92900001CF5 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
 		1D66C4D22EBDC61000001CF5 /* SafariView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariView.swift; sourceTree = "<group>"; };
@@ -621,7 +615,6 @@
 		1D6E81212ECDFF9600C88269 /* ToastTipsModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastTipsModifier.swift; sourceTree = "<group>"; };
 		1D6E81242ECE079F00C88269 /* ModelContainerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelContainerManager.swift; sourceTree = "<group>"; };
 		1D749EBC2D59A3F000D04A07 /* CurrencySymbols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencySymbols.swift; sourceTree = "<group>"; };
-		1D7728402ED06DEE0046B35B /* TradeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeViewModel.swift; sourceTree = "<group>"; };
 		1D7728422ED08C7E0046B35B /* TradeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeView.swift; sourceTree = "<group>"; };
 		1D7728442ED08D880046B35B /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		1D7A24B52EB49774008D4437 /* CustomProgressViewStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomProgressViewStyle.swift; sourceTree = "<group>"; };
@@ -664,7 +657,6 @@
 		1DB8B3C82ED34801002AD2D1 /* success.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = success.mp3; sourceTree = "<group>"; };
 		1DBBB0CC2ECA02DC00FFE2A0 /* KeyboardAdaptive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardAdaptive.swift; sourceTree = "<group>"; };
 		1DBCF40F2EB8482900B85BF4 /* AccessTimesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessTimesView.swift; sourceTree = "<group>"; };
-		1DBCF4112EB8653E00B85BF4 /* SavingsRecordRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavingsRecordRow.swift; sourceTree = "<group>"; };
 		1DBCF41C2EB8DB6300B85BF4 /* EmailHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailHelper.swift; sourceTree = "<group>"; };
 		1DBDB12030C3E58000B91D26 /* AsyncOutlinedImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AsyncOutlinedImageView.swift; sourceTree = "<group>"; };
 		1DBDB12230C46A7100B91D26 /* UIImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIImage.swift; sourceTree = "<group>"; };
@@ -1133,12 +1125,9 @@
 			children = (
 				1DE736002EB64D2400573C1A /* HomeView.swift */,
 				1D7A6F0F3093831100964A45 /* HomeDetailView.swift */,
-				1D5FE1A92EE0102300E14155 /* HomePrimaryBankButtonView.swift */,
-				1DE765B82D36718C00A55D36 /* HomeMoreInformationView.swift */,
-				1D1124592EE14DBB00E87CCC /* HomePrimaryBankAdvancedFeatures.swift */,
-				1D7728422ED08C7E0046B35B /* TradeView.swift */,
 				1DBCF40F2EB8482900B85BF4 /* AccessTimesView.swift */,
-				1DBCF4112EB8653E00B85BF4 /* SavingsRecordRow.swift */,
+				1D7728422ED08C7E0046B35B /* TradeView.swift */,
+				1DE765B82D36718C00A55D36 /* HomeMoreInformationView.swift */,
 			);
 			path = HomeView;
 			sourceTree = "<group>";
@@ -1146,6 +1135,7 @@
 		1DBCF41B2EB8DA6600B85BF4 /* SettingsView */ = {
 			isa = PBXGroup;
 			children = (
+				1DE736062EB64D4D00573C1A /* HomeSettingsView.swift */,
 				1D1400B12D310E9500DC51C0 /* AboutUsView.swift */,
 				1D6A991D2FCF3A2400B28BFC /* AccountSectionView.swift */,
 				1D3E13D62D49ADCC00747D20 /* AnimationView.swift */,
@@ -1155,7 +1145,6 @@
 				1D1237A72FD1203A0052FDD6 /* CurrentPlanView.swift */,
 				1DCB0C542D3759D00037153C /* GeneralView.swift */,
 				1D01B4642EBB0F700022B549 /* HomeSettingRow.swift */,
-				1DE736062EB64D4D00573C1A /* HomeSettingsView.swift */,
 				1DD14EDD2EC0311400325DF7 /* LockApp.swift */,
 				1D66C4D62EBDFABF00001CF5 /* MailView.swift */,
 				1D1E110A2D4DBAF9003682EF /* OpenSourceView.swift */,
@@ -1199,7 +1188,6 @@
 				1D45CAE42FCFCA7100BA028B /* AvatarImage.swift */,
 				1D45CADE2FCFC39200BA028B /* ImagePickerViewController.swift */,
 				1D42C27E2ED9890A007A890A /* IdleTimerManager.swift */,
-				1D7728402ED06DEE0046B35B /* TradeViewModel.swift */,
 				1D7728442ED08D880046B35B /* HomeViewModel.swift */,
 				1DC5248F2ECDCDEF00E48964 /* HomeActivityViewModel.swift */,
 				1D8C38652ECC14FF00F7CAD5 /* ActiveViewModel.swift */,
@@ -1687,14 +1675,12 @@
 				1DC5248E2ECD913200E48964 /* ActivityCompleteView.swift in Sources */,
 				1DE765B92D36718C00A55D36 /* HomeMoreInformationView.swift in Sources */,
 				1DD14EE42EC06B0600325DF7 /* BackgroundImgView.swift in Sources */,
-				1D5FE1AA2EE0102500E14155 /* HomePrimaryBankButtonView.swift in Sources */,
 				1DD14EDC2EC02C0F00325DF7 /* Footnote.swift in Sources */,
 				1D060033309F5FE500692A0E /* SelectIconView.swift in Sources */,
 				1D66C4D32EBDC61100001CF5 /* SafariView.swift in Sources */,
 				1D8C38702ECC1D1600F7CAD5 /* ActivityContentTitle.swift in Sources */,
 				1D45CAE52FCFCA7300BA028B /* AvatarImage.swift in Sources */,
 				1D292D1630C318170025652C /* InstanceMask.swift in Sources */,
-				1DBCF4122EB8653F00B85BF4 /* SavingsRecordRow.swift in Sources */,
 				1D2A5EF62EBEE14A00C1F831 /* ThanksView.swift in Sources */,
 				1D292D1430C2FA120025652C /* View.swift in Sources */,
 				1DD151C32D264209004B0936 /* PiggyBankData.swift in Sources */,
@@ -1725,7 +1711,6 @@
 				1D33A19B2C077E2C0073320F /* IAPManager.swift in Sources */,
 				1DBCF4102EB8483000B85BF4 /* AccessTimesView.swift in Sources */,
 				1DBDB12330C46A7200B91D26 /* UIImage.swift in Sources */,
-				1D7728412ED06DF20046B35B /* TradeViewModel.swift in Sources */,
 				1D1434A92EC9BC1C00FA6CBB /* ActivityContent.swift in Sources */,
 				1DD151C12D25B042004B0936 /* PiggyBank.swift in Sources */,
 				1D6E81222ECDFF9800C88269 /* ToastTipsModifier.swift in Sources */,
@@ -1762,7 +1747,6 @@
 				1D91E62C2D6C56AF0081D285 /* CircularProgressBar.swift in Sources */,
 				1DD14EDE2EC0311700325DF7 /* LockApp.swift in Sources */,
 				1D6A991E2FCF3A2900B28BFC /* AccountSectionView.swift in Sources */,
-				1D11245A2EE14DBD00E87CCC /* HomePrimaryBankAdvancedFeatures.swift in Sources */,
 				1D42C27D2ED981B2007A890A /* GlobalTouchManager.swift in Sources */,
 				1D59D73B2D37F66F00BC449D /* BiometricAuth.swift in Sources */,
 				1DF555752BF60B1000BF0DE5 /* pigletApp.swift in Sources */,
@@ -2097,7 +2081,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/piglet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 71;
+				CURRENT_PROJECT_VERSION = 72;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -2149,7 +2133,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/pigletRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 71;
+				CURRENT_PROJECT_VERSION = 72;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;

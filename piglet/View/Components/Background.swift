@@ -13,7 +13,8 @@ struct Background: View {
     var body: some View {
         // 设置默认的背景灰色，防止各视图切换时显示白色闪烁背景
         if colorScheme == .light {
-            AppColor.appBgGrayColor
+//            AppColor.appBgGrayColor
+            AppColor.appLightBgGrayColor
                 .ignoresSafeArea()
         } else {
             Color.black

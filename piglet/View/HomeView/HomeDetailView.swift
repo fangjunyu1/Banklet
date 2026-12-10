@@ -11,6 +11,7 @@ import SwiftData
 struct HomeDetailView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.dismiss) var dismiss
+    
     // 当前存钱罐
     var piggyBank: PiggyBank
     let namespace: Namespace.ID
@@ -19,45 +20,121 @@ struct HomeDetailView: View {
     
     var body: some View {
         // 存钱罐内容
-        ScrollView(showsIndicators: false) {
-            VStack {
-                TabView {
-                    // 第一页：存钱罐
-                    ZStack {
-                        BackgroundImgView()
+        ZStack {
+            // 存钱罐信息
+            ScrollView(showsIndicators: false) {
+                VStack {
+                    TabView {
+                        // 第一页：存钱罐
                         iconView
                             .padding(.top, 100)
+                        // 第二页和其他页：展示图片
+                        ForEach(piggyBank.displayImageFileList, id: \.self) { name in
+                            // 显示自定义图片
+//                            AsyncOutlinedImageView(
+//                                filename: name
+//                            )
+                        }
                     }
-                    ForEach(piggyBank.displayImageFileList, id: \.self) { name in
-                        // 显示自定义图片
-                        AsyncOutlinedImageView(
-                            filename: name
-                        )
+                    .ignoresSafeArea()
+                    .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never)) // 禁用默认指示器
+                    .frame(height: 340)
+                    
+                    // 其他详情内容
+                    VStack(spacing: 30) {
+                        HStack {
+                            Spacer()
+                        }
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 100)
+                        .background(Color("defaultBackground"))
+                        .cornerRadius(20)
+                        
+                        HStack {
+                            Spacer()
+                        }
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 200)
+                        .background(Color("defaultBackground"))
+                        .cornerRadius(20)
                     }
+                    .padding(.horizontal ,20)
+                    .ignoresSafeArea()
                 }
-                .ignoresSafeArea()
-                .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never)) // 禁用默认指示器
-                .frame(height: 360)
-                
-                // 其他详情内容
-                VStack {
+            }
+
+            // 底部 TabView
+            VStack {
+                Spacer()
+                HStack {
                     HStack {
-                        Spacer()
+                        NavigationLink(destination: {
+                            AccessTimesView(piggyBank: piggyBank)
+                        }, label: {
+                            HStack {
+                                Image(systemName: "list.dash")
+                                    .imageScale(.medium)
+                            }
+                            .font(.headline)
+                            .fontWeight(.medium)
+                            .foregroundStyle(Color.gray)
+                            .frame(width: 40, height: 30)
+                        })
+                        
+                        Divider()
+                            .frame(height: 20)
+                        
+                        
+                        // 取出按钮
+                        Button(action: {
+                            
+                        }, label: {
+                            HStack {
+                                Image(systemName: "arrow.up.right")
+                                    .imageScale(.medium)
+                            }
+                            .font(.headline)
+                            .fontWeight(.medium)
+                            .foregroundStyle(Color.gray)
+                            .frame(width: 40, height: 30)
+                        })
+                    }
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 10)
+                    .background {
+                        RoundedRectangle(cornerRadius: 20)
+                            .foregroundStyle(Color("defaultBackground"))
+                            .shadow(radius: 1)
                     }
                     Spacer()
-                    Color.red
+                    Button(action: {
+                        
+                    }, label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "arrow.down.left")
+                            Text("Deposit")
+                        }
+                        .font(.headline)
+                        .fontWeight(.medium)
+                        .padding(.vertical, 16)
+                        .frame(width: 200)
+                        .foregroundStyle(Color("defaultBackground"))
+                        .background(AppColor.appColor)
+                        .cornerRadius(16)
+                    })
                 }
-                .background {
-                    UnevenRoundedRectangle(topLeadingRadius: 20,topTrailingRadius: 20)
-                        .fill(Color.blue)
-                }
-                .cornerRadius(10)
-                .ignoresSafeArea()
+                .frame(maxWidth: .infinity)
+                .padding(.top, 16)
+                .padding(.horizontal, 16)
+                .background(Color("defaultBackground"))
             }
         }
-        .ignoresSafeArea()
+        .edgesIgnoringSafeArea(.top)
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitle(piggyBank.name)
+        .background {
+            Background()
+        }
     }
     
     var iconView: some View {
@@ -89,6 +166,7 @@ struct HomeDetailView: View {
             namespace: namespace
         ) {
             // 不传递删除逻辑
+            print("删除存钱罐")
         }
         .modelContainer(PiggyBank.preview)
         .environment(SoundManager.shared)

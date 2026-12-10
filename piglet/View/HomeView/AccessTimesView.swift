@@ -8,38 +8,61 @@
 import SwiftUI
 import SwiftData
 
-struct AccessTimesView: View {
-    @Environment(\.modelContext) var modelContext   // 容器上下文
-    @Query(sort: \PiggyBank.creationDate)   // 所有存钱罐，按创建日期排序
-    var allPiggyBank: [PiggyBank]
-    @Query(sort: \SavingsRecord.date, order: .reverse)
-    var savingsRecords: [SavingsRecord]  // 存取次数
-    
-    @State private var selectedBank: PiggyBank? = nil
-    @State private var collapsedDates: Set<Date> = []   // 折叠数组
+enum AccessTimesType: CaseIterable {
+    case all
+    case deposit
+    case withdraw
+}
 
-    // 筛选存取信息
-    var filterRecords: [SavingsRecord] {
-        guard let selectedBank else { return savingsRecords }
-        return savingsRecords.filter { $0.piggyBank?.name == selectedBank.name }
+struct AccessTimesView: View {
+    @Environment(\.modelContext) var modelContext   // 容器colorScheme上下文
+    var piggyBank: PiggyBank
+    
+    @State private var type: AccessTimesType = .all
+    @State private var toast: ToastMessage?
+    @State private var selectedBank: PiggyBank? = nil
+    
+    // 累计存入/取出金额
+    func calculateAmount(_ saveMoney: Bool) -> Double {
+        guard let records = piggyBank.records else {
+            return 0
+        }
+        return records
+            .filter { $0.saveMoney == saveMoney ? true : false }
+            .reduce(0) { $0 + $1.amount }
     }
     
-    // 日期分组的列表
+    // 日期分组的列表,返回 [Date,[SavingsRecord]] 数组
     var groupedRecords: [(date: Date,records:[SavingsRecord])] {
         let calendar = Calendar.current
-        // 用字典按“年月日”分组
-        let groups = Dictionary(grouping: filterRecords) { record in
-            calendar.startOfDay(for: record.date)
+        // 用字典按“年月”分组
+        // Dictionary(grouping:) 根据闭包返回的 Key
+        // 自动将相同 Key 对应的元素收集到同一个数组中
+        // 例如：[DateComponents: [SavingsRecord]]
+        let groups = Dictionary(
+            grouping: piggyBank.records ?? []
+        ) { record in
+            calendar.dateComponents(
+                [.year, .month],
+                from: record.date
+            )
         }
         
         // 返回按日期降序的数组
         return groups
-            .map { (date: $0.key, records: $0.value) }
-            .sorted { $0.date > $1.date}
+        // map 解构 components, records 元组
+            .map { (components, records) in
+                // 将 components 转换为 date
+                (
+                    date: calendar.date(from: components)!,
+                    records: records
+                )
+            }
+            .sorted { $0.date > $1.date }
     }
     
     // 删除存取记录
-    func removeGroupedRows(_ offsets: IndexSet, from record: [SavingsRecord]) {
+    func removeGroupedRows(_ offsets: IndexSet, from record: [SavingsRecord]) throws {
         let itemToRemove = offsets.map { record[$0] }
         
         withAnimation {
@@ -48,142 +71,337 @@ struct AccessTimesView: View {
             }
         }
         
-        try? modelContext.save()
+        try modelContext.save()
+    }
+    
+    // 计算偏移量
+    func calculateCheap(type: AccessTimesType, width: CGFloat) -> CGFloat {
+        switch type {
+        case .all:
+            0
+        case .deposit:
+            width / 3
+        case .withdraw:
+            width / 3 * 2
+        }
     }
     
     var body: some View {
-        VStack(spacing: 0) {
-            // 1、全部、存钱罐名称
-            ScrollView(.horizontal, showsIndicators: false) {
-                FilterTabs(allBanks: allPiggyBank, selectedBank: $selectedBank)
-            }
-            // 2、存钱罐列表
-            List {
-                ForEach(groupedRecords, id:\.date) { group in
-                    Section(header: groupRecordsHeader(group: group,collapsedDates: $collapsedDates)) {
-                        if !collapsedDates.contains(group.date) {
-                            ForEach(group.records, id:\.self) { item in
-                                SavingsRecordRow(record: item)
-                            }
-                            .onDelete { offsets in
-                                removeGroupedRows(offsets, from: group.records)
-                            }
-                        }
-                    }
-                }
+        // 存钱罐列表
+        List {
+            // 1、存取 Picker 选项
+            accessTimesPicker
                 .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0)) // 上下间隔 8
-                .listRowBackground(Color.clear) // 保证行之间显示背景间隔
                 .listRowSeparator(.hidden)
-                .background(Color.clear) // 为整个 List 设置您想要的背景色
+                .listRowBackground(Color.clear) // 保证行之间显示背景间隔
+            
+            // 2、存取统计信息
+            accessTimesTotal
+                .padding(.top, 10)
+                .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)) // 上下间隔 8
+                .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear) // 保证行之间显示背景间隔
+            
+            // 3、存取记录列表
+            if !groupedRecords.isEmpty {
+                accessTimesRecords
+                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0)) // 上下间隔 8
+                    .listRowBackground(Color.clear) // 保证行之间显示背景间隔
+                    .listRowSeparator(.hidden)
+                    .listRowSpacing(10)
+            } else {
+                accessTimesNoRecords
+                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)) // 上下间隔 8
+                    .listRowBackground(Color.clear) // 保证行之间显示背景间隔
+                    .listRowSeparator(.hidden)
             }
-            .listStyle(.plain)
+            
+        }
+        .listStyle(.plain)
+        .scrollIndicators(.hidden)
+        .safeAreaInset(edge: .top) {
+            Color.clear.frame(height: 6)
         }
         .navigationTitle("Access records")
-        .padding(.top, 20)
         .modifier(BackgroundModifier())
+        .toast(toast: $toast)
     }
-}
-
-private struct groupRecordsHeader: View {
-    let group: (date: Date,records:[SavingsRecord])
-    @Binding var collapsedDates: Set<Date>
-    var weekString: String {
-        group.date.formatted(.dateTime.weekday(.wide))
-    }
-    var dateString: String {
-        group.date.formatted(.dateTime.year().month().day())
-    }
-    var body: some View {
-        HStack {
-            Text(weekString + "," + dateString).font(.caption2)
-            Spacer()
-            Button(action: {
-                // 振动
-                HapticManager.shared.selectionChanged()
-                withAnimation {
-                    if collapsedDates.contains(group.date) {
-                        collapsedDates.remove(group.date)
-                    } else {
-                        collapsedDates.insert(group.date)
-                    }
-                }
-            }, label: {
-                Image(systemName: collapsedDates.contains(group.date) ? "chevron.up" : "chevron.down")
-                    .foregroundColor(.gray)
-            })
-        }
-        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
-    }
-}
-private struct FilterTabs: View {
-    let allBanks: [PiggyBank]
-    @Binding var selectedBank: PiggyBank?
-    var body: some View {
-        HStack {
-            TabButton(title: "all", isSelected: selectedBank == nil) {
-                // 振动
-                HapticManager.shared.selectionChanged()
-                withAnimation {
-                    selectedBank = nil
-                }
-            }
-            // 存钱罐列表
-            ForEach(allBanks, id:\.self) { item in
-                TabButton(title: item.name, isSelected: item == selectedBank) {
-                    // 振动
-                    HapticManager.shared.selectionChanged()
-                    withAnimation {
-                        selectedBank = item
-                    }
-                }
-            }
-        }
-    }
-}
-
-private struct TabButton: View {
-    @Environment(\.colorScheme) var colorScheme
-    let title: String
-    let isSelected: Bool
-    let action: () -> Void
     
-    var body: some View {
-        var textColor:Color {
-            if colorScheme == .light {
-                isSelected ? .black : .gray
-            } else {
-                isSelected ? .white : .gray
-            }
-        }
-        var bgColor:Color {
-            if colorScheme == .light {
-                isSelected ? .white : .clear
-            } else {
-                isSelected ? AppColor.appGrayColor : .clear
-            }
-        }
-        Button(action: {
-            action()
-        }, label: {
-            Text(LocalizedStringKey(title))
-                .font(.footnote)
-                .padding(.vertical, 12)
-                .padding(.horizontal, 10)
-                .lineLimit(1)
-                .foregroundColor(textColor)
-                .background {
-                    Rectangle()
-                        .foregroundColor(bgColor)
-                        .cornerRadius(20)
+    // MARK: 1、顶部 Picker 选项
+    var accessTimesPicker: some View {
+        HStack(spacing: 0) {
+            ForEach(AccessTimesType.allCases, id: \.self) { item in
+                Button {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        type = item
+                    }
+                } label: {
+                    title(for: item)
+                        .font(.footnote)
+                        .fontWeight(.medium)
+                        .foregroundStyle(
+                            type == item
+                            ? AppColor.inverseBackground
+                            : AppColor.gray
+                        )
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 38)
+                        .contentShape(Rectangle())
                 }
-        })
+                .buttonStyle(.plain)
+            }
+        }
+        .background {
+            GeometryReader { geo in
+                let segmentWidth = geo.size.width / 3
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(AppColor.defaultBackground)
+                    .frame(width: segmentWidth)
+                    .offset(x: calculateCheap(type: type, width: geo.size.width))
+            }
+        }
+    }
+    
+    // MARK: 2、统计信息
+    var accessTimesTotal: some View {
+        HStack {
+            // 累计存入
+            HStack {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Total Deposited")
+                        .font(.caption)
+                        .foregroundStyle(Color.gray)
+                    HStack {
+                        Text(Currency.currencySymbol)
+                        Text("\(calculateAmount(true).formatted())")
+                    }
+                    .font(.title3)
+                    .fontWeight(.bold)
+                    .foregroundStyle(AppColor.green)
+                }
+                Spacer()
+            }
+            .frame(maxWidth: .infinity)
+            
+            Divider()
+                .frame(width:20, height: 40)
+            
+            // 累计取出
+            HStack {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Total Withdrawn")
+                        .font(.caption)
+                        .foregroundStyle(Color.gray)
+                    
+                    HStack {
+                        Text(Currency.currencySymbol)
+                        Text("\(calculateAmount(false).formatted())")
+                    }
+                    .font(.title3)
+                    .fontWeight(.bold)
+                    .foregroundStyle(AppColor.red)
+                }
+                Spacer()
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .padding(.vertical, 16)
+        .padding(.horizontal, 20)
+        .background(AppColor.defaultBackground)
+        .cornerRadius(10)
+    }
+    
+    // MARK: 3、存取记录列表
+    var accessTimesRecords: some View {
+        ForEach(groupedRecords, id:\.date) { group in
+            Section(header:
+                groupRecordsHeader(group: group)
+            ) {
+                ForEach(
+                    Array(group.records.enumerated()),
+                    id: \.element.id
+                ) { index, record in
+                    recordView(record: record)
+                        .overlay(alignment: .bottom) {
+                            if index != group.records.count - 1 {
+                                Divider()
+                            }
+                        }
+                        .listRowBackground (
+                            UnevenRoundedRectangle(
+                                topLeadingRadius: index == 0 ? 10 : 0,
+                                bottomLeadingRadius: index == group.records.count - 1 ? 10 : 0,
+                                bottomTrailingRadius: index == group.records.count - 1 ? 10 : 0,
+                                topTrailingRadius: index == 0 ? 10 : 0
+                            )
+                            .fill(AppColor.defaultBackground)
+                        )
+                        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0)) // 上下间隔 0
+                        .listRowSeparator(.hidden)
+                }
+                .onDelete { offsets in
+                    do {
+                        try removeGroupedRows(offsets, from: group.records)
+                        toast = ToastMessage(message: "Deleted successfully", status: .success)
+                        print("删除成功")
+                    } catch {
+                        toast = ToastMessage(message: "Failed to delete", status: .success)
+                        print("删除失败")
+                    }
+                }
+            }
+        }
+    }
+    
+    // MARK: 4、没有存取记录
+    var accessTimesNoRecords: some View {
+        VStack(spacing: 10) {
+            Text("No Records")
+                .fontWeight(.bold)
+                .foregroundStyle(AppColor.inverseBackground)
+            Text("No Matching Records")
+                .font(.footnote)
+                .foregroundStyle(Color.gray)
+                .multilineTextAlignment(.center)
+        }
+        .frame(minHeight: 120)
+        .frame(maxWidth: .infinity)
+        .background(AppColor.defaultBackground)
+        .cornerRadius(20)
+    }
+    
+    // 月份 - 顶部标题
+    private func groupRecordsHeader(
+        group: (date: Date,records:[SavingsRecord])
+    ) -> some View {
+        var dateString: String {
+            group.date.formatted(.dateTime.year().month())
+        }
+        
+        var recordCount: String {
+            let saveCount = group.records
+                .map {
+                    $0.saveMoney ? $0.amount : -$0.amount
+                }
+                .reduce(0) { $0 + $1 }
+            
+            if saveCount == 0 {
+                return "0"
+            } else if saveCount > 0 {
+                return "+ \(saveCount.formatted())"
+            } else {
+                return " - \(abs(saveCount).formatted())"
+            }
+        }
+        
+        return HStack {
+            Text(dateString)
+                .font(.caption)
+                .fontWeight(.semibold)
+                .foregroundStyle(AppColor.darkGray)
+            Spacer()
+            Text(recordCount)
+                .font(.caption)
+                .foregroundStyle(AppColor.plainGray)
+        }
+        .padding(.vertical, 10)
+        //        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+    }
+    
+    // 存取记录视图
+    private func recordView(record: SavingsRecord) -> some View {
+        HStack(spacing: 15) {
+            // 1、存取记录图标
+            Image(systemName: record.saveMoney ? "arrow.down.left" : "arrow.up.right")
+                .imageScale(.small)
+                .fontWeight(.bold)
+                .foregroundColor(record.saveMoney ? AppColor.green : AppColor.red)
+                .padding(.trailing, 5)
+            
+            // 2、存取记录备注、时间
+            VStack(spacing: 6) {
+                // 存钱罐名称
+                HStack {
+                    // 默认显示备注，无备注显示存入/取出
+                    if let note = record.note {
+                        Text(note)
+                            .font(.subheadline)
+                            .fontWeight(.medium)
+                    } else {
+                        Text(record.saveMoney ? "Deposit" : "Withdraw")
+                            .font(.subheadline)
+                            .fontWeight(.medium)
+                    }
+                    
+                    // 如果是定期存款，显示定期标识
+                    Text("Regular")
+                        .font(.subheadline)
+                        .textScale(.secondary)
+                        .foregroundColor(.white)
+                        .padding(.horizontal,6)
+                        .background(Color.blue)
+                        .cornerRadius(5)
+                        .opacity(record.type == SavingsRecordType.automatic.rawValue ? 1 : 0)
+                    Spacer()
+                }
+                // 存取时间、备注和存入/取出
+                HStack {
+                    let formattedDate = record.date.formatted(
+                        Date.FormatStyle()
+                            .year()
+                            .month()
+                            .day()
+                            .hour()
+                            .minute()
+                    )
+                    Text(formattedDate)
+                        .font(.caption2)
+                        .foregroundColor(.gray)
+                    Spacer()
+                }
+            }
+            
+            // 3、存钱罐金额
+            Group {
+                if record.amount == 0 {
+                    Text("0")
+                } else if record.saveMoney {
+                    Text("+ \(record.amount.formatted())")
+                } else {
+                    Text(" - \(abs(record.amount).formatted())")
+                }
+            }
+            .fontWeight(.medium)
+            .foregroundStyle(record.saveMoney ? AppColor.green : AppColor.red)
+        }
+        .padding(.vertical, 16)
+        .padding(.horizontal, 20)
+    }
+    
+    private func title(for type: AccessTimesType) -> Text {
+        switch type {
+        case .all:
+            Text("all") + Text(" \(piggyBank.records?.count ?? 0)")
+        case .deposit:
+            Text("Deposit")
+        case .withdraw:
+            Text("Withdraw")
+        }
     }
 }
 
+private struct PreviewView: View {
+    @State private var container = PiggyBank.preview
+    var body: some View {
+        PreviewAccessTimesView()
+            .modelContainer(container)
+    }
+}
 private struct PreviewAccessTimesView: View {
+    @Query var piggyBanks: [PiggyBank]
     var body: some View {
         NavigationStack {
-            AccessTimesView()
+            AccessTimesView(piggyBank: piggyBanks[0])
         }
     }
 }
