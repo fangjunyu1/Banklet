@@ -91,27 +91,25 @@ struct AccessTimesView: View {
         List {
             // 1、存取 Picker 选项
             accessTimesPicker
-                .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0)) // 上下间隔 8
+                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0)) // 上下间隔 0
                 .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear) // 保证行之间显示背景间隔
             
             // 2、存取统计信息
             accessTimesTotal
-                .padding(.top, 10)
-                .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)) // 上下间隔 8
+                .listRowInsets(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)) // 上间隔 12
                 .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear) // 保证行之间显示背景间隔
             
             // 3、存取记录列表
             if !groupedRecords.isEmpty {
                 accessTimesRecords
-                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0)) // 上下间隔 8
+                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0)) // 上下间隔 0
                     .listRowBackground(Color.clear) // 保证行之间显示背景间隔
                     .listRowSeparator(.hidden)
-                    .listRowSpacing(10)
             } else {
                 accessTimesNoRecords
-                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)) // 上下间隔 8
+                    .listRowInsets(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0)) // 上间隔 16
                     .listRowBackground(Color.clear) // 保证行之间显示背景间隔
                     .listRowSeparator(.hidden)
             }
@@ -267,7 +265,7 @@ struct AccessTimesView: View {
         .frame(minHeight: 120)
         .frame(maxWidth: .infinity)
         .background(AppColor.defaultBackground)
-        .cornerRadius(20)
+        .cornerRadius(10)
     }
     
     // 月份 - 顶部标题

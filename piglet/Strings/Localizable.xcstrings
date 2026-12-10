@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    " - %@" : {
+
+    },
     " %lld" : {
 
     },
@@ -21,6 +24,12 @@
           }
         }
       }
+    },
+    "+ %@" : {
+
+    },
+    "0" : {
+
     },
     "A lifetime membership is a one-time purchase that is valid indefinitely and requires no renewal." : {
       "comment" : "永久会员一次购买，永久有效，无需续费。",
