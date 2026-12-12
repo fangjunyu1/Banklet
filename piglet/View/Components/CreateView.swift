@@ -139,14 +139,14 @@ struct CreateView: View {
     
     // 清除自定义图片
     func clearCustomImage() {
-
+        
         guard let filename = piggyBank.customImageFilename else {
             return
         }
-
+        
         // 清除图片引用
         piggyBank.customImageFilename = nil
-
+        
         // 删除旧图片
         do {
             try ImageManager.deleteImage(filename: filename)
@@ -275,39 +275,41 @@ struct CreateView: View {
     // MARK: 存钱罐图标视图
     private var createIconView: some View {
         // 存钱罐贴纸
-        Menu {
-            Button("Take Photo") {
-                // 打开相机
-                presentImagePicker(.camera)
+        ZStack {
+            if let name = piggyBank.customImageFilename {
+                // 显示自定义图片
+                AsyncOutlinedImageView(
+                    filename: name
+                )
+            } else {
+                // 显示默认图标
+                OutlinedImageView(
+                    name: piggyBank.getImg
+                )
             }
-            Button("Choose from Photos") {
-                // 打开照片图库
-                presentImagePicker(.photoLibrary)
-            }
-            
-            Button("Choose Icon") {
-                // 打开图标库
-                if !isCompleted {
-                    isShowIcon.toggle()
+        }
+        .frame(maxWidth: 120, maxHeight: 120)
+        .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
+        .overlay {
+            Menu {
+                Button("Take Photo") {
+                    // 打开相机
+                    presentImagePicker(.camera)
                 }
-            }
-        } label: {
-            Group {
-                if let name = piggyBank.customImageFilename {
-                    // 显示自定义图片
-                    AsyncOutlinedImageView(
-                        filename: name
-                    )
-                } else {
-                    // 显示默认图标
-                    OutlinedImageView(
-                        name: piggyBank.getImg
-                    )
+                Button("Choose from Photos") {
+                    // 打开照片图库
+                    presentImagePicker(.photoLibrary)
                 }
+                
+                Button("Choose Icon") {
+                    // 打开图标库
+                    if !isCompleted {
+                        isShowIcon.toggle()
+                    }
+                }
+            } label: {
+                Color.clear
             }
-            .frame(maxWidth: 120)
-            .frame(maxHeight: 120)
-            .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
         }
         .sheet(
             item: $imagePickerType,

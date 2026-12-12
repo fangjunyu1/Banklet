@@ -48,17 +48,17 @@ struct OutlinedImageView: View {
         if let image {
             return image
         }
-
+        
         // 否则根据名称加载图片
         guard let name else {
             return nil
         }
-
+        
         guard let image = UIImage(named: name) else {
             print("图片加载失败：\(name)")
             return nil
         }
-
+        
         return image
     }
     
@@ -66,101 +66,101 @@ struct OutlinedImageView: View {
         guard let image = sourceImage else {
             return nil
         }
-
+        
         let normalizedImage = image.normalizedOrientation()
-
+        
         guard let cgImage = normalizedImage.cgImage else {
             return nil
         }
-
+        
         let ciImage = CIImage(cgImage: cgImage)
-
+        
         let imageScale = normalizedImage.scale
-
+        
         let sourceWidth = CGFloat(cgImage.width) / imageScale
-
+        
         guard displayWidth > 0 else {
             return nil
         }
-
+        
         // 计算原始图片的显示缩放比例
         let displayScale = displayWidth / sourceWidth
-
+        
         // 将 SwiftUI 描边宽度转换为 Core Image 像素半径
         let radiusInPixels = radius * imageScale / displayScale
-
+        
         // 扩大画布
         let padding = ceil(radiusInPixels) + 2
-
+        
         let outputExtent = ciImage.extent.insetBy(
             dx: -padding,
             dy: -padding
         )
-
+        
         // 提取 Alpha 通道
         let alphaFilter = CIFilter.colorMatrix()
         alphaFilter.inputImage = ciImage
-
+        
         let alphaVector = CIVector(
             x: 0, y: 0, z: 0, w: 1
         )
-
+        
         alphaFilter.rVector = alphaVector
         alphaFilter.gVector = alphaVector
         alphaFilter.bVector = alphaVector
         alphaFilter.aVector = alphaVector
-
+        
         alphaFilter.biasVector = CIVector(
             x: 0, y: 0, z: 0, w: 0
         )
-
+        
         guard let alphaImage = alphaFilter.outputImage?
             .cropped(to: outputExtent) else {
             return nil
         }
-
+        
         // 扩展 Alpha 轮廓
         let morphology = CIFilter.morphologyMaximum()
         morphology.inputImage = alphaImage
         morphology.radius = Float(radiusInPixels)
-
+        
         guard let expandedImage = morphology.outputImage else {
             return nil
         }
-
+        
         // 解析动态颜色
         let resolvedColor = color.resolve(in: environment)
-
+        
         let ciColor = CIColor(
             red: CGFloat(resolvedColor.red),
             green: CGFloat(resolvedColor.green),
             blue: CGFloat(resolvedColor.blue),
             alpha: CGFloat(resolvedColor.opacity)
         )
-
+        
         let colorImage = CIImage(
             color: ciColor
         ).cropped(to: outputExtent)
-
+        
         // 使用 Alpha 蒙版填充颜色
         let mask = CIFilter.blendWithMask()
         mask.inputImage = colorImage
-
+        
         mask.backgroundImage = CIImage(
             color: .clear
         ).cropped(to: outputExtent)
-
+        
         mask.maskImage = expandedImage
-
+        
         guard let outlineImage = mask.outputImage else {
             return nil
         }
-
+        
         // 覆盖原始图片
         let composite = CIFilter.sourceOverCompositing()
         composite.inputImage = ciImage
         composite.backgroundImage = outlineImage
-
+        
         guard let output = composite.outputImage,
               let result = Self.context.createCGImage(
                 output,
@@ -168,7 +168,7 @@ struct OutlinedImageView: View {
               ) else {
             return nil
         }
-
+        
         return UIImage(
             cgImage: result,
             scale: imageScale,
@@ -180,12 +180,12 @@ struct OutlinedImageView: View {
         GeometryReader { geometry in
             Group {
                 if let result = outlinedImage(
-                            displayWidth: geometry.size.width
-                        ) {
-                            Image(uiImage: result)
-                                .resizable()
-                                .scaledToFit()
-                        }
+                    displayWidth: geometry.size.width
+                ) {
+                    Image(uiImage: result)
+                        .resizable()
+                        .scaledToFit()
+                }
             }
         }
         .aspectRatio(
