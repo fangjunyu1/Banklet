@@ -13,7 +13,7 @@ import UIKit
 import CoreText
 
 struct OutlinedText: View {
-
+    @Environment(\.self) private var environment
     let text: String
 
     var fontSize: CGFloat = 17
@@ -237,6 +237,13 @@ struct OutlinedText: View {
     }
     
     private func resolveCGColor(_ color: Color) -> CGColor {
-        UIColor(color).cgColor
+        let resolvedColor = color.resolve(in: environment)
+
+        return UIColor(
+            red: CGFloat(resolvedColor.red),
+            green: CGFloat(resolvedColor.green),
+            blue: CGFloat(resolvedColor.blue),
+            alpha: CGFloat(resolvedColor.opacity)
+        ).cgColor
     }
 }

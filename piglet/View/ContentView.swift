@@ -21,7 +21,6 @@ struct ContentView: View {
     @Query(sort: \SavingsRecord.date, order: .reverse)
     var savingsRecords: [SavingsRecord]  // 存取次数
     @State private var selectedTab = HomeTab.home  // 当前选择的Tab
-    @State private var homeVM = HomeViewModel() // 视图步骤
     @State private var isSlientMode = false // 静默视图
     @State private var lastTouchTime = Date()    // 最后点击时间，检测静默
     @State private var idleManager = IdleTimerManager.shared
@@ -90,9 +89,8 @@ struct ContentView: View {
                 .navigationDestination(isPresented: $showCreateView) {
                     CreateView()
                 }
-                .environment(homeActivityVM)
-                .environment(homeVM)
                 .environment(idleManager)
+                .environment(homeActivityVM)
             }
             // 静默模式
             if idleManager.isIdle {

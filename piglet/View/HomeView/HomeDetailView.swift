@@ -77,7 +77,7 @@ struct HomeDetailView: View {
                             }
                             .font(.headline)
                             .fontWeight(.medium)
-                            .foregroundStyle(Color.gray)
+                            .foregroundStyle(AppColor.darkGray)
                             .frame(width: 40, height: 30)
                         })
                         
@@ -95,7 +95,7 @@ struct HomeDetailView: View {
                             }
                             .font(.headline)
                             .fontWeight(.medium)
-                            .foregroundStyle(Color.gray)
+                            .foregroundStyle(AppColor.darkGray)
                             .frame(width: 40, height: 30)
                         })
                     }
@@ -107,6 +107,8 @@ struct HomeDetailView: View {
                             .shadow(radius: 1)
                     }
                     Spacer()
+                    
+                    // 存入按钮
                     Button(action: {
                         
                     }, label: {
@@ -118,7 +120,7 @@ struct HomeDetailView: View {
                         .fontWeight(.medium)
                         .padding(.vertical, 16)
                         .frame(width: 200)
-                        .foregroundStyle(Color("defaultBackground"))
+                        .foregroundStyle(Color.white)
                         .background(AppColor.appColor)
                         .cornerRadius(16)
                     })

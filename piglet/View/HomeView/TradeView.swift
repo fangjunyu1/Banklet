@@ -14,7 +14,6 @@ struct TradeView: View {
     @EnvironmentObject var idleManager: IdleTimerManager
     @EnvironmentObject var appStorage: AppStorageManager
     // 管理存钱/取钱状态和是否显示TradeView
-    @EnvironmentObject var homeVM: HomeViewModel
     @FocusState private var focus: Field?
     
     @State private var amount: Double?
@@ -22,11 +21,6 @@ struct TradeView: View {
     @State private var date: Date?
     @State private var tradeStatus: TradeStatus = .prepare
     @State private var context = ModelContainerManager.shared.context
-    @State private var tradeTask: Task<Void,Never>?
-    
-    private var tradeTitle: LocalizedStringKey {
-        homeVM.tardeModel == .deposit ? "Deposit" : "Withdraw"
-    }
     
     var body: some View {
         ZStack {
@@ -35,19 +29,6 @@ struct TradeView: View {
             
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 22) {
-                    if let piggyBank = homeVM.piggyBank {
-                        switch tradeStatus {
-                        case .prepare:
-                            // 存钱信息
-                            prepareContent(piggyBank: piggyBank)
-                            
-                        case .loading:
-                            loadingContent
-                            
-                        case .finish:
-                            finishContent
-                        }
-                    }
                     Spacer()
                     piggyBankButtonView
                         .padding(.horizontal, 20)
@@ -145,14 +126,6 @@ struct TradeView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             
-            Text(tradeTitle)
-                .font(.caption)
-                .fontWeight(.medium)
-                .foregroundColor(AppColor.appColor)
-                .padding(.vertical, 5)
-                .padding(.horizontal, 12)
-                .background(AppColor.appColor.opacity(0.12))
-                .clipShape(Capsule())
         }
         .frame(maxWidth: .infinity)
     }
@@ -219,143 +192,15 @@ struct TradeView: View {
         .cornerRadius(18)
     }
     
-    private var loadingContent: some View {
-        VStack(spacing: 16) {
-            LottieView(
-                filename: "FreeBlueLoadingAnimation",
-                isPlaying: true,
-                playCount: 0,
-                isReversed: false,
-                tintColor: colorScheme == .light ? nil : .white
-            )
-            .scaledToFit()
-            .scaleEffect(1.3)
-            .frame(maxWidth: 100)
-            
-            Text(homeVM.tardeModel == .deposit ? "Depositing..." : "Withdrawing...")
-                .font(.subheadline)
-                .modifier(GrayTextModifier())
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 60)
-        .padding(.horizontal, 20)
-        .background(Color("defaultBackground"))
-        .cornerRadius(24)
-    }
-    
-    private var finishContent: some View {
-        VStack(spacing: 22) {
-            LottieView(
-                filename: "check1",
-                isPlaying: true,
-                playCount: 1,
-                isReversed: false
-            )
-            .scaledToFit()
-            .scaleEffect(1.15)
-            .frame(maxWidth: 100)
-            
-            VStack(spacing: 8) {
-                Text("Completed")
-                    .font(.headline)
-                
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(Currency.currencySymbol)
-                        .font(.system(size: 34, weight: .bold))
-                        .foregroundColor(AppColor.gray)
-                    
-                    Text(verbatim: "\(amount?.formatted() ?? "")")
-                        .font(.system(size: 48, weight: .bold))
-                        .foregroundColor(AppColor.appColor)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.5)
-                }
-            }
-            
-            VStack(spacing: 14) {
-                resultRow(title: "Time") {
-                    Text(date ?? Date(), format: Date.FormatStyle.dateTime)
-                        .foregroundColor(AppColor.gray)
-                }
-                
-                if appStorage.isAccessNotes {
-                    resultRow(title: "Notes") {
-                        if remark.isEmpty {
-                            Text("None")
-                                .foregroundColor(AppColor.gray)
-                                .lineLimit(2)
-                        } else {
-                            Text(verbatim: remark)
-                                .foregroundColor(AppColor.gray)
-                                .lineLimit(2)
-                        }
-                    }
-                }
-            }
-            .font(.subheadline)
-        }
-        .padding(.vertical, 34)
-        .padding(.horizontal, 20)
-        .frame(maxWidth: .infinity)
-        .background(Color("defaultBackground"))
-        .cornerRadius(24)
-    }
-    
-    private func resultRow<Content: View>(
-        title: LocalizedStringKey,
-        @ViewBuilder content: () -> Content
-    ) -> some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(title)
-                .modifier(GrayTextModifier())
-            
-            Spacer()
-            
-            content()
-                .multilineTextAlignment(.trailing)
-        }
-    }
-    
     private var piggyBankButtonView: some View {
         VStack(spacing: 14) {
             Button {
                 HapticManager.shared.selectionChanged()
                 focus = nil
                 
-                switch tradeStatus {
-                case .prepare:
-                    tradeAmount(
-                        piggyBank: homeVM.piggyBank,
-                        tardeModel: homeVM.tardeModel
-                    )
-                    
-                case .finish:
-                    homeVM.isTradeView = false
-                    
-                    if !appStorage.isRatingWindow {
-                        SKStoreReviewController.requestReview()
-                        appStorage.isRatingWindow = true
-                    } else {
-                        print("已经弹出过评分弹窗，不再设置")
-                    }
-                    
-                case .loading:
-                    break
-                }
             } label: {
-                switch tradeStatus {
-                case .prepare:
-                    Text(tradeTitle)
-                        .modifier(ButtonModifier(disableStats: amount == nil))
-                    
-                case .loading:
-                    Text(tradeTitle)
-                        .modifier(ButtonModifier())
-                    
-                case .finish:
                     Text("Completed")
                         .modifier(ButtonModifier())
-                }
             }
             .disabled(
                 tradeStatus == .loading ||
@@ -366,120 +211,12 @@ struct TradeView: View {
                 Button {
                     HapticManager.shared.selectionChanged()
                     focus = nil
-                    homeVM.isTradeView = false
-                    cancelTask()
                 } label: {
                     Text("Cancel")
                         .font(.subheadline)
                         .modifier(GrayTextModifier())
                 }
             }
-        }
-    }
-    
-    func tradeAmount(piggyBank: PiggyBank?,tardeModel: TradeModel) {
-        tradeTask?.cancel() // 如果有正在进行的任务，先取消
-        
-        tradeTask = Task {
-            await tradeFlow(piggyBank: piggyBank, tardeModel: tardeModel)
-            
-        }
-    }
-    
-    func cancelTask() {
-        print("取消任务")
-        tradeTask?.cancel()
-    }
-    
-    func tradeFlow(piggyBank: PiggyBank?, tardeModel: TradeModel) async {
-        guard let piggyBank else {
-            print("没有存钱罐")
-            return
-        }
-        guard let amount = amount else {
-            print("没有输入任何金额")
-            return
-        }
-        guard amount > 0 else {
-            print("输入为0，或小于0，不处理")
-            return
-        }
-        
-        // 显示等待动画
-        tradeStatus = .loading
-        let random = Double.random(in: 2...4)
-        print("随机延时:\(random)秒")
-        do {
-            try await Task.sleep(for: .seconds(random))
-        } catch {
-            print("任务被取消")
-            return
-        }
-        
-        // 计算交易金额
-        switch tardeModel {
-        case .deposit:
-            deposit(piggyBank: piggyBank)
-        case .withdraw:
-            takeOut(piggyBank: piggyBank)
-        }
-        
-        // 进入完成界面
-        self.tradeStatus = .finish
-        // 返回成功振动效果
-        HapticManager.shared.success()
-        // 播放金额音效
-        SoundManager.shared.playSound(named: "money1")
-    }
-    // 存钱逻辑
-    func deposit(piggyBank: PiggyBank) {
-        // 如果有存入金额
-        if let depositAmount = amount {
-            // 更新存钱罐的金额，允许超出金额
-            print("本次存钱金额:\(depositAmount)，当前金额:\(piggyBank.amount)")
-            piggyBank.amount = depositAmount + piggyBank.amount
-            // 创建存钱记录
-            createRecord(piggyBank: piggyBank, saveMoney: true)
-            print("本次存钱后的金额:\(piggyBank.amount)")
-        } else {
-            print("没有存钱")
-        }
-    }
-    
-    // 取钱逻辑
-    func takeOut(piggyBank: PiggyBank) {
-        // 如果有取款金额
-        if let takeOutAmount = amount {
-            print("当前金额：\(piggyBank.amount),取出金额:\(takeOutAmount)")
-            // 如果开启负债模式，允许存钱罐为负数，否则存钱罐金额最小值为0
-            if AppStorageManager.shared.isDebtModel {
-                print("当前为负债模式")
-                piggyBank.amount = piggyBank.amount - takeOutAmount
-                
-                // 创建存钱记录
-                createRecord(piggyBank: piggyBank, saveMoney: false)
-                
-                print("取出后的金额:\(piggyBank.amount)")
-            } else {
-                // 如果不是负债模式
-                // 如果当前取出的金额，超出存钱罐金额，显示为0
-                if piggyBank.amount - takeOutAmount < 0 {
-                    
-                    // 创建存钱记录
-                    createRecord(piggyBank: piggyBank, saveMoney: false)
-                    
-                    print("取出金额超过当前金额，当前金额为0")
-                    piggyBank.amount = 0
-                } else {
-                    piggyBank.amount = piggyBank.amount - takeOutAmount
-                    // 创建存钱记录
-                    createRecord(piggyBank: piggyBank, saveMoney: false)
-                    
-                    print("取出金额小于当前金额，当前金额:\(piggyBank.amount)")
-                }
-            }
-        } else {
-            print("没有取钱")
         }
     }
     

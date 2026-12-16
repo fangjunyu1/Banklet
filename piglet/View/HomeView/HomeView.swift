@@ -31,7 +31,6 @@ struct HomeView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.modelContext) var context
     @EnvironmentObject var idleManager: IdleTimerManager
-    @EnvironmentObject var homeVM: HomeViewModel
     @Environment(AppStorageManager.self) var appStorage
     @State private var showCreateView = false
     @State private var showMoreInformation = false

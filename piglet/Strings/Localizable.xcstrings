@@ -28069,6 +28069,7 @@
     },
     "Depositing..." : {
       "comment" : "正在存入…",
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -95164,6 +95165,7 @@
     },
     "Withdrawing..." : {
       "comment" : "正在取出…",
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
