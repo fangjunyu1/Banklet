@@ -76,7 +76,7 @@ class AppStorageManager: ObservableObject {
     // 密码保护
     var isBiometricEnabled: Bool = false { didSet {updateValue(key: "isBiometricEnabled",newValue: isBiometricEnabled,oldValue: oldValue )}}
     // 存取备注
-    var isAccessNotes = false { didSet {updateValue(key: "isAccessNotes",newValue: isAccessNotes,oldValue: oldValue )}}
+    var isAccessNotes = true { didSet {updateValue(key: "isAccessNotes",newValue: isAccessNotes,oldValue: oldValue )}}
     
     /// 防止内存泄漏
     deinit {

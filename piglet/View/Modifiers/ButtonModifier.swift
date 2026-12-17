@@ -23,6 +23,7 @@ struct ButtonModifier: ViewModifier {
             .contentShape(Rectangle())
             .background(disableStats ? Color.gray : colorScheme == .light ? AppColor.appColor : AppColor.appGrayColor)
             .cornerRadius(10)
+            .disabled(disableStats)
     }
 }
 

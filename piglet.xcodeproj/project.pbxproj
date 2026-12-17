@@ -202,8 +202,8 @@
 		1D12F0742D6745DC00EEF511 /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1D12F0732D6745DC00EEF511 /* WatchConnectivity.framework */; };
 		1D13B56A2EC5B13100044135 /* AppStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D13B5692EC5B13000044135 /* AppStorage.swift */; };
 		1D1400B22D310E9500DC51C0 /* AboutUsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1400B12D310E9500DC51C0 /* AboutUsView.swift */; };
-		1D1434A32EC9536400FA6CBB /* HomeActivitySheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1434A22EC9536300FA6CBB /* HomeActivitySheetView.swift */; };
-		1D1434A52EC9A3B600FA6CBB /* HomeActivityTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1434A42EC9A3B400FA6CBB /* HomeActivityTitleView.swift */; };
+		1D1434A32EC9536400FA6CBB /* ActivitySheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1434A22EC9536300FA6CBB /* ActivitySheetView.swift */; };
+		1D1434A52EC9A3B600FA6CBB /* ActivityTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1434A42EC9A3B400FA6CBB /* ActivityTitleView.swift */; };
 		1D1434A72EC9BBEE00FA6CBB /* ActivitySheetBg.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1434A62EC9BBED00FA6CBB /* ActivitySheetBg.swift */; };
 		1D1434A92EC9BC1C00FA6CBB /* ActivityContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1434A82EC9BC1A00FA6CBB /* ActivityContent.swift */; };
 		1D1434AB2EC9BC4100FA6CBB /* ActivityMusicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1434AA2EC9BC4000FA6CBB /* ActivityMusicView.swift */; };
@@ -300,7 +300,6 @@
 		1DBF907D2D65AF4D00A50064 /* BackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DEB96CD2D5D9D6C00A68C21 /* BackgroundView.swift */; };
 		1DC2617C2C1093EA00A5E311 /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DC2617B2C1093EA00A5E311 /* MessageUI.framework */; };
 		1DC5248E2ECD913200E48964 /* ActivityCompleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC5248D2ECD913100E48964 /* ActivityCompleteView.swift */; };
-		1DC524902ECDCDF000E48964 /* HomeActivityViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC5248F2ECDCDEF00E48964 /* HomeActivityViewModel.swift */; };
 		1DC524922ECDDC7600E48964 /* CreateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC524912ECDDC6D00E48964 /* CreateView.swift */; };
 		1DC55DBF2D40BE16008A8D5A /* SpacedContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC55DBE2D40BE16008A8D5A /* SpacedContainer.swift */; };
 		1DCAA82D2EDFC4DF00460337 /* ClockHandRotationKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1DCAA82C2EDFC4DF00460337 /* ClockHandRotationKit */; };
@@ -329,8 +328,8 @@
 		1DE6144E2E6E81860040FD65 /* BankletWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1DE6144D2E6E708B0040FD65 /* BankletWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		1DE688052D21629500DB1AFA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1DE688042D21629500DB1AFA /* Localizable.xcstrings */; };
 		1DE736012EB64D2A00573C1A /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE736002EB64D2400573C1A /* HomeView.swift */; };
-		1DE736032EB64D3000573C1A /* HomeActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE736022EB64D2C00573C1A /* HomeActivityView.swift */; };
-		1DE736072EB64D5100573C1A /* HomeSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE736062EB64D4D00573C1A /* HomeSettingsView.swift */; };
+		1DE736032EB64D3000573C1A /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE736022EB64D2C00573C1A /* ActivityView.swift */; };
+		1DE736072EB64D5100573C1A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE736062EB64D4D00573C1A /* SettingsView.swift */; };
 		1DE736092EB64EDA00573C1A /* HomeTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE736082EB64ED700573C1A /* HomeTab.swift */; };
 		1DE7360B2EB654BA00573C1A /* ActivityTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE7360A2EB654B500573C1A /* ActivityTab.swift */; };
 		1DE765B92D36718C00A55D36 /* HomeMoreInformationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE765B82D36718C00A55D36 /* HomeMoreInformationView.swift */; };
@@ -552,8 +551,8 @@
 		1D12F0732D6745DC00EEF511 /* WatchConnectivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchConnectivity.framework; path = System/Library/Frameworks/WatchConnectivity.framework; sourceTree = SDKROOT; };
 		1D13B5692EC5B13000044135 /* AppStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStorage.swift; sourceTree = "<group>"; };
 		1D1400B12D310E9500DC51C0 /* AboutUsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutUsView.swift; sourceTree = "<group>"; };
-		1D1434A22EC9536300FA6CBB /* HomeActivitySheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeActivitySheetView.swift; sourceTree = "<group>"; };
-		1D1434A42EC9A3B400FA6CBB /* HomeActivityTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeActivityTitleView.swift; sourceTree = "<group>"; };
+		1D1434A22EC9536300FA6CBB /* ActivitySheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivitySheetView.swift; sourceTree = "<group>"; };
+		1D1434A42EC9A3B400FA6CBB /* ActivityTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTitleView.swift; sourceTree = "<group>"; };
 		1D1434A62EC9BBED00FA6CBB /* ActivitySheetBg.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivitySheetBg.swift; sourceTree = "<group>"; };
 		1D1434A82EC9BC1A00FA6CBB /* ActivityContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityContent.swift; sourceTree = "<group>"; };
 		1D1434AA2EC9BC4000FA6CBB /* ActivityMusicView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityMusicView.swift; sourceTree = "<group>"; };
@@ -683,7 +682,6 @@
 		1DC2617A2C10936300A5E311 /* pigletRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = pigletRelease.entitlements; sourceTree = "<group>"; };
 		1DC2617B2C1093EA00A5E311 /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = System/Library/Frameworks/MessageUI.framework; sourceTree = SDKROOT; };
 		1DC5248D2ECD913100E48964 /* ActivityCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityCompleteView.swift; sourceTree = "<group>"; };
-		1DC5248F2ECDCDEF00E48964 /* HomeActivityViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeActivityViewModel.swift; sourceTree = "<group>"; };
 		1DC524912ECDDC6D00E48964 /* CreateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateView.swift; sourceTree = "<group>"; };
 		1DC55DBE2D40BE16008A8D5A /* SpacedContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpacedContainer.swift; sourceTree = "<group>"; };
 		1DC6C8252C0B5D4E008A6C92 /* piglet.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = piglet.entitlements; sourceTree = "<group>"; };
@@ -714,8 +712,8 @@
 		1DE6144D2E6E708B0040FD65 /* BankletWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BankletWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1DE688042D21629500DB1AFA /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		1DE736002EB64D2400573C1A /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
-		1DE736022EB64D2C00573C1A /* HomeActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeActivityView.swift; sourceTree = "<group>"; };
-		1DE736062EB64D4D00573C1A /* HomeSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSettingsView.swift; sourceTree = "<group>"; };
+		1DE736022EB64D2C00573C1A /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
+		1DE736062EB64D4D00573C1A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		1DE736082EB64ED700573C1A /* HomeTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTab.swift; sourceTree = "<group>"; };
 		1DE7360A2EB654B500573C1A /* ActivityTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTab.swift; sourceTree = "<group>"; };
 		1DE765B82D36718C00A55D36 /* HomeMoreInformationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeMoreInformationView.swift; sourceTree = "<group>"; };
@@ -855,11 +853,11 @@
 		1D21686B2D9049CA00DC4376 /* ActiveView */ = {
 			isa = PBXGroup;
 			children = (
-				1DE736022EB64D2C00573C1A /* HomeActivityView.swift */,
-				1D1434A22EC9536300FA6CBB /* HomeActivitySheetView.swift */,
-				1D1434A42EC9A3B400FA6CBB /* HomeActivityTitleView.swift */,
-				1D8C38672ECC1B1200F7CAD5 /* HomeActivityBackground */,
-				1D8C38682ECC1B2500F7CAD5 /* HomeActivityContent */,
+				1DE736022EB64D2C00573C1A /* ActivityView.swift */,
+				1D1434A22EC9536300FA6CBB /* ActivitySheetView.swift */,
+				1D1434A42EC9A3B400FA6CBB /* ActivityTitleView.swift */,
+				1D8C38672ECC1B1200F7CAD5 /* ActivityBackground */,
+				1D8C38682ECC1B2500F7CAD5 /* ActivityContent */,
 				1D1434AA2EC9BC4000FA6CBB /* ActivityMusicView.swift */,
 			);
 			path = ActiveView;
@@ -1031,17 +1029,17 @@
 			path = Sound;
 			sourceTree = "<group>";
 		};
-		1D8C38672ECC1B1200F7CAD5 /* HomeActivityBackground */ = {
+		1D8C38672ECC1B1200F7CAD5 /* ActivityBackground */ = {
 			isa = PBXGroup;
 			children = (
 				1D1434A62EC9BBED00FA6CBB /* ActivitySheetBg.swift */,
 				1D8C38692ECC1B4500F7CAD5 /* EmergencyFund.swift */,
 				1D8C38752ECC7B1000F7CAD5 /* LifeSavingsView.swift */,
 			);
-			path = HomeActivityBackground;
+			path = ActivityBackground;
 			sourceTree = "<group>";
 		};
-		1D8C38682ECC1B2500F7CAD5 /* HomeActivityContent */ = {
+		1D8C38682ECC1B2500F7CAD5 /* ActivityContent */ = {
 			isa = PBXGroup;
 			children = (
 				1D1434A82EC9BC1A00FA6CBB /* ActivityContent.swift */,
@@ -1051,7 +1049,7 @@
 				1DC5248D2ECD913100E48964 /* ActivityCompleteView.swift */,
 				1D8C386B2ECC1BA200F7CAD5 /* ActivityErrorView.swift */,
 			);
-			path = HomeActivityContent;
+			path = ActivityContent;
 			sourceTree = "<group>";
 		};
 		1D8E1C51308DF889007A3166 /* Widget */ = {
@@ -1150,7 +1148,8 @@
 		1DBCF41B2EB8DA6600B85BF4 /* SettingsView */ = {
 			isa = PBXGroup;
 			children = (
-				1DE736062EB64D4D00573C1A /* HomeSettingsView.swift */,
+				1DE736062EB64D4D00573C1A /* SettingsView.swift */,
+				1DCB0C542D3759D00037153C /* GeneralView.swift */,
 				1D1400B12D310E9500DC51C0 /* AboutUsView.swift */,
 				1D6A991D2FCF3A2400B28BFC /* AccountSectionView.swift */,
 				1D3E13D62D49ADCC00747D20 /* AnimationView.swift */,
@@ -1158,7 +1157,6 @@
 				1DCB0C562D375ADE0037153C /* BackgroundView.swift */,
 				1D051A142D58F34D004E2736 /* CurrencySymbolView.swift */,
 				1D1237A72FD1203A0052FDD6 /* CurrentPlanView.swift */,
-				1DCB0C542D3759D00037153C /* GeneralView.swift */,
 				1D01B4642EBB0F700022B549 /* HomeSettingRow.swift */,
 				1DD14EDD2EC0311400325DF7 /* LockApp.swift */,
 				1D66C4D62EBDFABF00001CF5 /* MailView.swift */,
@@ -1203,7 +1201,6 @@
 				1D45CAE42FCFCA7100BA028B /* AvatarImage.swift */,
 				1D45CADE2FCFC39200BA028B /* ImagePickerViewController.swift */,
 				1D42C27E2ED9890A007A890A /* IdleTimerManager.swift */,
-				1DC5248F2ECDCDEF00E48964 /* HomeActivityViewModel.swift */,
 				1D8C38652ECC14FF00F7CAD5 /* ActiveViewModel.swift */,
 			);
 			path = ViewModel;
@@ -1728,20 +1725,19 @@
 				1D1434A92EC9BC1C00FA6CBB /* ActivityContent.swift in Sources */,
 				1DD151C12D25B042004B0936 /* PiggyBank.swift in Sources */,
 				1D6E81222ECDFF9800C88269 /* ToastTipsModifier.swift in Sources */,
-				1DC524902ECDCDF000E48964 /* HomeActivityViewModel.swift in Sources */,
 				1D1E110B2D4DBAF9003682EF /* OpenSourceView.swift in Sources */,
-				1DE736032EB64D3000573C1A /* HomeActivityView.swift in Sources */,
+				1DE736032EB64D3000573C1A /* ActivityView.swift in Sources */,
 				1D292D1230C2F9BB0025652C /* ToastViewModifier.swift in Sources */,
 				1D2D847A30958537005DBEE4 /* OutlinedImage.swift in Sources */,
 				1DE45C6A2EB355BB0079F76E /* MainTabView.swift in Sources */,
-				1D1434A52EC9A3B600FA6CBB /* HomeActivityTitleView.swift in Sources */,
+				1D1434A52EC9A3B600FA6CBB /* ActivityTitleView.swift in Sources */,
 				1DD55AF42FCECB6D00A32B61 /* UIDevice.swift in Sources */,
 				1D9E3F7930D247B200C056BB /* PiggyBank+Calculate.swift in Sources */,
 				1DE25D6F2D6230FD00482673 /* AnimationScaleConfig.swift in Sources */,
 				1D06A3E62DFFE95600F145F6 /* TransparentViewController.swift in Sources */,
 				1DEC90702ED7382B00DFDE90 /* SilentMode.swift in Sources */,
 				1D7FE0102D20CD110065AA2E /* WelcomeView.swift in Sources */,
-				1DE736072EB64D5100573C1A /* HomeSettingsView.swift in Sources */,
+				1DE736072EB64D5100573C1A /* SettingsView.swift in Sources */,
 				1D845F4E2D23F3C000EDE480 /* ContentView.swift in Sources */,
 				1D0D91212D472E7E00F287DA /* AppIconView.swift in Sources */,
 				1D80E7CE2C0BC72400A79B96 /* LottieView.swift in Sources */,
@@ -1784,7 +1780,7 @@
 				1D8C386A2ECC1B4600F7CAD5 /* EmergencyFund.swift in Sources */,
 				1D80E7C92C0BC0D300A79B96 /* Color.swift in Sources */,
 				1DBDB12130C3E58100B91D26 /* AsyncOutlinedImageView.swift in Sources */,
-				1D1434A32EC9536400FA6CBB /* HomeActivitySheetView.swift in Sources */,
+				1D1434A32EC9536400FA6CBB /* ActivitySheetView.swift in Sources */,
 				1D4542BC2EF01AEF0042C564 /* Background.swift in Sources */,
 				1DD7E8C62D27F5E200024A96 /* ModelConfigManager.swift in Sources */,
 				1D1124562EE1115500E87CCC /* PiggyBankDraft.swift in Sources */,
@@ -2097,7 +2093,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/piglet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 75;
+				CURRENT_PROJECT_VERSION = 76;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -2149,7 +2145,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/pigletRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 75;
+				CURRENT_PROJECT_VERSION = 76;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;

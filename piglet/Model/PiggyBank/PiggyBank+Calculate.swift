@@ -90,4 +90,10 @@ extension PiggyBank {
         isPinned ? 1 : 0
     }
     
+    // 图标视图
+    var iconImageView: some View {
+        AsyncOutlinedImageView(
+            filename: name
+        )
+    }
 }

@@ -9,12 +9,11 @@ import SwiftUI
 
 struct ActivityContentInputView: View {
     @Environment(\.colorScheme) var colorScheme
-    @EnvironmentObject var homeActivityVM: HomeActivityViewModel
-    @EnvironmentObject var activityVM: ActiveViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     @FocusState.Binding var isFocused: Bool
     var body: some View {
         // 人生存钱罐
-        if homeActivityVM.tab == .LifePiggy {
+        if activityVM.tab == .LifePiggy {
             let viewColor:Color = colorScheme == .light ? Color(hex:"695CFE") : Color(hex:"695CFE").opacity(0.8)
             // MARK: - 人生存钱罐
             switch activityVM.step {
@@ -29,7 +28,7 @@ struct ActivityContentInputView: View {
                 // 目标金额
                 PrivateInputBindingView(text:"Amount",image: .img("whiteBanklet"), color: AppColor.appColor, mode: .display(value: activityVM.input.LifePiggy ?? 0))
             }
-        } else if homeActivityVM.tab == .LifeFund {
+        } else if activityVM.tab == .LifeFund {
             let viewColor:Color = colorScheme == .light ? Color(hex:"FF9A00") : Color(hex:"FF9A00").opacity(0.8)
             // MARK: - 生活保障金
             switch activityVM.step {

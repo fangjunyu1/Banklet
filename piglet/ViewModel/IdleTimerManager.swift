@@ -13,7 +13,7 @@ class IdleTimerManager: ObservableObject {
     var isIdle = false
     var isShowingIdleView = false
     private var timer: Timer?
-    private let timeout: TimeInterval = 10
+    private let timeout: TimeInterval = 30
     
     private init() {
         print("IdleTimerManager 初始化")

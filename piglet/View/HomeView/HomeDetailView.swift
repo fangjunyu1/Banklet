@@ -8,9 +8,20 @@
 import SwiftUI
 import SwiftData
 
+// 交易类型
+enum TradeType: Int, Identifiable {
+    var id: Int {
+        self.rawValue
+    }
+    case deposit
+    case withdraw
+}
+
 struct HomeDetailView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.dismiss) var dismiss
+    @Environment(AppStorageManager.self) var appStorage
+    @State private var tradeStatus:TradeType? = nil
     
     // 当前存钱罐
     var piggyBank: PiggyBank
@@ -31,9 +42,9 @@ struct HomeDetailView: View {
                         // 第二页和其他页：展示图片
                         ForEach(piggyBank.displayImageFileList, id: \.self) { name in
                             // 显示自定义图片
-//                            AsyncOutlinedImageView(
-//                                filename: name
-//                            )
+                            //                            AsyncOutlinedImageView(
+                            //                                filename: name
+                            //                            )
                         }
                     }
                     .ignoresSafeArea()
@@ -62,7 +73,7 @@ struct HomeDetailView: View {
                     .ignoresSafeArea()
                 }
             }
-
+            
             // 底部 TabView
             VStack {
                 Spacer()
@@ -87,7 +98,7 @@ struct HomeDetailView: View {
                         
                         // 取出按钮
                         Button(action: {
-                            
+                            tradeStatus = .withdraw
                         }, label: {
                             HStack {
                                 Image(systemName: "arrow.up.right")
@@ -110,7 +121,7 @@ struct HomeDetailView: View {
                     
                     // 存入按钮
                     Button(action: {
-                        
+                        tradeStatus = .deposit
                     }, label: {
                         HStack(spacing: 10) {
                             Image(systemName: "arrow.down.left")
@@ -134,6 +145,14 @@ struct HomeDetailView: View {
         .edgesIgnoringSafeArea(.top)
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitle(piggyBank.name)
+        .sheet(item: $tradeStatus) { status in
+            NavigationStack {
+                // 存取视图
+                TradeView(piggyBank: piggyBank, status: status)
+                    .presentationDetents([.height(700), .large])
+                    .presentationDragIndicator(.visible)
+            }
+        }
         .background {
             Background()
         }
@@ -144,9 +163,7 @@ struct HomeDetailView: View {
         Group {
             if let name = piggyBank.customImageFileName {
                 // 显示自定义图片
-                AsyncOutlinedImageView(
-                    filename: name
-                )
+                piggyBank.iconImageView
             } else {
                 // 显示默认图标
                 OutlinedImageView(
@@ -174,30 +191,8 @@ struct HomeDetailView: View {
         .environment(SoundManager.shared)
         .environment(AppStorageManager.shared)
         .environment(IAPManager.shared)
+        .environment(ModelConfigManager.shared)    // 加载 iCloud 配置环境
+        .environment(IdleTimerManager.shared)
+        .modelContainer(ModelContainerManager.shared.container)   // 加载 iCloud 容器环境
     }
 }
-
-
-//
-// 删除按钮
-//
-//Button(role: .destructive) {
-//    onDelete()
-//    dismiss()
-//} label: {
-//    Text("Delete")
-//        .fontWeight(.bold)
-//        .lineLimit(1)
-//        .minimumScaleFactor(0.8)
-//        .padding(.horizontal, 10)
-//        .frame(width: 280, height: 60)
-//        .foregroundStyle(.red)
-//        .background(.white)
-//        .cornerRadius(20)
-//        .overlay {
-//            if colorScheme == .light {
-//                RoundedRectangle(cornerRadius: 20)
-//                    .stroke(Color.red, lineWidth: 1)
-//            }
-//        }
-//}

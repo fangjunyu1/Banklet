@@ -1,5 +1,5 @@
 //
-//  HomeActivityView.swift
+//  ActivityView.swift
 //  piglet
 //
 //  Created by 方君宇 on 2025/11/1.
@@ -7,22 +7,22 @@
 
 import SwiftUI
 
-struct HomeActivityView: View {
+struct ActivityView: View {
     @Environment(AppStorageManager.self) var appStorage
     @Environment(SoundManager.self) var soundManager
     @Environment(\.colorScheme) var colorScheme
-    @EnvironmentObject var homeActivityVM: HomeActivityViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     @State private var activitySheet = false
     
     var body: some View {
         ScrollView(showsIndicators: false) {
             // Tab切换列表
-            HomeActivityTabView()
-                .onChange(of: homeActivityVM.tab) { oldValue, newValue in
+            ActivityTabView()
+                .onChange(of: activityVM.tab) { oldValue, newValue in
                     // 振动
                     HapticManager.shared.selectionChanged()
                     if appStorage.isActivityMusic {
-                        homeActivityVM.playMusicForCurrentTab(for: homeActivityVM.tab)
+                        activityVM.playMusicForCurrentTab(for: activityVM.tab)
                     }
                 }
             Spacer().frame(height:20)
@@ -35,8 +35,8 @@ struct HomeActivityView: View {
                     .modifier(ButtonModifier())
             })
             .sheet(isPresented: $activitySheet) {
-                HomeActivitySheetView()
-                    .environment(homeActivityVM)
+                ActivitySheetView()
+                    .environment(activityVM)
             }
             Spacer()
         }
@@ -47,22 +47,22 @@ struct HomeActivityView: View {
             }
         }
         .background {
-            HomeActivityViewBackground(activityTab: $homeActivityVM.tab)
+            ActivityViewBackground(activityTab: $activityVM.tab)
         }
-        .environment(homeActivityVM)
+        .environment(activityVM)
     }
 }
 
-private struct HomeActivityTabView: View {
+private struct ActivityTabView: View {
     @Environment(\.colorScheme) var colorScheme
-    @EnvironmentObject var homeActivity: HomeActivityViewModel
+    @EnvironmentObject var activity: ActivityViewModel
     let imgHeight: CGFloat = 380
     let imgWidth: CGFloat = 280
     var TabHeight: CGFloat { imgHeight + 60 }
     
     var body: some View {
         let imgOpacity = colorScheme == .light ? 1 : 0.8
-        TabView(selection: $homeActivity.tab) {
+        TabView(selection: $activity.tab) {
             ForEach(ActivityTab.allCases) { item in
                 Image(item.image)
                     .resizable()
@@ -70,7 +70,7 @@ private struct HomeActivityTabView: View {
                     .frame(width: imgWidth, height: imgHeight)
                     .cornerRadius(30)
                     .shadow(radius: 1)
-                    .overlay { HomeActivityTabTextView(item: item)}
+                    .overlay { ActivityTabTextView(item: item)}
                     .offset(y: -15)
                     .tag(item)
                     .opacity(imgOpacity)
@@ -81,7 +81,7 @@ private struct HomeActivityTabView: View {
     }
 }
 
-private struct HomeActivityTabTextView: View {
+private struct ActivityTabTextView: View {
     var item: ActivityTab
     var body: some View {
         HStack {
@@ -108,22 +108,22 @@ private struct HomeActivityTabTextView: View {
     }
 }
 
-private struct HomeActivityViewBackground: View {
+private struct ActivityViewBackground: View {
     @Binding var activityTab:ActivityTab
     var body: some View {
         switch activityTab {
         case .LifePiggy:
             Image("life0")
-                .HomeActivityBgView()
+                .ActivityBgView()
         case .LifeFund:
             Image("life1")
-                .HomeActivityBgView()
+                .ActivityBgView()
         }
     }
 }
 
 extension Image {
-    func HomeActivityBgView() -> some View{
+    func ActivityBgView() -> some View{
         self
             .resizable()
             .scaledToFill()
@@ -135,10 +135,10 @@ extension Image {
 
 #Preview {
     NavigationStack {
-        HomeActivityView()
+        ActivityView()
             .environment(AppStorageManager.shared)
             .environment(SoundManager.shared)
-            .environment(HomeActivityViewModel())
+            .environment(ActivityViewModel())
             .environment(\.locale, .init(identifier: "ta"))
     }
 }

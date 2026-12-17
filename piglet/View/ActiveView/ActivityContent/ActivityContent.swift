@@ -1,5 +1,5 @@
 //
-//  HomeActivitySheetContentView.swift
+//  ActivitySheetContentView.swift
 //  piglet
 //
 //  Created by 方君宇 on 2025/11/16.
@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ActivityContentView: View {
-    @EnvironmentObject var activityVM: ActiveViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     @FocusState.Binding var isFocused: Bool
     var body: some View {
         ZStack {
@@ -26,7 +26,7 @@ struct ActivityContentView: View {
                 // 确认按钮
                 ActivityContentButtonView(isFocused: $isFocused)
             }
-            .modifier(HomeActivitySheetContentModifier())
+            .modifier(ActivitySheetContentModifier())
             .modifier(KeyboardAdaptive())
             // 错误吐司信息
             ActivityErrorView()
@@ -38,16 +38,15 @@ struct ActivityContentView: View {
     NavigationStack {
         VStack{}
             .sheet(isPresented: .constant(true)) {
-                HomeActivitySheetView()
-                    .environment(ActiveViewModel())
-                    .environment(HomeActivityViewModel())
+                ActivitySheetView()
+                    .environment(ActivityViewModel())
                     .environment(IdleTimerManager.shared)
             }
     }
 }
 
 
-private struct HomeActivitySheetContentModifier: ViewModifier {
+private struct ActivitySheetContentModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(.top,26)

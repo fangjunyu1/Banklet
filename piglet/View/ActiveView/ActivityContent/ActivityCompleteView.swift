@@ -8,12 +8,12 @@
 import SwiftUI
 
 struct ActivityCompleteView: View {
-    @EnvironmentObject var activityVM: ActiveViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     var body: some View {
         VStack {
             // 标题 - 创建完成
             Text("Creation completed")
-                .modifier(HomeActivityTitleModifier())
+                .modifier(ActivityTitleModifier())
             
             LottieView(filename: "check1", isPlaying: true, playCount: 1, isReversed: false)
                 .scaledToFit()

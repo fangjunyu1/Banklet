@@ -10,7 +10,7 @@ import SwiftUI
 // 生活保障金 - 月份选择视图
 struct LifeFundView: View {
     @Environment(\.colorScheme) var colorScheme
-    @EnvironmentObject var activityVM: ActiveViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     let monthList: [Int] = [1,3,6,9,12,24]
     var body: some View {
         VStack {

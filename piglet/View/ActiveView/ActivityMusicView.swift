@@ -1,5 +1,5 @@
 //
-//  HomeActivityToolbarMusicView.swift
+//  ActivityToolbarMusicView.swift
 //  piglet
 //
 //  Created by 方君宇 on 2025/11/16.
@@ -11,11 +11,10 @@ struct ActivityMusicView: View {
     @Environment(AppStorageManager.self) var appStorage
     @Environment(SoundManager.self) var soundManager
     @Environment(\.colorScheme) var colorScheme
-    @EnvironmentObject var homeActivityVM: HomeActivityViewModel
-    @EnvironmentObject var activityVM: ActiveViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     
     private func playMusicForCurrentTab() {
-        switch homeActivityVM.tab {
+        switch activityVM.tab {
         case .LifePiggy:
             soundManager.playBackgroundMusic(named: "life0")
         case .LifeFund:
@@ -48,9 +47,9 @@ struct ActivityMusicView: View {
 
 #Preview {
     NavigationStack {
-        HomeActivityView()
+        ActivityView()
             .environment(AppStorageManager.shared)
             .environment(SoundManager.shared)
-            .environment(HomeActivityViewModel())
+            .environment(ActivityViewModel())
     }
 }

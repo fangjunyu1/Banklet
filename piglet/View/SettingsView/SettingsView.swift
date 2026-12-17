@@ -1,5 +1,5 @@
 //
-//  HomeSettingsView.swift
+//  SettingsView.swift
 //  piglet
 //
 //  Created by 方君宇 on 2025/11/1.
@@ -9,7 +9,7 @@ import SwiftUI
 import SwiftData
 import MessageUI
 
-struct HomeSettingsView: View {
+struct SettingsView: View {
     @Environment(\.openURL) var openURL
     @Environment(\.colorScheme) var colorScheme
     @EnvironmentObject var appStorage: AppStorageManager
@@ -185,10 +185,10 @@ struct HomeSettingsView: View {
     }
 }
 
-private struct PreviewHomeSettingsView: View {
+private struct PreviewSettingsView: View {
     var body: some View {
         NavigationStack {
-            HomeSettingsView()
+            SettingsView()
                 .background {
                     AppColor.appBgGrayColor
                         .ignoresSafeArea()

@@ -1,5 +1,5 @@
 //
-//  HomeActivitySheetView.swift
+//  ActivitySheetView.swift
 //  piglet
 //
 //  Created by 方君宇 on 2025/11/16.
@@ -7,11 +7,10 @@
 
 import SwiftUI
 
-struct HomeActivitySheetView: View {
-    @EnvironmentObject var idleManager: IdleTimerManager
+struct ActivitySheetView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.dismiss) var dismiss
-    @State private var activityVM = ActiveViewModel()
+    @State private var activityVM = ActivityViewModel()
     @FocusState private var isFocused: Bool
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -23,7 +22,7 @@ struct HomeActivitySheetView: View {
                 ActivityContentView(isFocused: $isFocused)
             }
             // 顶部返回按钮和标题
-            HomeActivityTitleView()
+            ActivityTitleView()
         }
         .ignoresSafeArea()
         .onTapGesture {
@@ -32,22 +31,10 @@ struct HomeActivitySheetView: View {
             }
         }
         .environment(activityVM)
-        .onAppear {
-            // 显示时，设置标志位为 true
-            print("显示交易视图，关闭计时器")
-            idleManager.isShowingIdleView = true
-            idleManager.stopTimer()
-        }
-        .onDisappear {
-            // 隐藏时，设置标志位为 false
-            print("关闭交易视图，重启计时器")
-            idleManager.isShowingIdleView = false
-            idleManager.resetTimer()
-        }
     }
 }
 
-struct HomeActivityTitleModifier: ViewModifier {
+struct ActivityTitleModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .font(.title2)
@@ -55,7 +42,7 @@ struct HomeActivityTitleModifier: ViewModifier {
             .fixedSize(horizontal: false, vertical: true)
     }
 }
-struct HomeActivityFootNoteModifier: ViewModifier {
+struct ActivityFootNoteModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .font(.footnote)
@@ -68,14 +55,12 @@ struct HomeActivityFootNoteModifier: ViewModifier {
     NavigationStack {
         VStack{}
             .sheet(isPresented: .constant(true)) {
-                let hvm = HomeActivityViewModel()
-                let vm = ActiveViewModel()
-                HomeActivitySheetView()
+                let vm = ActivityViewModel()
+                ActivitySheetView()
                     .environment(vm)
-                    .environment(hvm)
                     .environment(IdleTimerManager.shared)
                     .onAppear {
-                        hvm.tab = .LifePiggy
+                        vm.tab = .LifePiggy
                     }
             }
             .environment(\.locale, .init(identifier: "ru"))

@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct LifeSavingsView: View {
-    @EnvironmentObject var activityVM: ActiveViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     var body: some View {
         VStack(spacing: 5) {
             ForEach(activityVM.lifeSavingRows) { row in
@@ -37,14 +37,12 @@ struct LifeSavingsView: View {
     NavigationStack {
         VStack{}
             .sheet(isPresented: .constant(true)) {
-                let hvm = HomeActivityViewModel()
-                let vm = ActiveViewModel()
-                HomeActivitySheetView()
+                let vm = ActivityViewModel()
+                ActivitySheetView()
                     .environment(vm)
-                    .environment(hvm)
                     .environment(IdleTimerManager.shared)
                     .onAppear {
-                        hvm.tab = .LifePiggy
+                        vm.tab = .LifePiggy
                     }
             }
     }

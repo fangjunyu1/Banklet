@@ -1,5 +1,5 @@
 //
-//  HomeActivitySheetBackground.swift
+//  ActivitySheetBackground.swift
 //  piglet
 //
 //  Created by 方君宇 on 2025/11/16.
@@ -9,8 +9,7 @@ import SwiftUI
 
 struct ActivitySheetBgView: View {
     @Environment(\.colorScheme) var colorScheme
-    @EnvironmentObject var homeActivityVM: HomeActivityViewModel
-    @EnvironmentObject var activityVM: ActiveViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     
     var body: some View {
         let imgOpacity = colorScheme == .light ? 0 : 0.3
@@ -21,7 +20,7 @@ struct ActivitySheetBgView: View {
                 Rectangle()
                     .overlay {
                         // 背景图片
-                        Image(homeActivityVM.tab.image)
+                        Image(activityVM.tab.image)
                             .resizable()
                             .scaledToFill()
                             .overlay {
@@ -38,14 +37,13 @@ struct ActivitySheetBgView: View {
 }
 
 private struct SheetView: View {
-    @EnvironmentObject var homeActivityVM: HomeActivityViewModel
-    @EnvironmentObject var activityVM: ActiveViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     var body: some View {
         VStack {
             // 人生存钱罐
-            if homeActivityVM.tab == .LifePiggy {
+            if activityVM.tab == .LifePiggy {
                 LifeSavingsView()
-            } else if homeActivityVM.tab == .LifeFund {
+            } else if activityVM.tab == .LifeFund {
                 // 生活存钱罐
                 LifeFundView()
             }
@@ -57,10 +55,10 @@ private struct SheetView: View {
     NavigationStack {
         VStack{}
             .sheet(isPresented: .constant(true)) {
-                HomeActivitySheetView()
+                ActivitySheetView()
                     .environment(AppStorageManager.shared)
                     .environment(SoundManager.shared)
-                    .environment(HomeActivityViewModel())
+                    .environment(ActivityViewModel())
             }
     }
 }

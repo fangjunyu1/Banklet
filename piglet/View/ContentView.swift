@@ -17,7 +17,7 @@ struct ContentView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(AppStorageManager.self) var appStorage
     @Environment(SoundManager.self) var sound
-    @State private var homeActivityVM = HomeActivityViewModel()
+    @State private var activityVM = ActivityViewModel()
     @Query(sort: \SavingsRecord.date, order: .reverse)
     var savingsRecords: [SavingsRecord]  // 存取次数
     @State private var selectedTab = HomeTab.home  // 当前选择的Tab
@@ -39,10 +39,10 @@ struct ContentView: View {
                             }
                             // 活动视图
                         case .activity:
-                            HomeActivityView()
+                            ActivityView()
                             // 统计视图
                         case .settings:
-                            HomeSettingsView()
+                            SettingsView()
                         }
                     }
                     // 液态玻璃 TabView 视图
@@ -66,7 +66,7 @@ struct ContentView: View {
                     guard newPhase == .active else { return }
                     // 播放音乐
                     if appStorage.isActivityMusic {
-                        homeActivityVM.playMusicForCurrentTab(for: homeActivityVM.tab)    // 播放音乐
+                        activityVM.playMusicForCurrentTab(for: activityVM.tab)    // 播放音乐
                     }
                 }
                 // 监听应用状态，如果返回，则调用 Widget 保存数据
@@ -89,8 +89,7 @@ struct ContentView: View {
                 .navigationDestination(isPresented: $showCreateView) {
                     CreateView()
                 }
-                .environment(idleManager)
-                .environment(homeActivityVM)
+                .environment(activityVM)
             }
             // 静默模式
             if idleManager.isIdle {

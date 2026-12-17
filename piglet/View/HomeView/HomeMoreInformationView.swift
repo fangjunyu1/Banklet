@@ -10,7 +10,6 @@ import SwiftData
 
 struct HomeMoreInformationView: View {
     @Environment(\.colorScheme) var colorScheme
-    @EnvironmentObject var idleManager: IdleTimerManager
     @Environment(\.modelContext) var context
     @Environment(\.dismiss) var dismiss
     @State private var isEdit = false
@@ -101,18 +100,6 @@ struct HomeMoreInformationView: View {
                     print("点击了背景")
                     isFocused = false
                 }
-        }
-        .onAppear {
-            // 显示时，设置标志位为 true
-            print("显示交易视图，关闭计时器")
-            idleManager.isShowingIdleView = true
-            idleManager.stopTimer()
-        }
-        .onDisappear {
-            // 隐藏时，设置标志位为 false
-            print("关闭交易视图，重启计时器")
-            idleManager.isShowingIdleView = false
-            idleManager.resetTimer()
         }
     }
 }

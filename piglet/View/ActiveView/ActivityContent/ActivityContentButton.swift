@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ActivityContentButtonView: View {
-    @EnvironmentObject var activityVM: ActiveViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     @FocusState.Binding var isFocused: Bool
     var body: some View {
         VStack(spacing: 10) {
@@ -22,11 +22,10 @@ struct ActivityContentButtonView: View {
 
 // 取消按钮
 private struct ContentCancelButtonView: View {
-    @EnvironmentObject var homeActivityVM: HomeActivityViewModel
-    @EnvironmentObject var activityVM: ActiveViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     var body: some View {
         Button(action: {
-            activityVM.cancelButton(for:homeActivityVM.tab)
+            activityVM.cancelButton(for:activityVM.tab)
         }, label: {
             Text("Cancel")
                 .modifier(GrayTextModifier())
@@ -38,8 +37,7 @@ private struct ContentCancelButtonView: View {
 }
 
 private struct ContentDisplayButtonView: View {
-    @EnvironmentObject var homeActivityVM: HomeActivityViewModel
-    @EnvironmentObject var activityVM: ActiveViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     @FocusState.Binding var isFocused: Bool
     @Environment(\.dismiss) var dismiss
     var body: some View {
@@ -48,10 +46,10 @@ private struct ContentDisplayButtonView: View {
             // 计算阶段 - 显示计算
             if activityVM.step == .calculate {
                 isFocused = false
-                activityVM.calculateButton(for: homeActivityVM.tab)
+                activityVM.calculateButton(for: activityVM.tab)
             } else if activityVM.step == .create {
                 // 创建阶段 - 创建存钱罐
-                activityVM.createButton(for: homeActivityVM.tab)
+                activityVM.createButton(for: activityVM.tab)
             } else if activityVM.step == .complete {
                 dismiss()
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {

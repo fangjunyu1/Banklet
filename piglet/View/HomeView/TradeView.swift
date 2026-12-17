@@ -8,40 +8,54 @@
 import SwiftUI
 import StoreKit
 
+
 struct TradeView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
-    @EnvironmentObject var idleManager: IdleTimerManager
-    @EnvironmentObject var appStorage: AppStorageManager
+    @Environment(\.modelContext) var context
+    @Environment(AppStorageManager.self) var appStorage
+    
     // 管理存钱/取钱状态和是否显示TradeView
     @FocusState private var focus: Field?
+    
+    // 传入存钱罐对象
+    var piggyBank: PiggyBank
+    // 存取状态
+    var status: TradeType
     
     @State private var amount: Double?
     @State private var remark: String = ""
     @State private var date: Date?
-    @State private var tradeStatus: TradeStatus = .prepare
-    @State private var context = ModelContainerManager.shared.context
     
     var body: some View {
         ZStack {
+            // 背景颜色
             Background()
                 .ignoresSafeArea()
             
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 22) {
-                    Spacer()
-                    piggyBankButtonView
-                        .padding(.horizontal, 20)
-                        .padding(.top, 12)
-                        .padding(.bottom, 12)
+                    // 存钱输入框
+                    amountInputCard
+                    
+                    // 备注视图
+                    if appStorage.isAccessNotes {
+                        noteInputCard
+                    }
+                    
+                    // 按钮视图
+                    ButtonView
                 }
                 .padding(.horizontal, 20)
-                .padding(.top, 20)
-                .padding(.bottom, 120)
+//                .padding(.top, 20)
+//                .padding(.bottom, 120)
             }
         }
+        .navigationTitle(navigationTitleText)
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
+            // 完成按钮
+            ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     dismiss()
                 } label: {
@@ -50,19 +64,7 @@ struct TradeView: View {
                 }
             }
             
-            if appStorage.isDebtModel {
-                ToolbarItem(placement: .principal) {
-                    Text("Debt Model")
-                        .font(.footnote)
-                        .fontWeight(.medium)
-                        .foregroundColor(Color(hex: "FF7D14"))
-                        .padding(.vertical, 6)
-                        .padding(.horizontal, 12)
-                        .background(Color(hex: "FF7D14").opacity(0.1))
-                        .clipShape(Capsule())
-                }
-            }
-            
+            // 输入框的完成按钮
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
                 
@@ -76,60 +78,10 @@ struct TradeView: View {
         }
         .onAppear {
             focus = .amount
-            
-            print("显示交易视图，关闭计时器")
-            idleManager.isShowingIdleView = true
-            idleManager.stopTimer()
-        }
-        .onDisappear {
-            print("关闭交易视图，重启计时器")
-            idleManager.isShowingIdleView = false
-            idleManager.resetTimer()
         }
     }
     
-    @ViewBuilder
-    private func prepareContent(piggyBank: PiggyBank) -> some View {
-        VStack(spacing: 20) {
-            // 存钱罐图标、名称和存入/取出状态
-            piggyBankHeaderView(piggyBank: piggyBank)
-            // 存钱输入框
-            amountInputCard
-            
-            if appStorage.isAccessNotes {
-                noteInputCard
-            }
-        }
-    }
-    
-    private func piggyBankHeaderView(piggyBank: PiggyBank) -> some View {
-        VStack(spacing: 12) {
-            ZStack {
-                Circle()
-                    .stroke(.gray.opacity(0.16), style: StrokeStyle(lineWidth: 10, lineCap: .round))
-                
-//                Circle()
-//                    .trim(from: 0, to: piggyBank.progress)
-//                    .stroke(AppColor.appColor, style: StrokeStyle(lineWidth: 10, lineCap: .round))
-//                    .rotationEffect(.degrees(-90))
-//                    .animation(.easeInOut(duration: 0.3), value: piggyBank.progress)
-                
-                Image(systemName: piggyBank.icon)
-                    .font(.system(size: 30, weight: .medium))
-                    .foregroundColor(AppColor.gray)
-            }
-            .frame(width: 86, height: 86)
-            
-            Text(LocalizedStringKey(piggyBank.name))
-                .font(.headline)
-                .foregroundColor(AppColor.gray)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            
-        }
-        .frame(maxWidth: .infinity)
-    }
-    
+    // 输入视图
     private var amountInputCard: some View {
         VStack(spacing: 14) {
             HStack {
@@ -170,69 +122,43 @@ struct TradeView: View {
         .cornerRadius(24)
     }
     
+    // MARK: 备注视图
     private var noteInputCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Notes")
-                .font(.footnote)
-                .modifier(GrayTextModifier())
-            
             TextField(text: $remark) {
-                Text("Add notes")
+                Text("Add Note (Optional)")
                     .foregroundColor(.gray.opacity(0.5))
             }
-            .font(.body)
             .focused($focus, equals: .note)
             .onChange(of: remark) {
+                // 输入备注时，触发震动效果
                 HapticManager.shared.selectionChanged()
             }
         }
         .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color("defaultBackground"))
         .cornerRadius(18)
     }
     
-    private var piggyBankButtonView: some View {
+    // MARK: 确认按钮
+    private var ButtonView: some View {
         VStack(spacing: 14) {
             Button {
+                // 振动效果
                 HapticManager.shared.selectionChanged()
+                // 取消聚焦
                 focus = nil
+                // 执行存钱代码
+                if let amount = amount,
+                    amount.isFinite,
+                    amount > 0 {
+                    piggyBank.deposit(amount: amount, context: context)
+                }
                 
             } label: {
-                    Text("Completed")
-                        .modifier(ButtonModifier())
+                Text(status == .deposit ? "Confirm Deposit" : "Confirm Withdrawal")
+                    .modifier(ButtonModifier(disableStats: amount == nil || amount == 0))
             }
-            .disabled(
-                tradeStatus == .loading ||
-                (tradeStatus == .prepare && amount == nil && amount == 0)
-            )
-            
-            if tradeStatus != .finish {
-                Button {
-                    HapticManager.shared.selectionChanged()
-                    focus = nil
-                } label: {
-                    Text("Cancel")
-                        .font(.subheadline)
-                        .modifier(GrayTextModifier())
-                }
-            }
-        }
-    }
-    
-    func createRecord(piggyBank:PiggyBank?,saveMoney: Bool) {
-        // 创建存钱记录
-        let record = SavingsRecord(amount: amount ?? 0, date: Date(), saveMoney: saveMoney, note: remark.isEmpty ? nil : remark, piggyBank: piggyBank)
-            context.insert(record) // 将对象插入到上下文中
-        
-        // 如果存入金额大于目标金额，标记完成时间
-        if let piggyBank = piggyBank,piggyBank.amount > piggyBank.targetAmount {
-            piggyBank.completionDate = Date()
-        }
-        do {
-            try context.save() // 提交上下文中的所有更改
-        } catch {
-            print("保存失败: \(error)")
         }
     }
     
@@ -243,7 +169,40 @@ struct TradeView: View {
     }
 }
 
+// MARK: TradeView 计算属性
+extension TradeView {
+    var navigationTitleText: LocalizedStringKey {
+        switch status {
+        case .deposit:
+            "Deposit"
+        case .withdraw:
+            "Withdraw"
+        }
+    }
+}
+
 enum Field {
     case amount
     case note
+}
+
+#Preview {
+    @Previewable @Namespace var namespace
+    
+    NavigationView {
+        HomeDetailView(
+            piggyBank: PiggyBank.PiggyBanks[1],
+            namespace: namespace
+        ) {
+            // 不传递删除逻辑
+            print("删除存钱罐")
+        }
+        .modelContainer(PiggyBank.preview)
+        .environment(SoundManager.shared)
+        .environment(AppStorageManager.shared)
+        .environment(IAPManager.shared)
+        .environment(ModelConfigManager.shared)    // 加载 iCloud 配置环境
+        .environment(IdleTimerManager.shared)
+        .modelContainer(ModelContainerManager.shared.container)   // 加载 iCloud 容器环境
+    }
 }

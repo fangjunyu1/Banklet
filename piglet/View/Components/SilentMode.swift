@@ -10,7 +10,6 @@ import SwiftUI
 struct SlientMode: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(AppStorageManager.self) var appStorage
-    @Environment(IdleTimerManager.self) var idleManager
     @Binding var isSlientMode: Bool
     var body: some View {
         var buttonColor: Color {
@@ -50,17 +49,6 @@ struct SlientMode: View {
             }
             .background {
                 BackgroundImgView()
-            }
-            .onAppear {
-                // 显示时，设置标志位为 true
-                print("静默视图显示，设置 isShowingIdleView = true")
-                idleManager.isShowingIdleView = true
-            }
-            .onDisappear {
-                // 隐藏时，设置标志位为 false
-                print("静默视图隐藏，设置 isShowingIdleView = false")
-                idleManager.isShowingIdleView = false
-                idleManager.resetTimer()
             }
         }
     }

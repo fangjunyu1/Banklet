@@ -8,28 +8,27 @@
 import SwiftUI
 
 struct ActivityContentTitleView: View {
-    @EnvironmentObject var homeActivityVM: HomeActivityViewModel
-    @EnvironmentObject var activityVM: ActiveViewModel
+    @EnvironmentObject var activityVM: ActivityViewModel
     var body: some View {
         VStack(spacing: 10) {
-            if homeActivityVM.tab == .LifePiggy {
+            if activityVM.tab == .LifePiggy {
                 // 人生存钱罐
                 // 标题和副标题
                 Text("Calculate your lifetime wealth")
-                    .modifier(HomeActivityTitleModifier())
+                    .modifier(ActivityTitleModifier())
                 Text("Based on your current age and salary, it automatically calculates your career starting point, retirement age, and salary growth rate, and calculates your lifetime wealth.")
                     .lineLimit(3)
                     .minimumScaleFactor(0.8)
-                    .modifier(HomeActivityFootNoteModifier())
-            } else if homeActivityVM.tab == .LifeFund {
+                    .modifier(ActivityFootNoteModifier())
+            } else if activityVM.tab == .LifeFund {
                 // 生活保障金或紧急备用金
                 // 标题和副标题
                 Text("Addressing future risks")
-                    .modifier(HomeActivityTitleModifier())
+                    .modifier(ActivityTitleModifier())
                 Text("It is recommended to prepare 3-6 months' worth of living expenses to cope with temporary unemployment, medical expenses, or other emergencies.")
                     .lineLimit(3)
                     .minimumScaleFactor(0.8)
-                    .modifier(HomeActivityFootNoteModifier())
+                    .modifier(ActivityFootNoteModifier())
             }
         }
         .multilineTextAlignment(.center)

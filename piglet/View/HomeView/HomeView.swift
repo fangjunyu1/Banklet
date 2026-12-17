@@ -30,7 +30,6 @@ struct HomeView: View {
     @Environment(\.scenePhase) var scenePhase
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.modelContext) var context
-    @EnvironmentObject var idleManager: IdleTimerManager
     @Environment(AppStorageManager.self) var appStorage
     @State private var showCreateView = false
     @State private var showMoreInformation = false
@@ -356,9 +355,7 @@ struct HomeView: View {
                 Group {
                     if let name = piggyBank.customImageFileName {
                         // 显示自定义图片
-                        AsyncOutlinedImageView(
-                            filename: name
-                        )
+                        piggyBank.iconImageView
                     } else {
                         // 显示默认图标
                         OutlinedImageView(
@@ -559,11 +556,9 @@ private struct HomeDeleteSheet: View {
                     if let item = item {
                         // 存钱罐贴纸
                         Group {
-                            if let name = item.customImageFileName {
+                            if item.customImageFileName != nil {
                                 // 显示自定义图片
-                                AsyncOutlinedImageView(
-                                    filename: name
-                                )
+                                item.iconImageView
                             } else {
                                 // 显示默认图标
                                 OutlinedImageView(

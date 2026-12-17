@@ -1,5 +1,5 @@
 //
-//  ActiveViewModel.swift
+//  ActivityViewModel.swift
 //  piglet
 //
 //  Created by 方君宇 on 2025/11/18.
@@ -10,7 +10,7 @@ import SwiftData
 
 @Observable
 @MainActor
-final class ActiveViewModel:ObservableObject {
+final class ActivityViewModel:ObservableObject {
     
     var input = ActivityInput()
     var step: ActivityStep = .calculate
@@ -21,6 +21,19 @@ final class ActiveViewModel:ObservableObject {
     private let growthRate: Double = 0.05     // 薪资增长率 (如 0.05 表示 5%)
     private let startingAge: Int = 18    // 起始年龄
     private let retirementAge: Int = 65     // 预期退休年龄
+    
+    // 列表
+    var tab: ActivityTab = .LifePiggy
+    
+    // MARK: - 播放音乐
+    func playMusicForCurrentTab(for tab: ActivityTab) {
+        switch tab {
+        case .LifePiggy:
+            SoundManager.shared.playBackgroundMusic(named: "life0")
+        case .LifeFund:
+            SoundManager.shared.playBackgroundMusic(named: "life1")
+        }
+    }
     
     // MARK: - 处理计算界面的点击手势
     func calculateButton(for tab: ActivityTab) {
@@ -223,11 +236,11 @@ final class ActiveViewModel:ObservableObject {
         
         // Step 4: 创建新的人生存钱罐
         let piggyBank = PiggyBank(
-                                  dataVersion: 2,   // 数据版本
-                                  name: "LifePiggy", // 存钱罐名称
-                                  optionalTargetAmount: Double(input.LifePiggy ?? 0 ),    // 目标金额
-                                  bankType: PiggyBankType.lifeSaving   // 存钱罐类型
-                                  )
+            dataVersion: 2,   // 数据版本
+            name: "LifePiggy", // 存钱罐名称
+            optionalTargetAmount: Double(input.LifePiggy ?? 0 ),    // 目标金额
+            bankType: PiggyBankType.lifeSaving   // 存钱罐类型
+        )
         
         context.insert(piggyBank) // 将对象插入到上下文中
         
@@ -264,7 +277,7 @@ final class ActiveViewModel:ObservableObject {
             name: "LifeFund", // 存钱罐名称
             optionalTargetAmount: Double(input.lifeFund ?? 0 ),    // 目标金额
             bankType: PiggyBankType.lifeFund   // 存钱罐类型
-            )
+        )
         
         
         context.insert(piggyBank) // 将对象插入到上下文中
