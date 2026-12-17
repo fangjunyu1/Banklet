@@ -95,7 +95,7 @@ struct HomeView: View {
     
     // 存入总金额
     private var totalAmount: Double {
-        allPiggyBank.reduce(0) { $0 + $1.amount }
+        allPiggyBank.reduce(0) { $0 + $1.currentBalance }
     }
     
     // 存钱罐数量
@@ -333,7 +333,17 @@ struct HomeView: View {
         let onDelete: () -> Void
         
         var body: some View {
-            VStack(spacing: 2) {
+            
+            let balance = piggyBank.currentBalance
+
+                let progress = piggyBank.progress
+
+            print("存钱罐: \(piggyBank.name)")
+                print("PiggyBankCard 重新计算")
+                print("当前余额：\(balance)")
+                print("当前进度：\(progress ?? 0)")
+            
+            return VStack(spacing: 2) {
                 // 存满后显示
                 if let progress = piggyBank.progress,
                    progress == 1  {
@@ -353,7 +363,7 @@ struct HomeView: View {
                 
                 // 存钱罐贴纸
                 Group {
-                    if let name = piggyBank.customImageFileName {
+                    if piggyBank.customImageFileName != nil {
                         // 显示自定义图片
                         piggyBank.iconImageView
                     } else {
@@ -391,13 +401,22 @@ struct HomeView: View {
                 
                 // 存钱进度，存满则不显示
                 if let progress = piggyBank.progress,
+                    let progressText = piggyBank.progressText,
                    progress < 1 {
-                    Text(verbatim: piggyBank.progressText)
+                    Text(verbatim: progressText)
                         .fontWeight(.semibold)
                         .font(.subheadline)
                         .foregroundStyle(AppColor.gray)
-                } else {
                 }
+                
+                // 用于调试的目标金额
+                 VStack {
+                     Text("当前金额: \(piggyBank.currentBalance.formatted())")
+                     Text("目标金额: \(piggyBank.effectiveTargetAmount?.formatted() ?? "0")")
+                     Text("当前进度: \(piggyBank.progress?.formatted() ?? "nil")")
+                 }
+                 .font(.footnote)
+                 .foregroundStyle(AppColor.darkGray)
             }
             .contentShape(Rectangle())
             .padding(.horizontal, 20)

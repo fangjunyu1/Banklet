@@ -24,8 +24,31 @@ struct TradeView: View {
     var status: TradeType
     
     @State private var amount: Double?
-    @State private var remark: String = ""
-    @State private var date: Date?
+    @State private var note: String = ""
+    
+    // 按钮命令
+    func buttonAction() {
+        // 振动效果
+        HapticManager.shared.selectionChanged()
+        // 取消聚焦
+        focus = nil
+        // 执行存钱/取钱代码
+        if let amount {
+            switch status {
+            case .deposit:
+                piggyBank.deposit(amount: amount, context: context, note: note)
+            case .withdraw:
+                piggyBank.withdraw(amount: amount, context: context, note: note)
+            }
+        }
+        
+        print("当前存钱罐金额:\(piggyBank.currentBalance)")
+        print("当前目标金额:\(piggyBank.optionalTargetAmount)")
+        print("当前存钱罐进度:\(piggyBank.progressText)")
+        
+        // 退出当前视图
+        dismiss()
+    }
     
     var body: some View {
         ZStack {
@@ -125,12 +148,12 @@ struct TradeView: View {
     // MARK: 备注视图
     private var noteInputCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            TextField(text: $remark) {
+            TextField(text: $note) {
                 Text("Add Note (Optional)")
                     .foregroundColor(.gray.opacity(0.5))
             }
             .focused($focus, equals: .note)
-            .onChange(of: remark) {
+            .onChange(of: note) {
                 // 输入备注时，触发震动效果
                 HapticManager.shared.selectionChanged()
             }
@@ -144,17 +167,7 @@ struct TradeView: View {
     private var ButtonView: some View {
         VStack(spacing: 14) {
             Button {
-                // 振动效果
-                HapticManager.shared.selectionChanged()
-                // 取消聚焦
-                focus = nil
-                // 执行存钱代码
-                if let amount = amount,
-                    amount.isFinite,
-                    amount > 0 {
-                    piggyBank.deposit(amount: amount, context: context)
-                }
-                
+                buttonAction()
             } label: {
                 Text(status == .deposit ? "Confirm Deposit" : "Confirm Withdrawal")
                     .modifier(ButtonModifier(disableStats: amount == nil || amount == 0))

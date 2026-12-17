@@ -23,18 +23,18 @@ struct GeneralView: View {
                     // 图标
                     if UIApplication.shared.supportsAlternateIcons {
                         NavigationLink(destination: AppIconView()) {
-                            HomeSettingRow(color: .color("EAA22A"),icon: .img("icon"),title: "Icon", accessory: .none)
+                            SettingRow(color: .color("EAA22A"),icon: .img("icon"),title: "Icon", accessory: .none)
                         }
                         Divider().padding(.leading,60)
                     }
                     // 动画
                     NavigationLink(destination: AnimationView()) {
-                        HomeSettingRow(color: .color("56BCA6"),icon: .img("Animation"),title: "Animation", accessory: .none)
+                        SettingRow(color: .color("56BCA6"),icon: .img("Animation"),title: "Animation", accessory: .none)
                     }
                     Divider().padding(.leading,60)
                     // 背景
                     NavigationLink(destination: BackgroundView()) {
-                        HomeSettingRow(color: .color("3477F5"),icon: .img("Background"),title: "Background", accessory: .none)
+                        SettingRow(color: .color("3477F5"),icon: .img("Background"),title: "Background", accessory: .none)
                     }
                 }
                 .modifier(SettingVStackRowModifier())
@@ -43,28 +43,28 @@ struct GeneralView: View {
                 GeneralSilentRow(title: "Silent Mode",footnote: "Automatically switch to the idle view and display the idle animation after a period of inactivity.", mode:$appStorage.isSilentMode)
                 
                 // 负债模式
-                HomeSettingRow(color: .color("8F8F8F"),icon: .img("Liabilities"),title: "Debt Model",footnote: "Once enabled, spending can exceed the balance, resulting in a negative number.",  accessory: .binding($appStorage.isDebtModel))
+                SettingRow(color: .color("8F8F8F"),icon: .img("Liabilities"),title: "Debt Model",footnote: "Once enabled, spending can exceed the balance, resulting in a negative number.",  accessory: .binding($appStorage.isDebtModel))
                 // 货币符号
                 NavigationLink(destination: CurrencySymbolView() ) {
-                    HomeSettingRow(color: .color("6025E2"),icon: .img("CurrencySymbol"),title: "Currency Symbol",footnote: "The piggy bank displays the currency symbol; currency conversion is not currently supported.", accessory: .none)
+                    SettingRow(color: .color("6025E2"),icon: .img("CurrencySymbol"),title: "Currency Symbol",footnote: "The piggy bank displays the currency symbol; currency conversion is not currently supported.", accessory: .none)
                 }
                 
                 // 音效、振动、提醒时间、密码保护、存取备注
                 VStack(spacing: 0) {
                     // 音效
-                    HomeSettingRow(color: .color("E64E5A"),icon: .img("SoundEffects"),title: "Sound effects", accessory: .binding($appStorage.isSoundEffects))
+                    SettingRow(color: .color("E64E5A"),icon: .img("SoundEffects"),title: "Sound effects", accessory: .binding($appStorage.isSoundEffects))
                     Divider().padding(.leading,60)
                     // 振动
-                    HomeSettingRow(color: .color("9E0AB4"),icon: .img("Vibration"),title: "Vibration", accessory: .binding($appStorage.isVibration))
+                    SettingRow(color: .color("9E0AB4"),icon: .img("Vibration"),title: "Vibration", accessory: .binding($appStorage.isVibration))
                     Divider().padding(.leading,60)
                     // 提醒时间
-                    HomeSettingRow(color: .color("0682C4"),icon: .img("ReminderTime"),title: "Reminder time", accessory: .reminder($Notification))
+                    SettingRow(color: .color("0682C4"),icon: .img("ReminderTime"),title: "Reminder time", accessory: .reminder($Notification))
                     Divider().padding(.leading,60)
                     // 密码保护
-                    HomeSettingRow(color: .color("B1A507"),icon: .img("password"),title: "Password protection", accessory: .binding($appStorage.isBiometricEnabled))
+                    SettingRow(color: .color("B1A507"),icon: .img("password"),title: "Password protection", accessory: .binding($appStorage.isBiometricEnabled))
                     Divider().padding(.leading,60)
                     // 存取备注
-                    HomeSettingRow(color: .color("EAA22A"),icon: .img("AccessNotes"),title: "Access Notes", accessory: .binding($appStorage.isAccessNotes))
+                    SettingRow(color: .color("EAA22A"),icon: .img("AccessNotes"),title: "Access Notes", accessory: .binding($appStorage.isAccessNotes))
                 }
                 .modifier(SettingVStackRowModifier())
             }

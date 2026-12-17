@@ -18,6 +18,7 @@ enum AccessStatus {
 extension PiggyBank {
     
     // 存款
+    @MainActor
     func deposit(
         amount: Double,
         context: ModelContext,
@@ -26,11 +27,15 @@ extension PiggyBank {
         type: SavingsRecordType = .manual
     ) -> AccessStatus {
         
+        print("进入 deposit 方法")
+        
         // 1、检查存款金额是否正常
         guard amount.isFinite, amount > 0 else {
             print("存款金额无效")
             return AccessStatus.invalidAmount
         }
+        
+        print("创建存钱记录")
         
         // 2、创建存钱记录
         let record = SavingsRecord(
@@ -51,6 +56,7 @@ extension PiggyBank {
     }
     
     // 取款
+    @MainActor
     func withdraw(
         amount: Double,
         context: ModelContext,

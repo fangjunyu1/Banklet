@@ -32,7 +32,7 @@ struct AnimationView: View {
         VStack {
             Spacer().frame(height: 10)  // 顶部留白
             // 循环开关
-            HomeSettingNoIconRow(title: "Loop animation", footnote: "When enabled, the animation will play in a loop.", accessory: .binding($appStorage.isLoopAnimation))
+            SettingNoIconRow(title: "Loop animation", footnote: "When enabled, the animation will play in a loop.", accessory: .binding($appStorage.isLoopAnimation))
             Spacer().frame(height: 20)
             
             // 当前动画

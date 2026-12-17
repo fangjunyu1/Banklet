@@ -1,5 +1,5 @@
 //
-//  HomeSettingRow.swift
+//  SettingRow.swift
 //  piglet
 //
 //  Created by 方君宇 on 2025/11/5.
@@ -8,12 +8,12 @@
 import SwiftUI
 
 // 设置视图
-struct HomeSettingRow: View {
-    var color: HomeSettingsColorEnum
-    var icon: HomeSettingsIconEnum
+struct SettingRow: View {
+    var color: SettingsColorEnum
+    var icon: SettingsIconEnum
     var title: String
     var footnote: String?
-    let accessory: HomeSettingsEnum
+    let accessory: SettingsEnum
     
     var body: some View {
         VStack {
@@ -57,10 +57,10 @@ struct HomeSettingRow: View {
 }
 
 // 设置 - 高级会员视图
-struct HomeSettingPremiumRow: View {
+struct SettingPremiumRow: View {
     @Environment(\.colorScheme) var colorScheme
-    var color: HomeSettingsColorEnum
-    var icon: HomeSettingsIconEnum
+    var color: SettingsColorEnum
+    var icon: SettingsIconEnum
     var title: String
     let date = Date(timeIntervalSince1970: AppStorageManager.shared.expirationDate)
     let isLifetime = AppStorageManager.shared.isLifetime
@@ -124,10 +124,10 @@ struct HomeSettingPremiumRow: View {
 }
 
 // 设置 - 无图标的视图，用于动画、背景
-struct HomeSettingNoIconRow: View {
+struct SettingNoIconRow: View {
     var title: String
     var footnote: String?
-    let accessory: HomeSettingsEnum
+    let accessory: SettingsEnum
     
     var body: some View {
         VStack {
@@ -221,7 +221,7 @@ struct GeneralSilentRow: View {
 }
 
 private struct accessoryView: View {
-    let accessory: HomeSettingsEnum
+    let accessory: SettingsEnum
     var body: some View {
         switch accessory {
         case .toggle(let isOn, let manager):
@@ -257,7 +257,7 @@ private struct accessoryView: View {
 
 
 private struct iconView: View {
-    var icon: HomeSettingsIconEnum
+    var icon: SettingsIconEnum
     var body: some View {
         switch icon {
         case .img(let icon):
@@ -277,7 +277,7 @@ private struct iconView: View {
 }
 
 private struct ColorView: View {
-    var color: HomeSettingsColorEnum
+    var color: SettingsColorEnum
     var body: some View {
         switch color {
         case .color(let col):

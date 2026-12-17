@@ -19,7 +19,7 @@ struct AccountSectionView: View {
         }, label: {
             HStack(spacing: 20) {
                 // 用户头像
-                SettingsEnum.userImageView(displayName: appStorage.userDisplayName, image: appStorage.userImage, size: 68, fontSize: .title)
+                SettingsAvatar.userImageView(displayName: appStorage.userDisplayName, image: appStorage.userImage, size: 68, fontSize: .title)
                 
                 VStack(alignment: .leading, spacing: 6) {
                     // 用户名称
@@ -69,7 +69,7 @@ struct AccountSectionView: View {
     }
 }
 
-enum SettingsEnum {
+struct SettingsAvatar {
     
     static var avatarGradient: some ShapeStyle {
         LinearGradient(
@@ -95,7 +95,7 @@ enum SettingsEnum {
                     .fontWeight(.bold)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(SettingsEnum.avatarGradient)
+                    .background(SettingsAvatar.avatarGradient)
             }
         }
         .frame(width: size, height: size)

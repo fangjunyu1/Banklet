@@ -31,7 +31,7 @@ struct SettingsProfileView: View {
         ScrollView {
             VStack(spacing: 30) {
                 // 用户头像
-                SettingsEnum.userImageView(displayName: draftName, image: draftImage, size: 100, fontSize: .system(size: 50))
+                SettingsAvatar.userImageView(displayName: draftName, image: draftImage, size: 100, fontSize: .system(size: 50))
                     .onTapGesture {
                         isImagePickerPresented = true
                     }

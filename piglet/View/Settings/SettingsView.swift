@@ -29,13 +29,13 @@ struct SettingsView: View {
                 AccountSectionView()
                 
                 // 启用iCloud
-                HomeSettingRow(color: .color("226AD6"),icon: .sficon("icloud.fill"),title: "Enable iCloud",footnote:"iCloud is in beta, so please be careful when switching on and off.", accessory: .toggle($appStorage.isModelConfigManager, modelConfigManager))
+                SettingRow(color: .color("226AD6"),icon: .sficon("icloud.fill"),title: "Enable iCloud",footnote:"iCloud is in beta, so please be careful when switching on and off.", accessory: .toggle($appStorage.isModelConfigManager, modelConfigManager))
                 
                 // 通用
                 NavigationLink(destination: {
                     GeneralView()
                 }, label: {
-                    HomeSettingRow(color: .color("A422D6"), icon: .img("general"), title: "General",footnote: "Configure the application's background, animations, icons, and other related parameters.", accessory:.none)
+                    SettingRow(color: .color("A422D6"), icon: .img("general"), title: "General",footnote: "Configure the application's background, animations, icons, and other related parameters.", accessory:.none)
                 })
                 
                 // 问题反馈、使用条款、隐私政策
@@ -58,7 +58,7 @@ struct SettingsView: View {
                             print("不支持邮箱")
                         }
                     }, label: {
-                        HomeSettingRow(color: .color("E79B34"), icon: .sficon("questionmark.circle.fill"), title: "Problem Reporting",accessory: .remark("E-mail"))
+                        SettingRow(color: .color("E79B34"), icon: .sficon("questionmark.circle.fill"), title: "Problem Reporting",accessory: .remark("E-mail"))
                     })
                     .sheet(isPresented: $showMailComposer) {
                         MailView()
@@ -71,7 +71,7 @@ struct SettingsView: View {
                         HapticManager.shared.selectionChanged()
                         showTermsofUse = true
                     }, label: {
-                        HomeSettingRow(color: .color("E64E5A"), icon: .sficon("book.pages.fill"), title: "Terms of Use",accessory: .remark("Web page"))
+                        SettingRow(color: .color("E64E5A"), icon: .sficon("book.pages.fill"), title: "Terms of Use",accessory: .remark("Web page"))
                     })
                     .sheet(isPresented: $showTermsofUse) {
                         SafariView(url: URL(string: "https://fangjunyu.com/2024/06/03/%e5%ad%98%e9%92%b1%e7%8c%aa%e7%8c%aa-%e4%bd%bf%e7%94%a8%e6%9d%a1%e6%ac%be/")!, entersReaderIfAvailable: true)
@@ -84,7 +84,7 @@ struct SettingsView: View {
                         HapticManager.shared.selectionChanged()
                         showPrivacyPolicy = true
                     }, label: {
-                        HomeSettingRow(color: .color("1CB02E"), icon: .sficon("lock.fill"), title: "Privacy Policy",accessory: .remark("Web page"))
+                        SettingRow(color: .color("1CB02E"), icon: .sficon("lock.fill"), title: "Privacy Policy",accessory: .remark("Web page"))
                     })
                     .sheet(isPresented: $showPrivacyPolicy) {
                         SafariView(url: URL(string: "https://fangjunyu.com/2024/05/23/%e5%ad%98%e9%92%b1%e7%8c%aa%e7%8c%aa-%e9%9a%90%e7%a7%81%e6%94%bf%e7%ad%96/")!, entersReaderIfAvailable: true)
@@ -96,7 +96,7 @@ struct SettingsView: View {
                 
                 // 高级会员
                 NavigationLink(destination: ProView()) {
-                    HomeSettingPremiumRow(color: .line("9A4CF3", "6025E2"), icon: .img("vip"), title: "Pro")
+                    SettingPremiumRow(color: .line("9A4CF3", "6025E2"), icon: .img("vip"), title: "Pro")
                         .foregroundColor(.red)
                 }
                 
@@ -106,20 +106,20 @@ struct SettingsView: View {
                     NavigationLink(destination: {
                         AboutUsView()
                     }, label: {
-                        HomeSettingRow(color: .color("226AD6"), icon: .sficon("person.2.fill"), title: "About Us",accessory: .none)
+                        SettingRow(color: .color("226AD6"), icon: .sficon("person.2.fill"), title: "About Us",accessory: .none)
                     })
                     Divider().padding(.leading,60)
                     // 鸣谢
                     NavigationLink(destination: {
                         ThanksView()
-                    }, label: {                        HomeSettingRow(color: .color("E45050"), icon: .sficon("heart.fill"), title: "Thanks",accessory: .none)
+                    }, label: {                        SettingRow(color: .color("E45050"), icon: .sficon("heart.fill"), title: "Thanks",accessory: .none)
                     })
                     Divider().padding(.leading,60)
                     // 开源
                     NavigationLink(destination: {
                         OpenSourceView()
                     }, label: {
-                        HomeSettingRow(color: .color("EAA22A"), icon: .img("OpenSource"), title: "Open Source",accessory: .none)
+                        SettingRow(color: .color("EAA22A"), icon: .img("OpenSource"), title: "Open Source",accessory: .none)
                     })
                 }
                 .background(Color("defaultBackground"))

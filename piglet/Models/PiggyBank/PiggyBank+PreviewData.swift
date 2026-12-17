@@ -23,15 +23,15 @@ extension PiggyBank {
                 context.insert(piggyBank)
                 // 如果需要，手动插入 SavingsRecord
                 let records = [
-                    SavingsRecord(amount: 1800,saveMoney: true, piggyBank:piggyBank),
-                    SavingsRecord(amount: 2000,saveMoney: false, piggyBank:piggyBank),
-                    SavingsRecord(amount: 36000,saveMoney: false, note: "fangjunyu.com", piggyBank:piggyBank),
-                    SavingsRecord(amount: 3200, date: Date().addingTimeInterval(-864000), saveMoney: true, piggyBank:piggyBank),
-                    SavingsRecord(amount: 200000, date: Date().addingTimeInterval(-864000), saveMoney: false, piggyBank:piggyBank),
-                    SavingsRecord(amount: 10000, date: Date().addingTimeInterval(-864000), saveMoney: false, note: "fangjunyu.com", piggyBank:piggyBank),
-                    SavingsRecord(amount: 40000, date: Date().addingTimeInterval(-8640000), saveMoney: true, piggyBank:piggyBank),
-                    SavingsRecord(amount: 2300000, date: Date().addingTimeInterval(-8640000), saveMoney: false, piggyBank:piggyBank),
-                    SavingsRecord(amount: 623893, date: Date().addingTimeInterval(-8640000), saveMoney: false, note: "fangjunyu.com", piggyBank:piggyBank)
+                    SavingsRecord(amount: 100,saveMoney: true, piggyBank:piggyBank),
+                    SavingsRecord(amount: 200,saveMoney: false, piggyBank:piggyBank),
+                    SavingsRecord(amount: 300,saveMoney: true, note: "fangjunyu.com", piggyBank:piggyBank),
+                    SavingsRecord(amount: 400, date: Date().addingTimeInterval(-864000), saveMoney: false, piggyBank:piggyBank),
+                    SavingsRecord(amount: 500, date: Date().addingTimeInterval(-864000), saveMoney: true, piggyBank:piggyBank),
+                    SavingsRecord(amount: 600, date: Date().addingTimeInterval(-864000), saveMoney: false, note: "fangjunyu.com", piggyBank:piggyBank),
+                    SavingsRecord(amount: 700, date: Date().addingTimeInterval(-8640000), saveMoney: true, piggyBank:piggyBank),
+                    SavingsRecord(amount: 800, date: Date().addingTimeInterval(-8640000), saveMoney: false, piggyBank:piggyBank),
+                    SavingsRecord(amount: 900, date: Date().addingTimeInterval(-8640000), saveMoney: true, note: "fangjunyu.com", piggyBank:piggyBank)
                 ]
                 for record in records {
                     piggyBank.records?.append(record) // 通过关系自动管理

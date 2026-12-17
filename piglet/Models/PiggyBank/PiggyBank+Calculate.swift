@@ -24,7 +24,12 @@ extension PiggyBank {
             return nil
         }
         
-        return min(max(currentBalance / targetAmount, 0), 1)
+        print("currentBalance: \(currentBalance), targetAmount: \(targetAmount)")
+        print("max(currentBalance / targetAmount, 0): \(max(currentBalance / targetAmount, 0))")
+        let progressTmp = min(max(currentBalance / targetAmount, 0), 1)
+        
+        print("当前进度:\(progressTmp)")
+        return progressTmp
     }
     
     // 完成进度（状态）
@@ -33,7 +38,7 @@ extension PiggyBank {
     }
     
     // 完成进度（字符串），示例： 10%
-    var progressText: String {  // 当前进度的String文本
+    var progressText: String? {  // 当前进度的String文本
         progress?.formatted(.percent.precision(.fractionLength(0...1))) ?? ""
     }
     
@@ -91,9 +96,12 @@ extension PiggyBank {
     }
     
     // 图标视图
+    @ViewBuilder
     var iconImageView: some View {
-        AsyncOutlinedImageView(
-            filename: name
-        )
+        if let customImageFileName {
+            AsyncOutlinedImageView(
+                filename: customImageFileName
+            )
+        }
     }
 }

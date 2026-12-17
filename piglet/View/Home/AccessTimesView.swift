@@ -55,7 +55,9 @@ struct AccessTimesView: View {
                 // 将 components 转换为 date
                 (
                     date: calendar.date(from: components)!,
-                    records: records
+                    records: records.sorted {
+                        $0.date > $1.date
+                    }
                 )
             }
             .sorted { $0.date > $1.date }
@@ -321,7 +323,7 @@ struct AccessTimesView: View {
                 // 存钱罐名称
                 HStack {
                     // 默认显示备注，无备注显示存入/取出
-                    if let note = record.note {
+                    if let note = record.note, !note.isEmpty {
                         Text(note)
                             .font(.subheadline)
                             .fontWeight(.medium)

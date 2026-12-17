@@ -3351,6 +3351,7 @@
     },
     "Add notes" : {
       "comment" : "添加备注",
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -96692,6 +96693,15 @@
           }
         }
       }
+    },
+    "当前进度: %@" : {
+
+    },
+    "当前金额: %@" : {
+
+    },
+    "目标金额: %@" : {
+
     }
   },
   "version" : "1.0"

@@ -26,7 +26,7 @@ struct BackgroundView: View {
                 Spacer().frame(height: 10)
                 
                 // 模糊背景
-                HomeSettingNoIconRow(title: "Blur background", accessory: .binding($appStorage.isBlurBackground))
+                SettingNoIconRow(title: "Blur background", accessory: .binding($appStorage.isBlurBackground))
                     .shadow(radius: 1)
                 Spacer().frame(height: 20)
                 
