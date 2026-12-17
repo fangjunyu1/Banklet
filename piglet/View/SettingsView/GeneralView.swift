@@ -40,7 +40,7 @@ struct GeneralView: View {
                 .modifier(SettingVStackRowModifier())
                 
                 // 静默模式
-                GeneralSilentRow(title: "Silent Mode",footnote: "After waiting for 10 seconds, hide the main view buttons and only show the animation.", mode:$appStorage.isSilentMode)
+                GeneralSilentRow(title: "Silent Mode",footnote: "Automatically switch to the idle view and display the idle animation after a period of inactivity.", mode:$appStorage.isSilentMode)
                 
                 // 负债模式
                 HomeSettingRow(color: .color("8F8F8F"),icon: .img("Liabilities"),title: "Debt Model",footnote: "Once enabled, spending can exceed the balance, resulting in a negative number.",  accessory: .binding($appStorage.isDebtModel))
