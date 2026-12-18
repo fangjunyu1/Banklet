@@ -122,6 +122,9 @@ struct SavingsScheduler {
                 case .insufficientCurrentBalance:
                     print("自动存款失败：当前余额不足")
                     break
+                case .piggyBankFull:
+                    print("自动存款失败：存款金额已满")
+                    break
                 }
                 
                 // 7. 检查是否达到目标金额

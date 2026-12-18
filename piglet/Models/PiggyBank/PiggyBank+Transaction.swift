@@ -12,6 +12,7 @@ import SwiftData
 enum AccessStatus {
     case invalidAmount  // 金额失效
     case insufficientCurrentBalance // 当前金额不足
+    case piggyBankFull  // 存钱罐已存满
     case successful(actualAmount: Double)  // 操作成功
 }
 
@@ -35,11 +36,26 @@ extension PiggyBank {
             return AccessStatus.invalidAmount
         }
         
+        // 2. 计算实际存款金额
+        let actualAmount: Double
+        if let target = effectiveTargetAmount {
+            // 剩余可存入金额
+            let depositableAmount = target - currentBalance
+            actualAmount = max(min(depositableAmount, amount),0)
+        } else {
+            actualAmount = amount
+        }
+        
+        if actualAmount == 0 {
+            print("当前存钱罐已存满")
+            return .piggyBankFull
+        }
+        
         print("创建存钱记录")
         
         // 2、创建存钱记录
         let record = SavingsRecord(
-            amount: amount,
+            amount: actualAmount,
             date: date,
             saveMoney: true,
             note: note,
@@ -50,9 +66,9 @@ extension PiggyBank {
         // 3、存钱记录插入上下文
         context.insert(record)
         
-        print("成功存款：\(amount)")
+        print("成功存款：\(actualAmount)")
         
-        return .successful(actualAmount: amount)
+        return .successful(actualAmount: actualAmount)
     }
     
     // 取款

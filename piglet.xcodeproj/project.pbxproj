@@ -1162,12 +1162,12 @@
 		1DBCF4192EB8DA1C00B85BF4 /* Home */ = {
 			isa = PBXGroup;
 			children = (
-				1DE736082EB64ED700573C1A /* HomeTab.swift */,
 				1DE736002EB64D2400573C1A /* HomeView.swift */,
 				1D7A6F0F3093831100964A45 /* HomeDetailView.swift */,
 				1D7728422ED08C7E0046B35B /* TradeView.swift */,
 				1DBCF40F2EB8482900B85BF4 /* AccessTimesView.swift */,
 				1DE765B82D36718C00A55D36 /* HomeMoreInformationView.swift */,
+				1DE736082EB64ED700573C1A /* HomeTab.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -2117,7 +2117,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/piglet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 78;
+				CURRENT_PROJECT_VERSION = 79;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -2169,7 +2169,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/pigletRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 78;
+				CURRENT_PROJECT_VERSION = 79;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;

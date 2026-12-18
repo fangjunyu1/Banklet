@@ -24,11 +24,8 @@ extension PiggyBank {
             return nil
         }
         
-        print("currentBalance: \(currentBalance), targetAmount: \(targetAmount)")
-        print("max(currentBalance / targetAmount, 0): \(max(currentBalance / targetAmount, 0))")
         let progressTmp = min(max(currentBalance / targetAmount, 0), 1)
         
-        print("当前进度:\(progressTmp)")
         return progressTmp
     }
     
