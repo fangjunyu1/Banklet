@@ -178,14 +178,17 @@ struct OutlinedImageView: View {
     
     var body: some View {
         GeometryReader { geometry in
-            Group {
-                if let result = outlinedImage(
-                    displayWidth: geometry.size.width
-                ) {
-                    Image(uiImage: result)
-                        .resizable()
-                        .scaledToFit()
-                }
+            if let result = outlinedImage(
+                displayWidth: geometry.size.width
+            ) {
+                Image(uiImage: result)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(
+                        maxWidth: .infinity,
+                        maxHeight: .infinity,
+                        alignment: .center
+                    )
             }
         }
         .aspectRatio(
@@ -193,4 +196,14 @@ struct OutlinedImageView: View {
             contentMode: .fit
         )
     }
+}
+
+#Preview {
+    RootView()
+        .modelContainer(PiggyBank.preview)
+        .environment(SoundManager.shared) // 加载音乐环境
+        .environment(AppStorageManager.shared)    // 加载 UserDefaults 属性环境
+        .environment(IAPManager.shared)    // 加载内购商品环境
+        .environment(ModelConfigManager.shared)    // 加载 iCloud 配置环境
+        .modelContainer(ModelContainerManager.shared.container)   // 加载 iCloud 容器环境
 }

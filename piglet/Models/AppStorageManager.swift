@@ -62,13 +62,13 @@ class AppStorageManager: ObservableObject {
     // 静默模式
     var isSilentMode = false { didSet { updateValue(key: "isSilentMode",newValue: isSilentMode,oldValue: oldValue) }}
     // 负债模式
-    var isDebtModel = false { didSet {updateValue(key: "isDebtModel",newValue: isSilentMode,oldValue: oldValue )}}
+    var isDebtModel = false { didSet {updateValue(key: "isDebtModel",newValue: isDebtModel, oldValue: oldValue )}}
     // 货币符号
     var CurrencySymbol = "USD" { didSet {updateValue(key: "CurrencySymbol",newValue: CurrencySymbol,oldValue: oldValue )}}
     // 音效
     var isSoundEffects = true { didSet {updateValue(key: "isSoundEffects",newValue: isSoundEffects,oldValue: oldValue )}}
     // 振动
-    var isVibration = true { didSet {updateValue(key: "isVibration",newValue: isVibration,oldValue: oldValue)}}
+    var isVibration = true { didSet {updateValue(key: "isVibration",newValue: isVibration, oldValue: oldValue)}}
     // 显示-提醒时间
     var isReminderTime = false { didSet {updateValue(key: "isReminderTime",newValue: isReminderTime,oldValue: oldValue )}}
     // 提醒时间

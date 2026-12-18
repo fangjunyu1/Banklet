@@ -124,13 +124,6 @@ struct HomeView: View {
     let onCreatePiggyBank: () -> Void
     
     var body: some View {
-        let _ = print("""
-            HomeView body 重新计算
-            存钱罐数量：\(allPiggyBank.count)
-            第一项存钱罐：\(allPiggyBank.first?.name)
-            第一项记录数：\(allPiggyBank.first?.records?.count ?? 0)
-            第一项余额：\(allPiggyBank.first?.currentBalance ?? 0)
-            """)
         
         ZStack {
             // 固定背景，不参与 ScrollView 的滚动
@@ -138,27 +131,28 @@ struct HomeView: View {
             
             // 可滚动内容
             ScrollView(showsIndicators: false) {
-                // 如果有存钱罐
-                if !allPiggyBank.isEmpty {
-                    VStack(spacing: 16) {
-                        // 存钱概览视图
-                        savingsOverviewView
-                        // 搜索视图
-                        searchPiggyBankView
-                        // 标签按钮
-                        progressStatusTabView
+                VStack {
+                    // 如果有存钱罐
+                    if !allPiggyBank.isEmpty {
+                        VStack(spacing: 16) {
+                            // 存钱概览视图
+                            savingsOverviewView
+                            // 搜索视图
+                            searchPiggyBankView
+                            // 标签按钮
+                            progressStatusTabView
+                        }
+                        .padding(.horizontal, 20)
+                        // 所有存钱罐列表
+                        filterPiggyBankView(width: containerWidth)
+                        // 底部空白
+                        Spacer().frame(height: 150)
+                    } else {
+                        // 显示空白视图
+                        emptyView
                     }
-                    // 所有存钱罐列表
-                    filterPiggyBankView(width: containerWidth)
-                    
-                    // 底部空白
-                    Spacer().frame(height: 185)
-                } else {
-                    // 显示空白视图
-                    emptyView
                 }
             }
-            
         }
         .toast(toast: $toastMessage)
         .navigationTitle("Piggy Bank")
@@ -203,7 +197,6 @@ struct HomeView: View {
             }
         }
         .font(.subheadline)
-        .padding(.horizontal, 20)
         .padding(.top, 16)
     }
     
@@ -237,7 +230,6 @@ struct HomeView: View {
         .padding(.horizontal, 10)
         .background(AppColor.lightGray)
         .clipShape(RoundedRectangle(cornerRadius: 10))
-        .padding(.horizontal, 20)
     }
     
     // 存钱罐标签（全部、进行中、完成） Tab 视图
@@ -265,7 +257,6 @@ struct HomeView: View {
                 }
                 Spacer()
             }
-            .padding(.horizontal, 20)
         }
         .padding(.bottom, 20)
     }
@@ -315,7 +306,20 @@ struct HomeView: View {
             columnCount: count
         )
         
-        return HStack(alignment: .top, spacing: 15) {
+        let spacing: CGFloat = 0
+        
+        let columnWidth = max(
+            0,
+            (width - spacing * CGFloat(count - 1)) / CGFloat(count)
+        )
+        
+        print("""
+        width: \(width)
+        count: \(count)
+        columnWidth: \(columnWidth)
+        """)
+        
+        return HStack(alignment: .top, spacing: spacing) {
             ForEach(columns.indices, id: \.self) { index in
                 VStack(spacing: 30) {
                     ForEach(
@@ -324,13 +328,6 @@ struct HomeView: View {
                     ) { piggyBank in
                         
                         NavigationLink {
-                            let _ = print("""
-                               NavigationLink body 重新计算
-                               名称：\(piggyBank.name ?? "nil")
-                               记录数：\(piggyBank.records?.count ?? 0)
-                               余额：\(piggyBank.currentBalance)
-                               """)
-
                             // 在 iOS 18 中新增缩放导航转场动画
                             // navigationTransition 标记目标页面的导航转场效果
                             if #available(iOS 18.0, *) {
@@ -360,10 +357,12 @@ struct HomeView: View {
                             if #available(iOS 18.0, *) {
                                 PiggyBankCard(
                                     piggyBank: piggyBank,
-                                    namespace: namespace
+                                    width: columnWidth,
+                                    namespace: namespace,
                                 ) {
                                     selectedDeleteItem = piggyBank
                                 }
+                                .background(Color.blue)
                                 .matchedTransitionSource(
                                     id: piggyBank.id,
                                     in: namespace
@@ -371,20 +370,28 @@ struct HomeView: View {
                             } else {
                                 PiggyBankCard(
                                     piggyBank: piggyBank,
+                                    width: columnWidth,
                                     namespace: namespace
                                 ) {
                                     selectedDeleteItem = piggyBank
                                 }
+                                .background(Color.blue)
                             }
                         }
                         
                         piggyBankNavigationLink(
                             piggyBank: piggyBank
                         )
-//                        piggyBankNavigationLink(selectedDeleteItem: $selectedDeleteItem, namespace: namespace, piggyBank: piggyBank)
+                        .font(.footnote)
+                        .foregroundStyle(Color.darkGray)
+                        .padding(20)
+                        .background(Color.white)
+                        .cornerRadius(10)
+                        //                        piggyBankNavigationLink(selectedDeleteItem: $selectedDeleteItem, namespace: namespace, piggyBank: piggyBank)
                     }
                 }
-                .frame(maxWidth: .infinity)
+                .background(Color.red)
+                .frame(width: columnWidth)
             }
         }
     }
@@ -394,16 +401,20 @@ struct HomeView: View {
         @Environment(\.colorScheme) var colorScheme
         @Environment(\.modelContext) var context
         var piggyBank: PiggyBank
+        let width: CGFloat
         let namespace: Namespace.ID
         let onDelete: () -> Void
         
+        init(piggyBank: PiggyBank, width: CGFloat, namespace: Namespace.ID, onDelete: @escaping () -> Void) {
+            let padding = 20.0
+            self.piggyBank = piggyBank
+            self.width = width - padding * 2
+            self.namespace = namespace
+            self.onDelete = onDelete
+        }
+        
         var body: some View {
-            
-            let balance = piggyBank.currentBalance
-            
-            let progress = piggyBank.progress
-            
-            return VStack(spacing: 2) {
+            VStack(spacing: 2) {
                 // 存满后显示
                 if let progress = piggyBank.progress,
                    progress == 1  {
@@ -433,7 +444,7 @@ struct HomeView: View {
                         )
                     }
                 }
-                .frame(width: 140)
+                .frame(width: width)
                 .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
                 
                 // 存钱罐名称
@@ -445,7 +456,7 @@ struct HomeView: View {
                         foregroundColor: AppColor.inverseBackground,
                         strokeColor: AppColor.defaultBackground,
                         strokeWidth: 10,
-                        maxWidth: 150
+                        maxWidth: width
                     )
                     .offset(x: piggyBank.isPinned ? -10 : 0)
                     .overlay(alignment: .trailing) {
@@ -470,7 +481,6 @@ struct HomeView: View {
                 }
             }
             .contentShape(Rectangle())
-            .padding(.horizontal, 20)
             .contextMenu {
                 Button {
                     piggyBank.isPinned.toggle()
@@ -494,86 +504,87 @@ struct HomeView: View {
     
     private struct piggyBankNavigationLink: View {
         let piggyBank: PiggyBank
-
+        
         var body: some View {
             let _ = print("""
             子视图重新计算
             记录数：\(piggyBank.records?.count ?? 0)
             余额：\(piggyBank.currentBalance)
             """)
-
+            
             VStack {
                 Text(piggyBank.name ?? "nil")
-                Text("\(piggyBank.records?.count ?? 0)")
-                Text("\(piggyBank.currentBalance)")
+                Text("\(piggyBank.currentBalance.formattedWithTwoDecimalPlaces())")
             }
+            .font(.footnote)
+            .multilineTextAlignment(.center)
         }
     }
     
-//    private struct piggyBankNavigationLink: View {
-//        @Binding var selectedDeleteItem: PiggyBank?
-//        var namespace: Namespace.ID
-//        var piggyBank: PiggyBank
-//        
-//        var body: some View {
-//            
-//            let _ = print("""
-//               piggyBankNavigationLink body 重新计算
-//               名称：\(piggyBank.name ?? "nil")
-//               记录数：\(piggyBank.records?.count ?? 0)
-//               余额：\(piggyBank.currentBalance)
-//               """)
-//
-//            
-//            NavigationLink {
-//                // 在 iOS 18 中新增缩放导航转场动画
-//                // navigationTransition 标记目标页面的导航转场效果
-//                if #available(iOS 18.0, *) {
-//                    HomeDetailView(
-//                        piggyBank: piggyBank,
-//                        namespace: namespace
-//                    ) {
-//                        selectedDeleteItem = piggyBank
-//                    }
-//                    .navigationTransition(
-//                        .zoom(
-//                            sourceID: piggyBank.id,
-//                            in: namespace
-//                        )
-//                    )
-//                } else {
-//                    HomeDetailView(
-//                        piggyBank: piggyBank,
-//                        namespace: namespace
-//                    ) {
-//                        selectedDeleteItem = piggyBank
-//                    }
-//                }
-//            } label: {
-//                // 在 iOS 18 中新增缩放导航转场动画
-//                // matchedTransitionSource 标记导航转场的起始视图
-//                if #available(iOS 18.0, *) {
-//                    PiggyBankCard(
-//                        piggyBank: piggyBank,
-//                        namespace: namespace
-//                    ) {
-//                        selectedDeleteItem = piggyBank
-//                    }
-//                    .matchedTransitionSource(
-//                        id: piggyBank.id,
-//                        in: namespace
-//                    )
-//                } else {
-//                    PiggyBankCard(
-//                        piggyBank: piggyBank,
-//                        namespace: namespace
-//                    ) {
-//                        selectedDeleteItem = piggyBank
-//                    }
-//                }
-//            }
-//        }
-//    }
+    //    private struct piggyBankNavigationLink: View {
+    //        @Binding var selectedDeleteItem: PiggyBank?
+    //        var namespace: Namespace.ID
+    //        var piggyBank: PiggyBank
+    //
+    //        var body: some View {
+    //
+    //            let _ = print("""
+    //               piggyBankNavigationLink body 重新计算
+    //               名称：\(piggyBank.name ?? "nil")
+    //               记录数：\(piggyBank.records?.count ?? 0)
+    //               余额：\(piggyBank.currentBalance)
+    //               """)
+    //
+    //
+    //            NavigationLink {
+    //                // 在 iOS 18 中新增缩放导航转场动画
+    //                // navigationTransition 标记目标页面的导航转场效果
+    //                if #available(iOS 18.0, *) {
+    //                    HomeDetailView(
+    //                        piggyBank: piggyBank,
+    //                        namespace: namespace
+    //                    ) {
+    //                        selectedDeleteItem = piggyBank
+    //                    }
+    //                    .navigationTransition(
+    //                        .zoom(
+    //                            sourceID: piggyBank.id,
+    //                            in: namespace
+    //                        )
+    //                    )
+    //                } else {
+    //                    HomeDetailView(
+    //                        piggyBank: piggyBank,
+    //                        namespace: namespace
+    //                    ) {
+    //                        selectedDeleteItem = piggyBank
+    //                    }
+    //                }
+    //            } label: {
+    //                // 在 iOS 18 中新增缩放导航转场动画
+    //                // matchedTransitionSource 标记导航转场的起始视图
+    //                if #available(iOS 18.0, *) {
+    //                    PiggyBankCard(
+    //                        piggyBank: piggyBank,
+    //                        namespace: namespace
+    //                    ) {
+    //                        selectedDeleteItem = piggyBank
+    //                    }
+    //                    .matchedTransitionSource(
+    //                        id: piggyBank.id,
+    //                        in: namespace
+    //                    )
+    //                } else {
+    //                    PiggyBankCard(
+    //                        piggyBank: piggyBank,
+    //                        namespace: namespace
+    //                    ) {
+    //                        selectedDeleteItem = piggyBank
+    //                    }
+    //                }
+    //            }
+    //        }
+    //    }
     
     // 空存钱罐
     private var emptyView: some View {

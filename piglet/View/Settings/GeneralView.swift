@@ -42,8 +42,12 @@ struct GeneralView: View {
                 // 静默模式
                 GeneralSilentRow(title: "Silent Mode",footnote: "Automatically switch to the idle view and display the idle animation after a period of inactivity.", mode:$appStorage.isSilentMode)
                 
+                // 超额存款
+                SettingRow(color: .color("8F8F8F"),icon: .img("Liabilities"),title: "Debt Model",footnote: "Once enabled, spending can exceed the balance, resulting in a negative number.",  accessory: .binding($appStorage.isDebtModel))
+                
                 // 负债模式
                 SettingRow(color: .color("8F8F8F"),icon: .img("Liabilities"),title: "Debt Model",footnote: "Once enabled, spending can exceed the balance, resulting in a negative number.",  accessory: .binding($appStorage.isDebtModel))
+                
                 // 货币符号
                 NavigationLink(destination: CurrencySymbolView() ) {
                     SettingRow(color: .color("6025E2"),icon: .img("CurrencySymbol"),title: "Currency Symbol",footnote: "The piggy bank displays the currency symbol; currency conversion is not currently supported.", accessory: .none)
