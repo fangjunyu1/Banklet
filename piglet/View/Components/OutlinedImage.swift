@@ -21,6 +21,14 @@ struct OutlinedImageView: View {
     // 复用 Core Image 上下文
     private static let context = CIContext()
     
+    // 图片处理缓存
+    private static let imageCache: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.countLimit = 100
+        cache.totalCostLimit = 100 * 1024 * 1024
+        return cache
+    }()
+    
     init(
         name: String,
         color: Color = AppColor.defaultBackground,
@@ -62,7 +70,36 @@ struct OutlinedImageView: View {
         return image
     }
     
+    // MARK: - Cache Key
+    
+    private func makeCacheKey(
+        cgImage: CGImage,
+        displayWidth: CGFloat,
+        radiusInPixels: CGFloat,
+        resolvedColor: Color.Resolved
+    ) -> NSString {
+        
+        let imageIdentifier = name ?? String(
+            describing: ObjectIdentifier(cgImage)
+        )
+        
+        let key = [
+            imageIdentifier,
+            "\(cgImage.width)x\(cgImage.height)",
+            "\(cgImage.bytesPerRow)",
+            "\(displayWidth)",
+            "\(radiusInPixels)",
+            "\(resolvedColor.red)",
+            "\(resolvedColor.green)",
+            "\(resolvedColor.blue)",
+            "\(resolvedColor.opacity)"
+        ].joined(separator: "_")
+        
+        return NSString(string: key)
+    }
+    
     private func outlinedImage(displayWidth: CGFloat) -> UIImage? {
+        
         guard let image = sourceImage else {
             return nil
         }
@@ -88,6 +125,17 @@ struct OutlinedImageView: View {
         
         // 将 SwiftUI 描边宽度转换为 Core Image 像素半径
         let radiusInPixels = radius * imageScale / displayScale
+        
+        // 解析动态颜色
+        let resolvedColor = color.resolve(in: environment)
+        
+        // 生成缓存 Key
+        let cacheKey = makeCacheKey(
+            cgImage: cgImage,
+            displayWidth: displayWidth,
+            radiusInPixels: radiusInPixels,
+            resolvedColor: resolvedColor
+        )
         
         // 扩大画布
         let padding = ceil(radiusInPixels) + 2
@@ -128,9 +176,7 @@ struct OutlinedImageView: View {
             return nil
         }
         
-        // 解析动态颜色
-        let resolvedColor = color.resolve(in: environment)
-        
+        // 创建描边颜色
         let ciColor = CIColor(
             red: CGFloat(resolvedColor.red),
             green: CGFloat(resolvedColor.green),
@@ -144,6 +190,7 @@ struct OutlinedImageView: View {
         
         // 使用 Alpha 蒙版填充颜色
         let mask = CIFilter.blendWithMask()
+        
         mask.inputImage = colorImage
         
         mask.backgroundImage = CIImage(
@@ -169,11 +216,22 @@ struct OutlinedImageView: View {
             return nil
         }
         
-        return UIImage(
+        let outputImage = UIImage(
             cgImage: result,
             scale: imageScale,
             orientation: .up
         )
+        
+        // 保存缓存
+        let cost = result.bytesPerRow * result.height
+        
+        Self.imageCache.setObject(
+            outputImage,
+            forKey: cacheKey,
+            cost: cost
+        )
+        
+        return outputImage
     }
     
     var body: some View {
