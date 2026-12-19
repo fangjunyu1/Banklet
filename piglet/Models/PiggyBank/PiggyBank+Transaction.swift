@@ -66,6 +66,12 @@ extension PiggyBank {
         // 3、存钱记录插入上下文
         context.insert(record)
         
+        // 4、手动触发 PiggyBank 的视图刷新
+        // 否则，不会更新对于传入的 PiggyBank 视图的对象属性。
+        var records = self.records ?? []
+        records.append(record)
+        self.records = records
+        
         print("成功存款：\(actualAmount)")
         
         return .successful(actualAmount: actualAmount)
@@ -130,6 +136,12 @@ extension PiggyBank {
         
         // 7. 插入取款记录
         context.insert(record)
+        
+        // 8、手动触发 PiggyBank 的视图刷新
+        // 否则，不会更新对于传入的 PiggyBank 视图的对象属性。
+        var records = self.records ?? []
+        records.append(record)
+        self.records = records
         
         print("成功取款：\(actualAmount)")
         

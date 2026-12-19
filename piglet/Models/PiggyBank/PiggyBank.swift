@@ -56,6 +56,7 @@ class PiggyBank {
     
     init(
         dataVersion: Int = 2,   // 数据版本
+        isPinned: Bool = false, // 是否置顶
         name: String = "PiggyBank", // 存钱罐名称
         icon: String = "piggybank", // 图标名称
         optionalTargetAmount: Double? = nil,    // 目标金额
@@ -75,6 +76,7 @@ class PiggyBank {
         bankType: PiggyBankType = PiggyBankType.normal   // 存钱罐类型
     ) {
         self.dataVersion = dataVersion  // 数据版本
+        self.isPinned = isPinned    // 是否置顶
         self.name = name    // 存钱罐名称
         self.icon = icon    // 存钱罐图标
         self.optionalTargetAmount = optionalTargetAmount    // 新字段，可选目标金额

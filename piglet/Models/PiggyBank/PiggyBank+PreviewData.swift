@@ -51,6 +51,7 @@ extension PiggyBank {
         
         // 1. 奔驰车
         let piggyBank1 = PiggyBank(
+            isPinned: true,
             name: "奔驰车",
             icon: "car",
             optionalTargetAmount: 400_000,

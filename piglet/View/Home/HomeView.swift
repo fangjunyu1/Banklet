@@ -49,7 +49,7 @@ struct HomeView: View {
     
     // 排序存钱罐列表
     private var sortedPiggyBanks: [PiggyBank] {
-        allPiggyBank.sorted {
+        let sortedAllPiggyBank = allPiggyBank.sorted {
             if $0.pinnedSortOrder != $1.pinnedSortOrder {
                 return $0.pinnedSortOrder > $1.pinnedSortOrder
             }
@@ -60,6 +60,10 @@ struct HomeView: View {
             
             return $0.creationDate > $1.creationDate
         }
+        
+        print("sortedAllPiggyBank: \(sortedAllPiggyBank.map { $0.name })")
+        
+        return sortedAllPiggyBank
     }
     
     // 搜索文本框
@@ -82,10 +86,12 @@ struct HomeView: View {
             }
         }
         
-        return filtered.filter {
+        let filterList = filtered.filter {
             searchText.isEmpty ||
             $0.name.localizedCaseInsensitiveContains(searchText)
         }
+        
+        return filterList
     }
     
     // 存钱罐总数
@@ -326,62 +332,12 @@ struct HomeView: View {
                         columns[index],
                         id: \.persistentModelID
                     ) { piggyBank in
-                        
-                        NavigationLink {
-                            // 在 iOS 18 中新增缩放导航转场动画
-                            // navigationTransition 标记目标页面的导航转场效果
-                            if #available(iOS 18.0, *) {
-                                HomeDetailView(
-                                    piggyBank: piggyBank,
-                                    namespace: namespace
-                                ) {
-                                    selectedDeleteItem = piggyBank
-                                }
-                                .navigationTransition(
-                                    .zoom(
-                                        sourceID: piggyBank.id,
-                                        in: namespace
-                                    )
-                                )
-                            } else {
-                                HomeDetailView(
-                                    piggyBank: piggyBank,
-                                    namespace: namespace
-                                ) {
-                                    selectedDeleteItem = piggyBank
-                                }
-                            }
-                        } label: {
-                            // 在 iOS 18 中新增缩放导航转场动画
-                            // matchedTransitionSource 标记导航转场的起始视图
-                            if #available(iOS 18.0, *) {
-                                PiggyBankCard(
-                                    piggyBank: piggyBank,
-                                    width: columnWidth,
-                                    namespace: namespace,
-                                ) {
-                                    selectedDeleteItem = piggyBank
-                                }
-                                .matchedTransitionSource(
-                                    id: piggyBank.id,
-                                    in: namespace
-                                )
-                            } else {
-                                PiggyBankCard(
-                                    piggyBank: piggyBank,
-                                    width: columnWidth,
-                                    namespace: namespace
-                                ) {
-                                    selectedDeleteItem = piggyBank
-                                }
-                            }
-                        }
-//                        piggyBankNavigationLink(
-//                            selectedDeleteItem: $selectedDeleteItem,
-//                            namespace: namespace,
-//                            piggyBank: piggyBank,
-//                            width: columnWidth
-//                        )
+                        piggyBankNavigationLink(
+                            selectedDeleteItem: $selectedDeleteItem,
+                            namespace: namespace,
+                            piggyBank: piggyBank,
+                            width: columnWidth
+                        )
                     }
                 }
                 .frame(width: columnWidth)
@@ -505,15 +461,6 @@ struct HomeView: View {
         var width: CGFloat
         
         var body: some View {
-            
-            let _ = print("""
-                   piggyBankNavigationLink body 重新计算
-                   名称：\(piggyBank.name ?? "nil")
-                   记录数：\(piggyBank.records?.count ?? 0)
-                   余额：\(piggyBank.currentBalance)
-                   """)
-            
-            
             NavigationLink {
                 // 在 iOS 18 中新增缩放导航转场动画
                 // navigationTransition 标记目标页面的导航转场效果
