@@ -69,6 +69,10 @@ struct AccessTimesView: View {
         
         withAnimation {
             for item in itemToRemove {
+                let piggyBank = item.piggyBank
+                if let index = piggyBank?.records?.firstIndex(of: item) {
+                    piggyBank?.records?.remove(at: index)
+                }
                 modelContext.delete(item)
             }
         }

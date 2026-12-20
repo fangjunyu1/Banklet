@@ -167,19 +167,9 @@ struct HomeDetailView: View {
     
     var iconView: some View {
         // 存钱罐贴纸
-        Group {
-            if let name = piggyBank.customImageFileName {
-                // 显示自定义图片
-                piggyBank.iconImageView
-            } else {
-                // 显示默认图标
-                OutlinedImageView(
-                    name: piggyBank.getImg
-                )
-            }
-        }
-        .frame(maxWidth: 300, maxHeight: 200)
-        .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
+        piggyBank.iconImageView
+            .frame(maxWidth: 300, maxHeight: 200)
+            .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
     }
 }
 

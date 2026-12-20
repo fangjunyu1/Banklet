@@ -92,13 +92,35 @@ extension PiggyBank {
         isPinned ? 1 : 0
     }
     
-    // 图标视图
+    // 带描边的图标
     @ViewBuilder
     var iconImageView: some View {
         if let customImageFileName {
+            // 显示自定义图片
             AsyncOutlinedImageView(
                 filename: customImageFileName
             )
+        } else {
+            // 显示默认图标
+            OutlinedImageView(
+                name: getImg
+            )
+        }
+    }
+    
+    // 普通图标
+    @ViewBuilder
+    var normalIconImageView: some View {
+        if let customImageFileName {
+            // 显示自定义图片
+            AsyncImageView(
+                filename: customImageFileName
+            )
+        } else {
+            // 显示默认图标
+            Image(getImg)
+                .resizable()
+                .scaledToFit()
         }
     }
 }

@@ -385,19 +385,9 @@ struct HomeView: View {
                 }
                 
                 // 存钱罐贴纸
-                Group {
-                    if piggyBank.customImageFileName != nil {
-                        // 显示自定义图片
-                        piggyBank.iconImageView
-                    } else {
-                        // 显示默认图标
-                        OutlinedImageView(
-                            name: piggyBank.getImg
-                        )
-                    }
-                }
-                .frame(width: safeWidth)
-                .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
+                piggyBank.iconImageView
+                    .frame(width: safeWidth)
+                    .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
                 
                 // 存钱罐名称
                 HStack {

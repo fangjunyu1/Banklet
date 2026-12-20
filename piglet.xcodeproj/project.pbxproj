@@ -231,6 +231,7 @@
 		1D33A19B2C077E2C0073320F /* IAPManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D33A19A2C077E2C0073320F /* IAPManager.swift */; };
 		1D3663E82D72FD34003C1052 /* AppStorageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D3663E72D72FD34003C1052 /* AppStorageManager.swift */; };
 		1D39BB362EA3EB7E007C3017 /* AppColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D39BB352EA3EB7C007C3017 /* AppColor.swift */; };
+		1D3BD4C530D78D64004B36F0 /* AsyncImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D3BD4C430D78D63004B36F0 /* AsyncImageView.swift */; };
 		1D3DBBE12EFB92CA00063F0F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DD13FEC2D5D841F00CC6F23 /* SwiftUI.framework */; };
 		1D3DBBE42EFB92CB00063F0F /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DD13FEA2D5D841F00CC6F23 /* WidgetKit.framework */; };
 		1D3E13D72D49ADCC00747D20 /* AnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D3E13D62D49ADCC00747D20 /* AnimationView.swift */; };
@@ -593,6 +594,7 @@
 		1D33A19A2C077E2C0073320F /* IAPManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPManager.swift; sourceTree = "<group>"; };
 		1D3663E72D72FD34003C1052 /* AppStorageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStorageManager.swift; sourceTree = "<group>"; };
 		1D39BB352EA3EB7C007C3017 /* AppColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColor.swift; sourceTree = "<group>"; };
+		1D3BD4C430D78D63004B36F0 /* AsyncImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AsyncImageView.swift; sourceTree = "<group>"; };
 		1D3E13D62D49ADCC00747D20 /* AnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationView.swift; sourceTree = "<group>"; };
 		1D3E14402D4A743900747D20 /* AnimationScaleConfig.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AnimationScaleConfig.swift; sourceTree = "<group>"; };
 		1D42C27C2ED981B1007A890A /* GlobalTouchManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalTouchManager.swift; sourceTree = "<group>"; };
@@ -917,6 +919,7 @@
 		1D45CAE12FCFC66300BA028B /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				1D3BD4C430D78D63004B36F0 /* AsyncImageView.swift */,
 				1DBDB12030C3E58000B91D26 /* AsyncOutlinedImageView.swift */,
 				1D292D0F30C2F9510025652C /* ToastView.swift */,
 				1DC524912ECDDC6D00E48964 /* CreateView.swift */,
@@ -1784,6 +1787,7 @@
 				1D6A991E2FCF3A2900B28BFC /* AccountSectionView.swift in Sources */,
 				1D42C27D2ED981B2007A890A /* GlobalTouchManager.swift in Sources */,
 				1D9E3F7530D2470800C056BB /* PiggyBank+PreviewData.swift in Sources */,
+				1D3BD4C530D78D64004B36F0 /* AsyncImageView.swift in Sources */,
 				1D59D73B2D37F66F00BC449D /* BiometricAuth.swift in Sources */,
 				1DF555752BF60B1000BF0DE5 /* pigletApp.swift in Sources */,
 				1D9A5D3E30BFD0D600908E63 /* ImagePicker.swift in Sources */,
@@ -2117,7 +2121,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/piglet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 82;
+				CURRENT_PROJECT_VERSION = 83;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -2169,7 +2173,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/pigletRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 82;
+				CURRENT_PROJECT_VERSION = 83;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;

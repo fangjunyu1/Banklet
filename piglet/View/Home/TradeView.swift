@@ -7,7 +7,7 @@
 
 import SwiftUI
 import StoreKit
-
+import SwiftData
 
 struct TradeView: View {
     @Environment(\.dismiss) var dismiss
@@ -41,11 +41,6 @@ struct TradeView: View {
                 piggyBank.withdraw(amount: amount, context: context, note: note)
             }
         }
-        
-        print("当前存钱罐金额:\(piggyBank.currentBalance)")
-        print("当前目标金额:\(piggyBank.optionalTargetAmount)")
-        print("当前存钱罐进度:\(piggyBank.progressText)")
-        
         // 退出当前视图
         dismiss()
     }
@@ -62,7 +57,7 @@ struct TradeView: View {
                     amountInputCard
                     
                     // 备注视图
-                    if appStorage.isAccessNotes {
+                    if !appStorage.isAccessNotes {
                         noteInputCard
                     }
                     
@@ -70,8 +65,8 @@ struct TradeView: View {
                     ButtonView
                 }
                 .padding(.horizontal, 20)
-//                .padding(.top, 20)
-//                .padding(.bottom, 120)
+                //                .padding(.top, 20)
+                //                .padding(.bottom, 120)
             }
         }
         .navigationTitle(navigationTitleText)
@@ -106,13 +101,17 @@ struct TradeView: View {
     
     // 输入视图
     private var amountInputCard: some View {
-        VStack(spacing: 14) {
+        VStack(alignment: .center, spacing: 14) {
             HStack {
-                Text("Amount")
+                piggyBank.normalIconImageView
+                    .frame(width: 20)
+                Text(piggyBank.name)
                     .font(.footnote)
                     .modifier(GrayTextModifier())
-                Spacer()
             }
+            .padding(10)
+            .background(AppColor.lightGray)
+            .cornerRadius(10)
             
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(Currency.currencySymbol)
@@ -199,23 +198,34 @@ enum Field {
     case note
 }
 
-#Preview {
-    @Previewable @Namespace var namespace
+struct PreviewTradeView: View {
+    @Query var piggyBanks: [PiggyBank]
     
-    NavigationView {
-        HomeDetailView(
-            piggyBank: PiggyBank.PiggyBanks[1],
-            namespace: namespace
-        ) {
-            // 不传递删除逻辑
-            print("删除存钱罐")
+    var body: some View {
+        VStack {
+            if let piggyBank = piggyBanks.first {
+                TradeView(
+                    piggyBank: piggyBank,
+                    status: .deposit
+                )
+            } else {
+                ContentUnavailableView(
+                    "暂无存钱罐",
+                    systemImage: "tray"
+                )
+            }
         }
-        .modelContainer(PiggyBank.preview)
-        .environment(SoundManager.shared)
-        .environment(AppStorageManager.shared)
-        .environment(IAPManager.shared)
-        .environment(ModelConfigManager.shared)    // 加载 iCloud 配置环境
-        .environment(IdleTimerManager.shared)
-        .modelContainer(ModelContainerManager.shared.container)   // 加载 iCloud 容器环境
     }
+}
+
+#Preview {
+    NavigationView {
+        PreviewTradeView()
+    }
+    .modelContainer(PiggyBank.preview)
+    .environment(SoundManager.shared)
+    .environment(AppStorageManager.shared)
+    .environment(IAPManager.shared)
+    .environment(ModelConfigManager.shared)
+    .environment(IdleTimerManager.shared)
 }
