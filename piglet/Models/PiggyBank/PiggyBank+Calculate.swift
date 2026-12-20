@@ -19,9 +19,11 @@ extension PiggyBank {
     
     // MARK: 当前余额
     var currentBalanceText: String {
+        let balance = abs(currentBalance) < 0.005 ? 0 : currentBalance
+        
         return Currency.currencySymbol
         + " "
-        + currentBalance.formattedWithTwoDecimalPlaces()
+        + balance.formattedWithTwoDecimalPlaces()
     }
     
     // MARK: 完成进度
