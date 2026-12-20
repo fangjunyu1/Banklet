@@ -17,6 +17,13 @@ extension PiggyBank {
         } ?? 0
     }
     
+    // MARK: 当前余额
+    var currentBalanceText: String {
+        return Currency.currencySymbol
+        + " "
+        + currentBalance.formattedWithTwoDecimalPlaces()
+    }
+    
     // MARK: 完成进度
     var progress: Double? {
         guard let targetAmount = effectiveTargetAmount,

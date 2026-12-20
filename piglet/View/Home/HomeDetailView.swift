@@ -54,14 +54,6 @@ struct HomeDetailView: View {
                     // 其他详情内容
                     VStack(spacing: 30) {
                         HStack {
-                            // 用于调试的目标金额
-                             VStack {
-                                 Text("当前金额: \(piggyBank.currentBalance.formatted())")
-                                 Text("目标金额: \(piggyBank.effectiveTargetAmount?.formatted() ?? "0")")
-                                 Text("当前进度: \(piggyBank.progress?.formatted() ?? "nil")")
-                             }
-                             .font(.footnote)
-                             .foregroundStyle(AppColor.darkGray)
                         }
                         .frame(maxWidth: .infinity)
                         .frame(height: 100)

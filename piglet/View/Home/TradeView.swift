@@ -57,7 +57,7 @@ struct TradeView: View {
                     amountInputCard
                     
                     // 备注视图
-                    if !appStorage.isAccessNotes {
+                    if appStorage.isAccessNotes {
                         noteInputCard
                     }
                     
@@ -65,8 +65,6 @@ struct TradeView: View {
                     ButtonView
                 }
                 .padding(.horizontal, 20)
-                //                .padding(.top, 20)
-                //                .padding(.bottom, 120)
             }
         }
         .navigationTitle(navigationTitleText)
@@ -99,12 +97,23 @@ struct TradeView: View {
         }
     }
     
+    var numWidth: CGFloat {
+        let spacing = 33.0
+        let minWidth = max(
+            spacing,
+            CGFloat(amount?.formatted( .number.grouping(.never)).count ?? 0) * spacing)
+        let maxWidth = min(minWidth, 250)
+        print("maxWidth: \(maxWidth)")
+        return maxWidth
+    }
+    
     // 输入视图
     private var amountInputCard: some View {
         VStack(alignment: .center, spacing: 14) {
+            // 图标和名称
             HStack {
                 piggyBank.normalIconImageView
-                    .frame(width: 20)
+                    .frame(height: 16)
                 Text(piggyBank.name)
                     .font(.footnote)
                     .modifier(GrayTextModifier())
@@ -113,33 +122,65 @@ struct TradeView: View {
             .background(AppColor.lightGray)
             .cornerRadius(10)
             
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+            // 输入金额
+            HStack {
                 Text(Currency.currencySymbol)
-                    .font(.system(size: 34, weight: .bold))
+                    .font(.largeTitle)
+                    .fontWeight(.bold)
                     .foregroundColor(AppColor.gray)
-                    .frame(height: 30)
-                
-                TextField(value: $amount, format: .number) {
+                TextField(value: $amount, format: .number.grouping(.never)) {
                     Text(verbatim: "0")
                 }
-                .font(.system(size: 58, weight: .bold))
-                .foregroundColor(AppColor.appColor)
+                .font(.system(size: 50))
+                .fontWeight(.bold)
                 .focused($focus, equals: .amount)
+                .foregroundColor(AppColor.appColor)
                 .keyboardType(.decimalPad)
-                .multilineTextAlignment(.leading)
-                .lineLimit(1)
-                .minimumScaleFactor(0.45)
-                .frame(minWidth: 120)
+                .frame(width: numWidth, height: 60)
                 .onChange(of: amount) {
                     HapticManager.shared.selectionChanged()
                 }
-                .frame(height: 50)
             }
+            .frame(height: 60)
+            .padding(.vertical, 16)
             .frame(maxWidth: .infinity)
-            .frame(height: 100)
+            
+            // 当前余额
+            HStack {
+                Text("Current Balance")
+                Text(piggyBank.currentBalanceText)
+                if status == .withdraw
+                    && piggyBank.currentBalance > 0 {
+                    Text("Withdraw All")
+                        .fontWeight(.medium)
+                        .foregroundStyle(AppColor.appColor)
+                        .onTapGesture {
+                            amount = piggyBank.currentBalance
+                        }
+                        .padding(.leading, 3)
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(AppColor.gray)
+            
+            // 存取固定金额列表
+            HStack(spacing: 10) {
+                ForEach([50,100,500,1000], id:\.self) { num in
+                    Button(action: {
+                        amount = num
+                    }, label: {
+                        Text("\(Int(num))")
+                            .font(.footnote)
+                            .fontWeight(.medium)
+                            .frame(width: 60, height: 30)
+                            .foregroundStyle(AppColor.inverseBackground)
+                            .background(AppColor.lightGray.opacity(0.5))
+                            .cornerRadius(10)
+                    })
+                }
+            }
         }
-        .padding(.vertical, 28)
-        .padding(.horizontal, 20)
+        .padding(20)
         .background(Color("defaultBackground"))
         .cornerRadius(24)
     }
@@ -206,7 +247,7 @@ struct PreviewTradeView: View {
             if let piggyBank = piggyBanks.first {
                 TradeView(
                     piggyBank: piggyBank,
-                    status: .deposit
+                    status: .withdraw
                 )
             } else {
                 ContentUnavailableView(

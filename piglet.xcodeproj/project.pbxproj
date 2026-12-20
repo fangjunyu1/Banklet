@@ -333,7 +333,7 @@
 		1DE736072EB64D5100573C1A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE736062EB64D4D00573C1A /* SettingsView.swift */; };
 		1DE736092EB64EDA00573C1A /* HomeTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE736082EB64ED700573C1A /* HomeTab.swift */; };
 		1DE7360B2EB654BA00573C1A /* ActivityTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE7360A2EB654B500573C1A /* ActivityTab.swift */; };
-		1DE765B92D36718C00A55D36 /* HomeMoreInformationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE765B82D36718C00A55D36 /* HomeMoreInformationView.swift */; };
+		1DE765B92D36718C00A55D36 /* InformationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE765B82D36718C00A55D36 /* InformationView.swift */; };
 		1DEB96CA2D5D9D6C00A68C21 /* BankletWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DEB96C92D5D9D6C00A68C21 /* BankletWidgetBundle.swift */; };
 		1DEB96CC2D5D9D6C00A68C21 /* BankletWidgetLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DEB96CB2D5D9D6C00A68C21 /* BankletWidgetLiveActivity.swift */; };
 		1DEB96D22D5D9D6D00A68C21 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1DEB96D12D5D9D6D00A68C21 /* Assets.xcassets */; };
@@ -718,7 +718,7 @@
 		1DE736062EB64D4D00573C1A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		1DE736082EB64ED700573C1A /* HomeTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTab.swift; sourceTree = "<group>"; };
 		1DE7360A2EB654B500573C1A /* ActivityTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTab.swift; sourceTree = "<group>"; };
-		1DE765B82D36718C00A55D36 /* HomeMoreInformationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeMoreInformationView.swift; sourceTree = "<group>"; };
+		1DE765B82D36718C00A55D36 /* InformationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InformationView.swift; sourceTree = "<group>"; };
 		1DEB96C92D5D9D6C00A68C21 /* BankletWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankletWidgetBundle.swift; sourceTree = "<group>"; };
 		1DEB96CB2D5D9D6C00A68C21 /* BankletWidgetLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankletWidgetLiveActivity.swift; sourceTree = "<group>"; };
 		1DEB96CD2D5D9D6C00A68C21 /* BackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundView.swift; sourceTree = "<group>"; };
@@ -1169,7 +1169,7 @@
 				1D7A6F0F3093831100964A45 /* HomeDetailView.swift */,
 				1D7728422ED08C7E0046B35B /* TradeView.swift */,
 				1DBCF40F2EB8482900B85BF4 /* AccessTimesView.swift */,
-				1DE765B82D36718C00A55D36 /* HomeMoreInformationView.swift */,
+				1DE765B82D36718C00A55D36 /* InformationView.swift */,
 				1DE736082EB64ED700573C1A /* HomeTab.swift */,
 			);
 			path = Home;
@@ -1710,7 +1710,7 @@
 				1D3E13D72D49ADCC00747D20 /* AnimationView.swift in Sources */,
 				1D45CAE32FCFC66A00BA028B /* iCloudFileManager.swift in Sources */,
 				1DC5248E2ECD913200E48964 /* ActivityCompleteView.swift in Sources */,
-				1DE765B92D36718C00A55D36 /* HomeMoreInformationView.swift in Sources */,
+				1DE765B92D36718C00A55D36 /* InformationView.swift in Sources */,
 				1DD14EE42EC06B0600325DF7 /* BackgroundImgView.swift in Sources */,
 				1DD14EDC2EC02C0F00325DF7 /* Footnote.swift in Sources */,
 				1D060033309F5FE500692A0E /* SelectIconView.swift in Sources */,
@@ -2121,7 +2121,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/piglet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 83;
+				CURRENT_PROJECT_VERSION = 84;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -2173,7 +2173,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/pigletRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 83;
+				CURRENT_PROJECT_VERSION = 84;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
