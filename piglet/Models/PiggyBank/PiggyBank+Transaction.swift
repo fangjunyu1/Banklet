@@ -13,7 +13,8 @@ enum AccessStatus {
     case invalidAmount  // 金额失效
     case insufficientCurrentBalance // 当前金额不足
     case piggyBankFull  // 存钱罐已存满
-    case successful(actualAmount: Double)  // 操作成功
+    case deposited(actualAmount: Double)  // 存入成功
+    case withdrawn(actualAmount: Double) // 取出成功
 }
 
 extension PiggyBank {
@@ -74,7 +75,7 @@ extension PiggyBank {
         
         print("成功存款：\(actualAmount)")
         
-        return .successful(actualAmount: actualAmount)
+        return .deposited(actualAmount: actualAmount)
     }
     
     // 取款
@@ -145,6 +146,6 @@ extension PiggyBank {
         
         print("成功取款：\(actualAmount)")
         
-        return .successful(actualAmount: actualAmount)
+        return .withdrawn(actualAmount: actualAmount)
     }
 }

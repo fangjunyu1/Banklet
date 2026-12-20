@@ -23,6 +23,9 @@ struct TradeView: View {
     // 存取状态
     var status: TradeType
     
+    // 操作完成回调
+    var onCompletion: ((AccessStatus) -> Void)?
+    
     @State private var amount: Double?
     @State private var note: String = ""
     
@@ -32,17 +35,25 @@ struct TradeView: View {
         HapticManager.shared.selectionChanged()
         // 取消聚焦
         focus = nil
+        
+        guard let amount else {
+            return
+        }
+        
         // 执行存钱/取钱代码
-        if let amount {
-            switch status {
-            case .deposit:
-                piggyBank.deposit(amount: amount, context: context, note: note)
-            case .withdraw:
-                piggyBank.withdraw(amount: amount, context: context, note: note)
-            }
+        let result: AccessStatus
+        
+        switch status {
+        case .deposit:
+            result = piggyBank.deposit(amount: amount, context: context, note: note)
+        case .withdraw:
+            result = piggyBank.withdraw(amount: amount, context: context, note: note)
         }
         // 退出当前视图
         dismiss()
+        
+        // 将执行结果返回上一层
+        onCompletion?(result)
     }
     
     var body: some View {

@@ -105,7 +105,7 @@ struct SavingsScheduler {
                 // 检查存款结果
                 switch status {
                     
-                case .successful(let actualAmount):
+                case .withdrawn(let actualAmount):
                     // 更新本地余额
                     currentBalance += actualAmount
                     
@@ -124,6 +124,10 @@ struct SavingsScheduler {
                     break
                 case .piggyBankFull:
                     print("自动存款失败：存款金额已满")
+                    break
+                    
+                case .deposited(let actualAmount):
+                    print("自动存款失败：当前为取出金额")
                     break
                 }
                 

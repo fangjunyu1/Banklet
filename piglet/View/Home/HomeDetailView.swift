@@ -22,6 +22,7 @@ struct HomeDetailView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(AppStorageManager.self) var appStorage
     @State private var tradeStatus:TradeType? = nil
+    @State private var toast: ToastMessage?
     
     // 当前存钱罐
     var piggyBank: PiggyBank
@@ -141,15 +142,36 @@ struct HomeDetailView: View {
                 .background(Color("defaultBackground"))
             }
         }
+        .toast(toast: $toast)
         .edgesIgnoringSafeArea(.top)
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitle(piggyBank.name)
         .sheet(item: $tradeStatus) { status in
             NavigationStack {
                 // 存取视图
-                TradeView(piggyBank: piggyBank, status: status)
-                    .presentationDetents([.height(700), .large])
-                    .presentationDragIndicator(.visible)
+                TradeView(piggyBank: piggyBank, status: status) { result in
+                    switch result {
+                        case .invalidAmount:
+                        toast = ToastMessage(message: "Invalid Amount", status: .error)
+
+                        case .insufficientCurrentBalance:
+                        
+                        toast = ToastMessage(message: "Insufficient Balance", status: .error)
+
+                        case .piggyBankFull:
+                        toast = ToastMessage(message: "Piggy Bank Full", status: .error)
+
+                        case .deposited(let actualAmount):
+                        let amount = actualAmount.formatted(.number.precision(.fractionLength(2)))
+                        toast = ToastMessage(message: String(localized: "Deposited \(amount)"), status: .success)
+                        
+                        case .withdrawn(let actualAmount):
+                        let amount = actualAmount.formatted(.number.precision(.fractionLength(2)))
+                            toast = ToastMessage(message: String(localized: "Withdrawn \(amount)"), status: .success)
+                    }
+                }
+                .presentationDetents([.height(700), .large])
+                .presentationDragIndicator(.visible)
             }
         }
         .background {

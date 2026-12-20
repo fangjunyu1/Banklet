@@ -27762,6 +27762,18 @@
         }
       }
     },
+    "Deposited %@" : {
+      "comment" : "存入金额",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存入 %@"
+          }
+        }
+      }
+    },
     "Desktop Icons" : {
       "comment" : "桌面图标",
       "extractionState" : "manual",
@@ -43591,6 +43603,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "印度盧比"
+          }
+        }
+      }
+    },
+    "Insufficient Balance" : {
+      "comment" : "余额不足",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "余额不足"
+          }
+        }
+      }
+    },
+    "Invalid Amount" : {
+      "comment" : "金额无效",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "金额无效"
           }
         }
       }
@@ -59820,6 +59856,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "存钱罐"
+          }
+        }
+      }
+    },
+    "Piggy Bank Full" : {
+      "comment" : "存钱瓜已满",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存钱瓜已满"
           }
         }
       }
@@ -94500,6 +94548,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "取出時間"
+          }
+        }
+      }
+    },
+    "Withdrawn %@" : {
+      "comment" : "取出金额",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取出 %@"
           }
         }
       }
