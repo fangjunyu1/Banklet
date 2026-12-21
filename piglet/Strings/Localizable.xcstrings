@@ -59873,13 +59873,13 @@
       }
     },
     "Piggy Bank Full" : {
-      "comment" : "存钱瓜已满",
+      "comment" : "存钱罐已满",
       "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "存钱瓜已满"
+            "value" : "存钱罐已满"
           }
         }
       }

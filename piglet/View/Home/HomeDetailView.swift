@@ -141,6 +141,7 @@ struct HomeDetailView: View {
                 .padding(.horizontal, 16)
                 .background(Color("defaultBackground"))
             }
+            .ignoresSafeArea(.keyboard, edges: .bottom)
         }
         .toast(toast: $toast)
         .edgesIgnoringSafeArea(.top)
