@@ -36,5 +36,6 @@ struct ToastViewModifier: ViewModifier {
                 }
             }
             .animation(.easeInOut(duration: 0.25), value: toast?.id)
+            .ignoresSafeArea(.keyboard, edges: .bottom)
     }
 }

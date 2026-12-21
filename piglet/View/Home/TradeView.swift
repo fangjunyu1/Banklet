@@ -49,6 +49,7 @@ struct TradeView: View {
         case .withdraw:
             result = piggyBank.withdraw(amount: amount, context: context, note: note)
         }
+        
         // 退出当前视图
         dismiss()
         
