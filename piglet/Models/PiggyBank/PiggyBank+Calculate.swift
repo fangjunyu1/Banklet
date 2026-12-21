@@ -12,14 +12,17 @@ extension PiggyBank {
     
     // MARK: 当前余额
     var currentBalance: Double {
-        records?.reduce(0.0) {
+        guard let records else { return 0 }
+        
+        return records.reduce(0.0) {
             $0 + ($1.saveMoney ? $1.amount : -$1.amount)
-        } ?? 0
+        }
     }
     
     // MARK: 当前余额
     var currentBalanceText: String {
-        let balance = abs(currentBalance) < 0.005 ? 0 : currentBalance
+        let rawBalance = currentBalance
+        let balance = abs(rawBalance) < 0.005 ? 0 : rawBalance
         
         return Currency.currencySymbol
         + " "
@@ -44,8 +47,9 @@ extension PiggyBank {
     }
     
     // 完成进度（字符串），示例： 10%
-    var progressText: String? {  // 当前进度的String文本
-        progress?.formatted(.percent.precision(.fractionLength(0...1))) ?? ""
+    func progressText(for progress: Double) -> String {
+//        progress.formatted(.percent)
+        progress.formatted(.percent.precision(.fractionLength(0...1)))
     }
     
     // 计算初始金额

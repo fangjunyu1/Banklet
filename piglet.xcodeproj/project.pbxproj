@@ -317,6 +317,7 @@
 		1DD151C12D25B042004B0936 /* PiggyBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD151C02D25B042004B0936 /* PiggyBank.swift */; };
 		1DD151C32D264209004B0936 /* PiggyBankData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD151C22D264209004B0936 /* PiggyBankData.swift */; };
 		1DD1AF862FD2AF3100AD62F4 /* RotatingBorderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD1AF852FD2AF3000AD62F4 /* RotatingBorderView.swift */; };
+		1DD3D48A30D965EC0043EB69 /* Bool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD3D48930D965EB0043EB69 /* Bool.swift */; };
 		1DD55AF42FCECB6D00A32B61 /* UIDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD55AF32FCECB6C00A32B61 /* UIDevice.swift */; };
 		1DD7E8C62D27F5E200024A96 /* ModelConfigManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD7E8C52D27F5E200024A96 /* ModelConfigManager.swift */; };
 		1DDEC56D2ED16C7800B940E2 /* money1.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 1DDEC56C2ED16C7800B940E2 /* money1.mp3 */; };
@@ -702,6 +703,7 @@
 		1DD151C02D25B042004B0936 /* PiggyBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiggyBank.swift; sourceTree = "<group>"; };
 		1DD151C22D264209004B0936 /* PiggyBankData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiggyBankData.swift; sourceTree = "<group>"; };
 		1DD1AF852FD2AF3000AD62F4 /* RotatingBorderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RotatingBorderView.swift; sourceTree = "<group>"; };
+		1DD3D48930D965EB0043EB69 /* Bool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bool.swift; sourceTree = "<group>"; };
 		1DD55AF32FCECB6C00A32B61 /* UIDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIDevice.swift; sourceTree = "<group>"; };
 		1DD7E8C52D27F5E200024A96 /* ModelConfigManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelConfigManager.swift; sourceTree = "<group>"; };
 		1DDEC56C2ED16C7800B940E2 /* money1.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = money1.mp3; sourceTree = "<group>"; };
@@ -903,6 +905,7 @@
 		1D39BB342EA3EB67007C3017 /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				1DD3D48930D965EB0043EB69 /* Bool.swift */,
 				1DBDB12230C46A7100B91D26 /* UIImage.swift */,
 				1D292D1330C2FA100025652C /* View.swift */,
 				1DD55AF32FCECB6C00A32B61 /* UIDevice.swift */,
@@ -1763,6 +1766,7 @@
 				1DE25D6F2D6230FD00482673 /* AnimationScaleConfig.swift in Sources */,
 				1D06A3E62DFFE95600F145F6 /* TransparentViewController.swift in Sources */,
 				1DEC90702ED7382B00DFDE90 /* SilentMode.swift in Sources */,
+				1DD3D48A30D965EC0043EB69 /* Bool.swift in Sources */,
 				1D7FE0102D20CD110065AA2E /* WelcomeView.swift in Sources */,
 				1DE736072EB64D5100573C1A /* SettingsView.swift in Sources */,
 				1D845F4E2D23F3C000EDE480 /* ContentView.swift in Sources */,
@@ -2121,7 +2125,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/piglet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 86;
+				CURRENT_PROJECT_VERSION = 87;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -2173,7 +2177,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/pigletRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 86;
+				CURRENT_PROJECT_VERSION = 87;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;

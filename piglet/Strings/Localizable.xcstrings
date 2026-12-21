@@ -34769,6 +34769,18 @@
         }
       }
     },
+    "Finished" : {
+      "comment" : "已完成",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成"
+          }
+        }
+      }
+    },
     "Finished Editing" : {
       "comment" : "完成编辑",
       "extractionState" : "manual",

@@ -151,23 +151,23 @@ struct HomeDetailView: View {
                 // 存取视图
                 TradeView(piggyBank: piggyBank, status: status) { result in
                     switch result {
-                        case .invalidAmount:
+                    case .invalidAmount:
                         toast = ToastMessage(message: "Invalid Amount", status: .error)
-
-                        case .insufficientCurrentBalance:
+                        
+                    case .insufficientCurrentBalance:
                         
                         toast = ToastMessage(message: "Insufficient Balance", status: .error)
-
-                        case .piggyBankFull:
+                        
+                    case .piggyBankFull:
                         toast = ToastMessage(message: "Piggy Bank Full", status: .error)
-
-                        case .deposited(let actualAmount):
+                        
+                    case .deposited(let actualAmount):
                         let amount = actualAmount.formatted(.number.precision(.fractionLength(2)))
                         toast = ToastMessage(message: String(localized: "Deposited \(amount)"), status: .success)
                         
-                        case .withdrawn(let actualAmount):
+                    case .withdrawn(let actualAmount):
                         let amount = actualAmount.formatted(.number.precision(.fractionLength(2)))
-                            toast = ToastMessage(message: String(localized: "Withdrawn \(amount)"), status: .success)
+                        toast = ToastMessage(message: String(localized: "Withdrawn \(amount)"), status: .success)
                     }
                 }
                 .presentationDetents([.height(700), .large])

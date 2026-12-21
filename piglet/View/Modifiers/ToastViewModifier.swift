@@ -18,7 +18,7 @@ struct ToastViewModifier: ViewModifier {
                         message: toast.message,
                         status: toast.status
                     )
-                    .padding(.bottom, 60)
+                    .padding(.bottom, 80)
                     .transition(
                         .move(edge: .bottom).combined(with: .opacity)
                     )

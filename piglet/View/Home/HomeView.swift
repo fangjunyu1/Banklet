@@ -44,27 +44,14 @@ struct HomeView: View {
         GridItem(.adaptive(minimum: 160, maximum: 200))
     ]
     
-    @Query
+    @Query(
+        sort: [
+            SortDescriptor(\PiggyBank.isPinned, order: .reverse),
+            SortDescriptor(\PiggyBank.sortOrder, order: .reverse),
+            SortDescriptor(\PiggyBank.creationDate, order: .reverse)
+        ]
+    )
     var allPiggyBank: [PiggyBank]
-    
-    // 排序存钱罐列表
-    private var sortedPiggyBanks: [PiggyBank] {
-        let sortedAllPiggyBank = allPiggyBank.sorted {
-            if $0.pinnedSortOrder != $1.pinnedSortOrder {
-                return $0.pinnedSortOrder > $1.pinnedSortOrder
-            }
-            
-            if $0.sortOrder != $1.sortOrder {
-                return $0.sortOrder > $1.sortOrder
-            }
-            
-            return $0.creationDate > $1.creationDate
-        }
-        
-        print("sortedAllPiggyBank: \(sortedAllPiggyBank.map { $0.name })")
-        
-        return sortedAllPiggyBank
-    }
     
     // 搜索文本框
     @State var searchText: String = ""
@@ -73,15 +60,16 @@ struct HomeView: View {
     
     // 搜索存钱罐
     private var filteredPiggyBanks: [PiggyBank] {
+        
         let filtered = switch selectedTab {
         case .all:
-            sortedPiggyBanks
+            allPiggyBank
         case .active:
-            sortedPiggyBanks.filter {
+            allPiggyBank.filter {
                 $0.progressStatus == .active
             }
         case .done:
-            sortedPiggyBanks.filter {
+            allPiggyBank.filter {
                 $0.progressStatus == .done
             }
         }
@@ -106,6 +94,7 @@ struct HomeView: View {
     
     // 存钱罐数量
     var piggyBankCounts: [ProgressStatusTab: Int] {
+        
         var counts: [ProgressStatusTab: Int] = [
             .all: allPiggyBank.count,
             .active: 0,
@@ -142,14 +131,21 @@ struct HomeView: View {
                     if !allPiggyBank.isEmpty {
                         VStack(spacing: 16) {
                             // 存钱概览视图
-                            savingsOverviewView
+                            SavingsOverviewView (
+                                totalCount: totalPiggyBankCount,
+                                totalAmount: totalAmount,
+                                hiddenAmount: $hiddenAmount
+                            )
                             // 搜索视图
                             searchPiggyBankView
                             // 标签按钮
-                            progressStatusTabView
+                            ProgressStatusTabView(
+                                counts: piggyBankCounts,
+                                selectedTab: $selectedTab
+                            )
                         }
                         .padding(.horizontal, 20)
-                        // 所有存钱罐列表
+                        //                        // 所有存钱罐列表
                         filterPiggyBankView(width: containerWidth)
                         // 底部空白
                         Spacer().frame(height: 150)
@@ -164,9 +160,11 @@ struct HomeView: View {
         .navigationTitle("Piggy Bank")
         .frame(maxWidth: .infinity,maxHeight: .infinity)
         .onGeometryChange(for: CGFloat.self) { geometry in
-            print("geometry.size.width:\(geometry.size.width)")
-            return geometry.size.width
+            geometry.size.width
         } action: { newWidth in
+            guard containerWidth != newWidth else {
+                return
+            }
             containerWidth = newWidth
         }
         .sheet(item: $selectedDeleteItem) { item in
@@ -178,32 +176,38 @@ struct HomeView: View {
     }
     
     // 存款概览
-    private var savingsOverviewView: some View {
-        HStack(spacing: 6) {
-            Text("Piggy Bank")
-                .foregroundStyle(AppColor.gray)
-            
-            Text("\(totalPiggyBankCount)")
+    private struct SavingsOverviewView: View {
+        var totalCount: Int
+        var totalAmount: Double
+        @Binding var hiddenAmount: Bool
+        
+        var body: some View {
+            HStack(spacing: 6) {
+                Text("Piggy Bank")
+                    .foregroundStyle(AppColor.gray)
+                
+                Text("\(totalCount)")
+                    .fontWeight(.semibold)
+                
+                Spacer(minLength: 12)
+                
+                Text("Deposit Amount")
+                    .foregroundStyle(AppColor.gray)
+                
+                Text(
+                    Currency.currencySymbol + " "
+                    + (hiddenAmount ? "* * * *" : totalAmount.formattedWithTwoDecimalPlaces())
+                )
                 .fontWeight(.semibold)
-            
-            Spacer(minLength: 12)
-            
-            Text("Deposit Amount")
-                .foregroundStyle(AppColor.gray)
-            
-            Text(
-                Currency.currencySymbol + " "
-                + (hiddenAmount ? "* * * *" : totalAmount.formattedWithTwoDecimalPlaces())
-            )
-            .fontWeight(.semibold)
-            .lineLimit(1)
-            .minimumScaleFactor(0.75)
-            .onTapGesture {
-                hiddenAmount.toggle()
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .onTapGesture {
+                    hiddenAmount.toggle()
+                }
             }
+            .font(.subheadline)
+            .padding(.top, 16)
         }
-        .font(.subheadline)
-        .padding(.top, 16)
     }
     
     // 搜索栏视图
@@ -239,32 +243,40 @@ struct HomeView: View {
     }
     
     // 存钱罐标签（全部、进行中、完成） Tab 视图
-    private var progressStatusTabView: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 16) {
-                ForEach(ProgressStatusTab.allCases, id: \.rawValue) { tab in
-                    let isSelected = selectedTab == tab
-                    if piggyBankCounts[tab] != 0 {
-                        Button(action: {
-                            selectedTab = tab
-                        }, label: {
-                            HStack {
-                                Text(LocalizedStringKey(tab.title))
-                                Text("\(piggyBankCounts[tab] ?? 0)")
-                            }
-                            .font(.footnote)
-                            .foregroundStyle(isSelected ? .defaultBackground : .inverseBackground)
-                            .padding(.vertical, 6)
-                            .padding(.horizontal, 12)
-                            .background(isSelected ? .inverseBackground : .defaultBackground)
-                            .cornerRadius(10)
-                        })
+    private struct ProgressStatusTabView: View {
+        var counts: [ProgressStatusTab: Int]
+        @Binding var selectedTab: ProgressStatusTab
+        
+        var body: some View {
+            ScrollView(.horizontal) {
+                HStack(spacing: 16) {
+                    ForEach(ProgressStatusTab.allCases, id: \.rawValue) { tab in
+                        
+                        let count = counts[tab, default: 0]
+                        let isSelected = selectedTab == tab
+                        
+                        if count != 0 {
+                            Button(action: {
+                                selectedTab = tab
+                            }, label: {
+                                HStack {
+                                    Text(LocalizedStringKey(tab.title))
+                                    Text("\(count)")
+                                }
+                                .font(.footnote)
+                                .foregroundStyle(isSelected ? .defaultBackground : .inverseBackground)
+                                .padding(.vertical, 6)
+                                .padding(.horizontal, 12)
+                                .background(isSelected ? .inverseBackground : .defaultBackground)
+                                .cornerRadius(10)
+                            })
+                        }
                     }
+                    Spacer()
                 }
-                Spacer()
             }
+            .padding(.bottom, 20)
         }
-        .padding(.bottom, 20)
     }
     
     // 动态计算行列
@@ -319,15 +331,9 @@ struct HomeView: View {
             (width - spacing * CGFloat(count - 1)) / CGFloat(count)
         )
         
-        print("""
-        width: \(width)
-        count: \(count)
-        columnWidth: \(columnWidth)
-        """)
-        
         return HStack(alignment: .top, spacing: spacing) {
             ForEach(columns.indices, id: \.self) { index in
-                VStack(spacing: 30) {
+                LazyVStack(spacing: 30) {
                     ForEach(
                         columns[index],
                         id: \.persistentModelID
@@ -365,12 +371,16 @@ struct HomeView: View {
         var body: some View {
             let safeWidth = width.isFinite ? max(0, width) : 0
             
+            let progress = piggyBank.progress
+            let progressText = progress.map {
+                piggyBank.progressText(for: $0)
+            }
+            
             VStack(spacing: 2) {
                 // 存满后显示
-                if let progress = piggyBank.progress,
-                   progress == 1  {
+                if let progress, progress == 1  {
                     HStack {
-                        Text(verbatim: "已完成")
+                        Text("Finished")
                             .font(.subheadline)
                             .fontWeight(.bold)
                             .padding(.vertical, 4)
@@ -413,10 +423,9 @@ struct HomeView: View {
                 }
                 
                 // 存钱进度，存满则不显示
-                if let progress = piggyBank.progress,
-                   let progressText = piggyBank.progressText,
+                if let progress,
                    progress < 1 {
-                    Text(verbatim: progressText)
+                    Text(verbatim: progressText ?? "")
                         .fontWeight(.semibold)
                         .font(.subheadline)
                         .foregroundStyle(AppColor.gray)
@@ -606,7 +615,7 @@ private struct HomeDeleteSheet: View {
                             strokeWidth: 10,
                             maxWidth: 100
                         )
-                        Text(verbatim: item?.progressText ?? "0")
+                        Text(verbatim: item?.progressText(for: item?.progress ?? 0) ?? "0")
                             .fontWeight(.semibold)
                             .font(.subheadline)
                             .foregroundStyle(AppColor.gray)
@@ -634,7 +643,6 @@ private struct HomeDeleteSheet: View {
             HStack {
                 // 取消按钮
                 Button(action: {
-                    print("取消删除操作")
                     item = nil
                 }, label: {
                     Text("Cancel")
@@ -671,14 +679,11 @@ private struct HomeDeleteSheet: View {
                             status: .success
                         )
                         
-                        print("删除成功")
-                        
                     } catch {
                         toast = ToastMessage(
                             message: "Failed to delete",
                             status: .error
                         )
-                        print("删除存钱罐失败: \(error)")
                     }
                 } label: {
                     Text("Delete")

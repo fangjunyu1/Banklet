@@ -137,6 +137,11 @@ struct OutlinedImageView: View {
             resolvedColor: resolvedColor
         )
         
+        // 优先读取缓存
+        if let cachedImage = Self.imageCache.object(forKey: cacheKey) {
+            return cachedImage
+        }
+        
         // 扩大画布
         let padding = ceil(radiusInPixels) + 2
         
