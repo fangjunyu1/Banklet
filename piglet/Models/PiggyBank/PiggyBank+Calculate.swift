@@ -36,9 +36,18 @@ extension PiggyBank {
             return nil
         }
         
-        let progressTmp = min(max(currentBalance / targetAmount, 0), 1)
+        // 浮点数误差容忍值
+        let tolerance = max(abs(targetAmount), abs(currentBalance), 1) * 1e-12
         
-        return progressTmp
+        // 剩余金额
+        let remainingAmount = targetAmount - currentBalance
+        
+        // 判断是否已经完成
+        if remainingAmount <= tolerance {
+            return 1
+        }
+        
+        return min(max(currentBalance / targetAmount, 0), 1)
     }
     
     // 完成进度（状态）
@@ -48,7 +57,7 @@ extension PiggyBank {
     
     // 完成进度（字符串），示例： 10%
     func progressText(for progress: Double) -> String {
-//        progress.formatted(.percent)
+        //        progress.formatted(.percent)
         progress.formatted(.percent.precision(.fractionLength(0...1)))
     }
     

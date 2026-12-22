@@ -40,16 +40,22 @@ extension PiggyBank {
         // 2. 计算实际存款金额
         let actualAmount: Double
         if let target = effectiveTargetAmount {
+            
             // 剩余可存入金额
             let depositableAmount = target - currentBalance
-            actualAmount = max(min(depositableAmount, amount),0)
+            
+            // 浮点数误差容忍值
+            let tolerance = max(abs(target), abs(currentBalance), 1) * 1e-12
+            
+            // 检查是否已经存满
+            guard depositableAmount > tolerance else {
+                print("当前存钱罐已存满")
+                return .piggyBankFull
+            }
+            
+            actualAmount = min(depositableAmount, amount)            
         } else {
             actualAmount = amount
-        }
-        
-        if actualAmount == 0 {
-            print("当前存钱罐已存满")
-            return .piggyBankFull
         }
         
         print("创建存钱记录")
