@@ -24,7 +24,7 @@ struct MailView: View {
         ---
         Device: \(deviceModel)
         iOS Version: \(systemVersion)
-        App Version: \(appVersion) (\(buildNumber))
+        App Version: \(appVersion) ((\(buildNumber))
         ---
         """
     }

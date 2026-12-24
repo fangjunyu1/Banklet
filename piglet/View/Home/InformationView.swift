@@ -44,7 +44,7 @@ struct HomeMoreInformationView: View {
                 
                 // 存钱罐信息列表 - 截止日期
                 VStack(alignment: .leading) {
-                    Footnote(text: "Expiration date")
+                    Footnote(text: "Expiration")
                     HomeMoreInformationList3(primary:primary,draft: $draft,isEdit:isEdit,isFocused: $isFocused)
                 }
                 // 存钱罐信息列表 - 存钱次数
@@ -251,11 +251,11 @@ private struct HomeMoreInformationList3: View {
     @State private var isPickerDate: Bool = false
     var body: some View {
         VStack(spacing: 2) {
-            HomeMoreInformationList(name: "Expiration date",number: .toggle($draft.isExpirationDateEnabled),isEdit:isEdit)
+            HomeMoreInformationList(name: "Expiration",number: .toggle($draft.isExpirationDateEnabled),isEdit:isEdit)
             // 截止日期
             if draft.isExpirationDateEnabled {
                 Divider()
-                HomeMoreInformationList(name: "Expiration date",number: .datePicker($draft.expirationDate),isEdit:isEdit)
+                HomeMoreInformationList(name: "Expiration",number: .datePicker($draft.expirationDate),isEdit:isEdit)
                     .onTapGesture {
                         isPickerDate.toggle()
                     }

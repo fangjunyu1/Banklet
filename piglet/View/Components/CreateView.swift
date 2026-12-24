@@ -231,8 +231,21 @@ struct CreateView: View {
                 .navigationTitle("Select")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
+                    if activePicker == .expiration {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Clear", role: .destructive) {
+                                piggyBank.optionalExpirationDate = nil
+                                activePicker = nil
+                            }
+                        }
+                    }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Completed") {
+                        Button("Done") {
+                            // 处理截止日期
+                            if activePicker == .expiration,
+                                piggyBank.optionalExpirationDate == nil {
+                                piggyBank.optionalExpirationDate = Date()
+                            }
                             activePicker = nil
                         }
                     }
@@ -505,46 +518,18 @@ struct CreateView: View {
     // MARK: 截止日期视图
     private var createExpirationView: some View {
         VStack {
-            HStack(spacing: 10) {
-                Text("Expiration date")
-                    .modifier(TitleInfoModifier())
-                
-                Spacer()
-                
-                // 开启截止日期按钮
-                Toggle(isOn: Binding(get: {
-                    piggyBank.optionalExpirationDate != nil
-                }, set: { value in
-                    if value {
-                        piggyBank.optionalExpirationDate = Calendar.current.date(
-                            byAdding: .day,
-                            value: 1,
-                            to: Date()
-                        )
-                    } else {
-                        piggyBank.optionalExpirationDate = nil
-                    }
-                }).animation(.bouncy)) {
-                    Text(verbatim: "")
-                }
-                .frame(width: 60,height: 22)
-                .offset(x: -5)
-            }
-            .modifier(CreateInputModifier())
-            .transition(.move(edge: .top).combined(with: .opacity))
-            
             // 如果开启截止日期，显示截止日期字段
-            if let date = piggyBank.optionalExpirationDate {
                 CreateSettingRow(
                     title: "Expiration",
-                    value: LocalizedStringKey(date.formatted(
+                    value: LocalizedStringKey(
+                        piggyBank.optionalExpirationDate?.formatted(
                         date: .abbreviated,
-                        time: .omitted))
+                        time: .omitted
+                        ) ?? "Year / Month / Day")
                 ) {
                     // 点击并弹出每周选择 Sheet
                     activePicker = .expiration
                 }
-            }
             
             CreateFootNoteView(footNote: .footNote("Set an expiration date for the piggy bank."))
         }
@@ -764,7 +749,7 @@ struct CreateView: View {
                 ),
                 displayedComponents: .date
             ) {
-                Text(verbatim: "Expiration date")
+                Text(verbatim: "Expiration")
             }
             .datePickerStyle(.wheel)
             .labelsHidden()
