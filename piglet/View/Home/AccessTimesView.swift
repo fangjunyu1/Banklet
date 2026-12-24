@@ -32,6 +32,21 @@ struct AccessTimesView: View {
             .reduce(0) { $0 + $1.amount }
     }
     
+    var filterRecords: [SavingsRecord] {
+        guard let records = piggyBank.records else {
+            return []
+        }
+
+        switch type {
+        case .all:
+            return records
+        case .deposit:
+            return records.filter { $0.saveMoney }
+        case .withdraw:
+            return records.filter { !$0.saveMoney }
+        }
+    }
+    
     // 日期分组的列表,返回 [Date,[SavingsRecord]] 数组
     var groupedRecords: [(date: Date,records:[SavingsRecord])] {
         let calendar = Calendar.current
@@ -40,7 +55,7 @@ struct AccessTimesView: View {
         // 自动将相同 Key 对应的元素收集到同一个数组中
         // 例如：[DateComponents: [SavingsRecord]]
         let groups = Dictionary(
-            grouping: piggyBank.records ?? []
+            grouping: filterRecords
         ) { record in
             calendar.dateComponents(
                 [.year, .month],

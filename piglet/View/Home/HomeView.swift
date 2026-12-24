@@ -464,7 +464,7 @@ struct HomeView: View {
                 // 在 iOS 18 中新增缩放导航转场动画
                 // navigationTransition 标记目标页面的导航转场效果
                 if #available(iOS 18.0, *) {
-                    HomeDetailView(
+                    DetailView(
                         piggyBank: piggyBank,
                         namespace: namespace
                     ) {
@@ -477,7 +477,7 @@ struct HomeView: View {
                         )
                     )
                 } else {
-                    HomeDetailView(
+                    DetailView(
                         piggyBank: piggyBank,
                         namespace: namespace
                     ) {

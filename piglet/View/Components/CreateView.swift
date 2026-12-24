@@ -187,7 +187,7 @@ struct CreateView: View {
                 // 存钱罐按钮
                 createButtonView
                 
-                Color.clear.frame(height: 100)
+                Color.clear.frame(height: 50)
             }
             .padding(.horizontal,40)
             .padding(.top,30)
