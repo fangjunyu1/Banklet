@@ -200,6 +200,12 @@ struct CreateView: View {
         }
         .onDisappear {
             print("退出视图时，重置信息状态")
+            
+            // 如果没有成功创建存钱罐，清理临时上传的图片
+                if createdPiggyBank == nil {
+                    clearCustomImage()
+                }
+            
             piggyBank = PiggyBankData()
             isCompleted = false
         }

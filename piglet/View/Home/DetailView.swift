@@ -120,6 +120,16 @@ enum TradeType: Int, Identifiable {
 //        .edgesIgnoringSafeArea(.top)
 //        .navigationBarTitleDisplayMode(.inline)
 //        .navigationTitle(piggyBank.name)
+
+//.toolbar {
+//    ToolbarItem(placement: .topBarTrailing) {
+//        NavigationLink {
+//            // PiggyBankInfoView(piggyBank: piggyBank)
+//        } label: {
+//            Image(systemName: "slider.horizontal.3")
+//        }
+//    }
+//}
 //        .sheet(item: $tradeStatus) { status in
 //            NavigationStack {
 //                // 存取视图
@@ -269,7 +279,15 @@ struct DetailView: View {
             .padding(.bottom, 30)
         }
         .background(Background())
-
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink {
+                    // PiggyBankInfoView(piggyBank: piggyBank)
+                } label: {
+                    Image(systemName: "slider.horizontal.3")
+                }
+            }
+        }
         // MARK: 底部操作栏
 
         .safeAreaInset(edge: .bottom, spacing: 0) {

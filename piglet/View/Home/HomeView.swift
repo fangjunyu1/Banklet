@@ -148,7 +148,7 @@ struct HomeView: View {
                         //                        // 所有存钱罐列表
                         filterPiggyBankView(width: containerWidth)
                         // 底部空白
-                        Spacer().frame(height: 150)
+                        Spacer().frame(height: 80)
                     } else {
                         // 显示空白视图
                         emptyView
