@@ -20,7 +20,7 @@ enum TradeType: Int, Identifiable {
 //struct DetailView: View {
 //    @Environment(\.colorScheme) var colorScheme
 //    @Environment(\.dismiss) var dismiss
-//    @Environment(AppStorageManager.self) var appStorage
+//    
 //    @State private var tradeStatus:TradeType? = nil
 //    @State private var toast: ToastMessage?
 //    
@@ -36,41 +36,14 @@ enum TradeType: Int, Identifiable {
 //            // 存钱罐信息
 //            ScrollView(showsIndicators: false) {
 //                VStack {
-//                    TabView {
-//                        // 第一页：存钱罐
-//                        iconView
-//                            .padding(.top, 100)
-//                        // 第二页和其他页：展示图片
-//                        ForEach(piggyBank.displayImageFileList, id: \.self) { name in
-//                            // 显示自定义图片
-//                            //                            AsyncOutlinedImageView(
-//                            //                                filename: name
-//                            //                            )
-//                        }
-//                    }
-//                    .ignoresSafeArea()
-//                    .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never)) // 禁用默认指示器
-//                    .frame(height: 340)
-//                    
-//                    // 其他详情内容
-//                    VStack(spacing: 30) {
-//                        HStack {
-//                        }
-//                        .frame(maxWidth: .infinity)
-//                        .frame(height: 100)
-//                        .background(Color("defaultBackground"))
-//                        .cornerRadius(20)
-//                        
-//                        HStack {
-//                            Spacer()
-//                        }
-//                        .frame(maxWidth: .infinity)
-//                        .frame(height: 200)
-//                        .background(Color("defaultBackground"))
-//                        .cornerRadius(20)
-//                    }
-//                    .padding(.horizontal ,20)
-//                    .ignoresSafeArea()
+//                    // 图片区域
+//                    imageSection
+//                    // 当前余额
+//                    balanceSection
+//                    // 存钱进度
+//                    progressSection
+//                    // 存钱概览
+//                    statisticsSection
 //                }
 //            }
 //            
@@ -180,11 +153,41 @@ enum TradeType: Int, Identifiable {
 //        }
 //    }
 //    
-//    var iconView: some View {
-//        // 存钱罐贴纸
-//        piggyBank.iconImageView
-//            .frame(maxWidth: 300, maxHeight: 200)
-//            .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
+//    // MARK: 图片区域
+//    var imageSection: some View {
+//        TabView {
+//            // 第一页：存钱罐
+//            // 存钱罐贴纸
+//            piggyBank.iconImageView
+//                .frame(maxWidth: 300, maxHeight: 200)
+//                .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
+//                .padding(.top, 100)
+//            // 第二页和其他页：展示图片
+//            ForEach(piggyBank.displayImageFileList, id: \.self) { name in
+//                // 显示自定义图片
+//                //                            AsyncOutlinedImageView(
+//                //                                filename: name
+//                //                            )
+//            }
+//        }
+//        .ignoresSafeArea()
+//        .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never)) // 禁用默认指示器
+//        .frame(height: 340)
+//    }
+//    
+//    // MARK: 当前余额
+//    var balanceSection: some View {
+//        Text(verbatim: "123")
+//    }
+//    
+//    // MARK: 存钱进度
+//    var progressSection: some View {
+//        Text(verbatim: "存钱进度")
+//    }
+//    
+//    // MARK: 存钱概览
+//    var statisticsSection: some View {
+//        Text(verbatim: "存钱概览")
 //    }
 //}
 
@@ -256,9 +259,9 @@ struct DetailView: View {
 
                 // MARK: 定期存款
 
-                if piggyBank.isFixedDeposit {
+//                if piggyBank.isFixedDeposit {
                     fixedDepositSection
-                }
+//                }
 
             }
             .padding(.horizontal, 20)
@@ -739,7 +742,6 @@ struct DetailView: View {
         .background(Color("defaultBackground"))
     }
 }
-
 
 #Preview {
     @Previewable @Namespace var namespace

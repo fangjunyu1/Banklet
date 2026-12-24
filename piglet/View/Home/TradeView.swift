@@ -57,6 +57,34 @@ struct TradeView: View {
         onCompletion?(result)
     }
     
+    var recommendedAmount: [Double] {
+        let defaultAmount = [50.0, 100.0, 500.0, 1000.0]
+
+        guard let target = piggyBank.effectiveTargetAmount else {
+            return defaultAmount
+        }
+
+        switch target {
+        case ..<100:
+            return [10.0, 20.0, 30.0, 50.0]
+
+        case ..<500:
+            return [10.0, 20.0, 50.0, 100.0]
+
+        case ..<1000:
+            return [20.0, 50.0, 100.0, 300.0]
+
+        case ..<3000:
+            return [50.0, 100.0, 200.0, 500.0]
+
+        case ..<10000:
+            return [50.0, 100.0, 500.0, 1000.0]
+
+        default:
+            return [100.0, 500.0, 1000.0, 2000.0]
+        }
+    }
+    
     var body: some View {
         ZStack {
             // 背景颜色
@@ -177,7 +205,7 @@ struct TradeView: View {
             
             // 存取固定金额列表
             HStack(spacing: 10) {
-                ForEach([50,100,500,1000], id:\.self) { num in
+                ForEach(recommendedAmount, id:\.self) { num in
                     Button(action: {
                         amount = num
                     }, label: {
