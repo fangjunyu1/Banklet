@@ -22,16 +22,6 @@ struct AccessTimesView: View {
     @State private var toast: ToastMessage?
     @State private var selectedBank: PiggyBank? = nil
     
-    // 累计存入/取出金额
-    func calculateAmount(_ saveMoney: Bool) -> Double {
-        guard let records = piggyBank.records else {
-            return 0
-        }
-        return records
-            .filter { $0.saveMoney == saveMoney ? true : false }
-            .reduce(0) { $0 + $1.amount }
-    }
-    
     var filterRecords: [SavingsRecord] {
         guard let records = piggyBank.records else {
             return []
@@ -192,7 +182,7 @@ struct AccessTimesView: View {
                         .foregroundStyle(Color.gray)
                     HStack {
                         Text(Currency.currencySymbol)
-                        Text("\(calculateAmount(true).formatted())")
+                        Text("\(piggyBank.totalDeposited.formatted())")
                     }
                     .font(.title3)
                     .fontWeight(.bold)
@@ -214,7 +204,7 @@ struct AccessTimesView: View {
                     
                     HStack {
                         Text(Currency.currencySymbol)
-                        Text("\(calculateAmount(false).formatted())")
+                        Text("\(piggyBank.totalWithdrawn.formatted())")
                     }
                     .font(.title3)
                     .fontWeight(.bold)

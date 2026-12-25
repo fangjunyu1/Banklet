@@ -202,9 +202,9 @@ struct CreateView: View {
             print("退出视图时，重置信息状态")
             
             // 如果没有成功创建存钱罐，清理临时上传的图片
-                if createdPiggyBank == nil {
-                    clearCustomImage()
-                }
+            if createdPiggyBank == nil {
+                clearCustomImage()
+            }
             
             piggyBank = PiggyBankData()
             isCompleted = false
@@ -261,6 +261,8 @@ struct CreateView: View {
             .presentationDragIndicator(.visible)
         }
         .toolbar {
+            // 如果输入金额或者定期存款金额聚焦时，弹出“完成”按钮
+            // 点击按钮可以取消聚焦
             if isAmountFocus || isFixedFocus {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()

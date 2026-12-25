@@ -145,7 +145,7 @@ struct HomeView: View {
                             )
                         }
                         .padding(.horizontal, 20)
-                        //                        // 所有存钱罐列表
+                        //  所有存钱罐列表
                         filterPiggyBankView(width: containerWidth)
                         // 底部空白
                         Spacer().frame(height: 80)
@@ -378,7 +378,7 @@ struct HomeView: View {
             
             VStack(spacing: 2) {
                 // 存满后显示
-                if let progress, progress == 1  {
+                if piggyBank.isCompleted  {
                     HStack {
                         Text("Finished")
                             .font(.subheadline)

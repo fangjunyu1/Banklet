@@ -29,6 +29,16 @@ extension PiggyBank {
         + balance.formattedWithTwoDecimalPlaces()
     }
     
+    // MARK: 剩余金额
+    var remainingAmount: Double? {
+        guard let target = effectiveTargetAmount,
+              target > 0 else {
+            return nil
+        }
+        
+        return max(target - currentBalance, 0)
+    }
+    
     // MARK: 完成进度
     var progress: Double? {
         guard let targetAmount = effectiveTargetAmount,
@@ -55,9 +65,13 @@ extension PiggyBank {
         progress == 1 ? .done : .active
     }
     
+    // MARK: 是否完成
+    var isCompleted: Bool {
+        progress == 1
+    }
+    
     // 完成进度（字符串），示例： 10%
     func progressText(for progress: Double) -> String {
-        //        progress.formatted(.percent)
         progress.formatted(.percent.precision(.fractionLength(0...1)))
     }
     
@@ -144,5 +158,25 @@ extension PiggyBank {
                 .resizable()
                 .scaledToFit()
         }
+    }
+    
+    // 全部存入金额
+    var totalDeposited: Double {
+        guard let records = records else {
+            return 0
+        }
+        return records
+            .filter { $0.saveMoney }
+            .reduce(0) { $0 + $1.amount }
+    }
+    
+    // 全部取出金额
+    var totalWithdrawn: Double {
+        guard let records = records else {
+            return 0
+        }
+        return records
+            .filter { !$0.saveMoney }
+            .reduce(0) { $0 + $1.amount }
     }
 }

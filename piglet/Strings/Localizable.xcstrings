@@ -9601,9 +9601,6 @@
         }
       }
     },
-    "Automatic Savings" : {
-
-    },
     "Automatically save at the selected time each day." : {
       "comment" : "每天在选定的时间自动存入。",
       "extractionState" : "manual",
@@ -23331,9 +23328,6 @@
         }
       }
     },
-    "CURRENT BALANCE" : {
-
-    },
     "Current Currency" : {
       "comment" : "当前币种",
       "extractionState" : "manual",
@@ -36640,9 +36634,6 @@
           }
         }
       }
-    },
-    "Goal Completed" : {
-
     },
     "Guaranteed Month" : {
       "comment" : "保障月份",
@@ -54337,9 +54328,6 @@
         }
       }
     },
-    "Next Deposit" : {
-
-    },
     "No Matching Records" : {
       "comment" : "当前筛选下没有记录",
       "extractionState" : "manual",
@@ -58035,9 +58023,6 @@
           }
         }
       }
-    },
-    "Overview" : {
-
     },
     "Participate" : {
       "comment" : "参与",
@@ -72073,9 +72058,6 @@
         }
       }
     },
-    "Saved" : {
-
-    },
     "Saving every dream" : {
       "comment" : "储蓄每一个梦想",
       "extractionState" : "manual",
@@ -72807,9 +72789,6 @@
           }
         }
       }
-    },
-    "Saving Progress" : {
-
     },
     "Savings data is stored locally and synced with iCloud, ensuring security and transparency, and giving you complete control." : {
       "comment" : "储蓄数据本地与 iCloud 同步保存，安全透明，由您自由掌控。",
