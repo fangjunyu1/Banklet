@@ -39,27 +39,36 @@ extension PiggyBank {
         return max(target - currentBalance, 0)
     }
     
-    // MARK: 完成进度
+    // MARK: 完成进度变量
     var progress: Double? {
+        calculateProgress(balance: currentBalance)
+    }
+    
+    // MARK: 完成进度方法
+    func calculateProgress(balance: Double) -> Double? {
+        // 获取目标金额
         guard let targetAmount = effectiveTargetAmount,
-              targetAmount > 0  else {
+              targetAmount > 0 else {
             return nil
         }
+        // 计算 Double 金额误差
+        let tolerance = max(
+            abs(targetAmount),
+            abs(balance),
+            1
+        ) * 1e-12
         
-        // 浮点数误差容忍值
-        let tolerance = max(abs(targetAmount), abs(currentBalance), 1) * 1e-12
+        // 计算剩余金额
+        let remaining = targetAmount - balance
         
-        // 剩余金额
-        let remainingAmount = targetAmount - currentBalance
-        
-        // 判断是否已经完成
-        if remainingAmount <= tolerance {
+        // 如果剩余金额小于误差，标识完成存钱罐
+        if remaining <= tolerance {
             return 1
         }
         
-        return min(max(currentBalance / targetAmount, 0), 1)
+        // 返回存钱罐当前进度
+        return min(max(balance / targetAmount, 0), 1)
     }
-    
     // 完成进度（状态）
     var progressStatus: ProgressStatusTab {
         progress == 1 ? .done : .active
@@ -179,4 +188,35 @@ extension PiggyBank {
             .filter { !$0.saveMoney }
             .reduce(0) { $0 + $1.amount }
     }
+    
+    // MARK: 统计数据
+    func calculateStatistics() -> PiggyBankStatistics {
+        
+        var result = PiggyBankStatistics()
+        
+        guard let records else {
+            return result
+        }
+        
+        for record in records {
+            if record.saveMoney {
+                result.totalDeposited += record.amount
+                result.currentBalance += record.amount
+            } else {
+                result.totalWithdrawn += record.amount
+                result.currentBalance -= record.amount
+            }
+        }
+        
+        return result
+    }
+}
+
+struct PiggyBankStatistics {
+    // 当前余额
+    var currentBalance: Double = 0
+    // 累计存款
+    var totalDeposited: Double = 0
+    // 累计取款
+    var totalWithdrawn: Double = 0
 }

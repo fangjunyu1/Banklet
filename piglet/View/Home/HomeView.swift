@@ -20,7 +20,7 @@ enum ProgressStatusTab: Int, CaseIterable {
         switch self {
         case .all: return "all"
         case .active: return "active"
-        case .done: return "done"
+        case .done: return "Done"
         }
     }
 }

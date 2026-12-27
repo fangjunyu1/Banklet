@@ -1,5 +1,5 @@
 //
-//  MoreInformationView.swift
+//  InformationView.swift
 //  piglet
 //
 //  Created by 方君宇 on 2025/1/14.
@@ -8,7 +8,7 @@
 import SwiftUI
 import SwiftData
 
-struct HomeMoreInformationView: View {
+struct InformationView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.modelContext) var context
     @Environment(\.dismiss) var dismiss
@@ -17,11 +17,11 @@ struct HomeMoreInformationView: View {
     @State private var showIcons = false
     @FocusState var isFocused: Bool
     
-    init(primary: PiggyBank) {
-        self.primary = primary
-        _draft = State(initialValue: PiggyBankDraft(from: primary))
+    init(piggyBank: PiggyBank) {
+        self.piggyBank = piggyBank
+        _draft = State(initialValue: PiggyBankDraft(from: piggyBank))
     }
-    var primary: PiggyBank
+    var piggyBank: PiggyBank
     
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -29,30 +29,30 @@ struct HomeMoreInformationView: View {
 //                CircularProgressView(primary: primary, size: 100,isEdit: isEdit, draft: $draft,showIcons: $showIcons)
                 HomeMoreInfomationNameView(name: "Name",number: .string($draft.name,$isFocused),isEdit:isEdit)
                 // 存钱罐图标列表
-                HomeMoreInformationIconList(showIcons: showIcons,draft: $draft)
+                InformationIconList(showIcons: showIcons,draft: $draft)
                 // 存钱罐信息列表 - 基本信息
                 VStack(alignment: .leading) {
                     Footnote(text: "Piggy Bank Information")
                     // 存钱罐信息列表
-                    HomeMoreInformationList1(primary:primary,draft: $draft,isEdit:isEdit,isFocused: $isFocused)
+                    InformationList1(piggyBank:piggyBank,draft: $draft,isEdit:isEdit,isFocused: $isFocused)
                 }
                 // 存钱罐信息列表 - 定期存款
                 VStack(alignment: .leading) {
                     Footnote(text: "Fixed deposit")
-                    HomeMoreInformationList2(primary:primary,draft: $draft,isEdit:isEdit,isFocused: $isFocused)
+                   InformationList2(piggyBank:piggyBank,draft: $draft,isEdit:isEdit,isFocused: $isFocused)
                 }
                 
                 // 存钱罐信息列表 - 截止日期
                 VStack(alignment: .leading) {
                     Footnote(text: "Expiration")
-                    HomeMoreInformationList3(primary:primary,draft: $draft,isEdit:isEdit,isFocused: $isFocused)
+                    InformationList1(piggyBank:piggyBank,draft: $draft,isEdit:isEdit,isFocused: $isFocused)
                 }
                 // 存钱罐信息列表 - 存钱次数
-                if (primary.records != nil) {
+                if (piggyBank.records != nil) {
                     VStack(alignment: .leading) {
                         Footnote(text: "Tx Count")
                         // 存钱罐信息列表
-                        HomeMoreInformationList4(primary: primary, draft: $draft,isEdit:isEdit)
+                        InformationList4(piggyBank: piggyBank, draft: $draft,isEdit:isEdit)
                     }
                 }
             }
@@ -129,33 +129,33 @@ private struct HomeMoreInfomationNameView: View {
 }
 
 // 基本信息
-private struct HomeMoreInformationList1: View {
+private struct InformationList1: View {
     @Environment(\.colorScheme) var colorScheme
-    var primary: PiggyBank
+    var piggyBank: PiggyBank
     @Binding var draft: PiggyBankDraft
     var isEdit: Bool
     @FocusState.Binding var isFocused: Bool
     var body: some View {
         VStack(spacing: 2) {
             // 当前金额
-            HomeMoreInformationList(name: "Current amount",number: .amount($draft.amount,$isFocused),isEdit:isEdit)
+            MoreInformationList(name: "Current amount",number: .amount($draft.amount,$isFocused),isEdit:isEdit)
             Divider()
             // 初始金额
-            HomeMoreInformationList(name: "Initial amount",number: .amount($draft.initialAmount,$isFocused),isEdit:isEdit)
+            MoreInformationList(name: "Initial amount",number: .amount($draft.initialAmount,$isFocused),isEdit:isEdit)
             Divider()
             // 目标金额
-            HomeMoreInformationList(name: "Target amount",number: .amount($draft.targetAmount,$isFocused),isEdit:isEdit)
+            MoreInformationList(name: "Target amount",number: .amount($draft.targetAmount,$isFocused),isEdit:isEdit)
             Divider()
             // 存取进度
 //            HomeMoreInformationList(name: "Access progress",number: .progress(draft.progressText),isEdit:isEdit)
             Divider()
             // 创建日期
-            HomeMoreInformationList(name: "Creation Date",number: .date(draft.creationDate),isEdit:isEdit)
+            MoreInformationList(name: "Creation Date",number: .date(draft.creationDate),isEdit:isEdit)
             // 完成日期
-            if let progress = primary.progress,
+            if let progress = piggyBank.progress,
                progress >= 1 {
                 Divider()
-                HomeMoreInformationList(name: "Completion date",number: .date(draft.completionDate),isEdit:isEdit)
+                MoreInformationList(name: "Completion date",number: .date(draft.completionDate),isEdit:isEdit)
             }
         }
         .padding(.vertical,5)
@@ -172,44 +172,44 @@ private struct HomeMoreInformationList1: View {
 }
 
 // 定期存款
-private struct HomeMoreInformationList2: View {
+private struct InformationList2: View {
     @Environment(\.colorScheme) var colorScheme
-    var primary: PiggyBank
+    var piggyBank: PiggyBank
     @Binding var draft: PiggyBankDraft
     var isEdit: Bool
     @FocusState.Binding var isFocused: Bool
     @State private var isPickerDate: Bool = false
     var body: some View {
         VStack(spacing: 2) {
-            HomeMoreInformationList(name: "Fixed deposit",number: .toggle($draft.isFixedDeposit),isEdit:isEdit)
+            MoreInformationList(name: "Fixed deposit",number: .toggle($draft.isFixedDeposit),isEdit:isEdit)
             // 定期存款类型
             if draft.isFixedDeposit {
                 Divider()
                 // 存款频率
-                HomeMoreInformationList(name: "Deposit Frequency",number: .picker($draft.fixedDepositType),isEdit:isEdit)
+                MoreInformationList(name: "Deposit Frequency",number: .picker($draft.fixedDepositType),isEdit:isEdit)
                 Divider()
                 // 存款金额
-                HomeMoreInformationList(name: "Deposit Amount",number: .amount($draft.fixedDepositAmount, $isFocused),isEdit:isEdit)
+                MoreInformationList(name: "Deposit Amount",number: .amount($draft.fixedDepositAmount, $isFocused),isEdit:isEdit)
                 if draft.fixedDepositType == FixedDepositEnum.Daily.rawValue {
                     Divider()
                     // 存款时间 - 时/分
-                    HomeMoreInformationList(name: "Deposit time",number: .timePicker($draft.fixedDepositTime),isEdit:isEdit)
+                    MoreInformationList(name: "Deposit time",number: .timePicker($draft.fixedDepositTime),isEdit:isEdit)
                 } else if draft.fixedDepositType == FixedDepositEnum.Yearly.rawValue {
                     Divider()
                     // 存款时间 - 月/日
-                    HomeMoreInformationList(name: "Deposit time",number: .datePicker($draft.fixedDepositTime),isEdit:isEdit)
+                    MoreInformationList(name: "Deposit time",number: .datePicker($draft.fixedDepositTime),isEdit:isEdit)
                 } else if draft.fixedDepositType == FixedDepositEnum.Weekly.rawValue {
                     Divider()
                     // 存款时间 - 周
-                    HomeMoreInformationList(name: "Deposit time",number: .pickerWeek($draft.fixedDepositWeekday),isEdit:isEdit)
+                    MoreInformationList(name: "Deposit time",number: .pickerWeek($draft.fixedDepositWeekday),isEdit:isEdit)
                 } else if draft.fixedDepositType == FixedDepositEnum.Monthly.rawValue {
                     Divider()
                     // 存款时间 - 月
-                    HomeMoreInformationList(name: "Deposit time",number: .pickerDay($draft.fixedDepositDay),isEdit:isEdit)
+                    MoreInformationList(name: "Deposit time",number: .pickerDay($draft.fixedDepositDay),isEdit:isEdit)
                 }
                 Divider()
                 // 触发时间
-                HomeMoreInformationList(name: "Trigger time",number: .date(draft.nextDepositDate),isEdit:isEdit)
+                MoreInformationList(name: "Trigger time",number: .date(draft.nextDepositDate),isEdit:isEdit)
             }
         }
         .padding(.vertical,5)
@@ -242,20 +242,20 @@ private struct HomeMoreInformationList2: View {
 }
 
 // 截止日期
-private struct HomeMoreInformationList3: View {
+private struct InformationList3: View {
     @Environment(\.colorScheme) var colorScheme
-    var primary: PiggyBank
+    var piggyBank: PiggyBank
     @Binding var draft: PiggyBankDraft
     var isEdit: Bool
     @FocusState.Binding var isFocused: Bool
     @State private var isPickerDate: Bool = false
     var body: some View {
         VStack(spacing: 2) {
-            HomeMoreInformationList(name: "Expiration",number: .toggle($draft.isExpirationDateEnabled),isEdit:isEdit)
+            MoreInformationList(name: "Expiration",number: .toggle($draft.isExpirationDateEnabled),isEdit:isEdit)
             // 截止日期
             if draft.isExpirationDateEnabled {
                 Divider()
-                HomeMoreInformationList(name: "Expiration",number: .datePicker($draft.expirationDate),isEdit:isEdit)
+                MoreInformationList(name: "Expiration",number: .datePicker($draft.expirationDate),isEdit:isEdit)
                     .onTapGesture {
                         isPickerDate.toggle()
                     }
@@ -291,15 +291,15 @@ private struct HomeMoreInformationList3: View {
 }
 
 // 存取次数视图
-private struct HomeMoreInformationList4: View {
+private struct InformationList4: View {
     @Query var records: [SavingsRecord]
-    var primary: PiggyBank
+    var piggyBank: PiggyBank
     @Binding var draft: PiggyBankDraft
     var isEdit: Bool
     var body: some View {
         VStack(spacing: 2) {
             // 存取次数
-            HomeMoreInformationList(name: "Tx Count",number: .record(Double(primary.records?.count ?? 0)), isEdit: isEdit)
+            MoreInformationList(name: "Tx Count",number: .record(Double(piggyBank.records?.count ?? 0)), isEdit: isEdit)
         }
         .padding(.vertical,5)
         .padding(.horizontal, 10)
@@ -307,7 +307,7 @@ private struct HomeMoreInformationList4: View {
         .cornerRadius(10)
     }
 }
-private struct HomeMoreInformationList: View {
+private struct MoreInformationList: View {
     var name: String
     var number: MoreInfomationEnum
     var isEdit: Bool
@@ -419,7 +419,7 @@ private struct HomeMoreInformationList: View {
         .padding(10)
     }
 }
-struct HomeMoreInformationIconList: View {
+struct InformationIconList: View {
     let columns = Array(repeating: GridItem(.fixed(30)), count: 3)
     var showIcons: Bool
     @Binding var draft: PiggyBankDraft
@@ -448,10 +448,11 @@ struct HomeMoreInformationIconList: View {
         }
     }
 }
+
 struct PreviewMoreInformationView: View {
     @Query var allPiggyBank: [PiggyBank]
     @State private var isSheet = true
-    var primary: PiggyBank {
+    var piggyBank: PiggyBank {
         return allPiggyBank.first(where: { $0.isPrimary}) ?? PiggyBank.PiggyBanks.first!
     }
     var body: some View {
@@ -463,7 +464,7 @@ struct PreviewMoreInformationView: View {
         }
         .sheet(isPresented: $isSheet) {
             NavigationStack {
-                HomeMoreInformationView(primary: primary)
+                InformationView(piggyBank: piggyBank)
             }
         }
     }
