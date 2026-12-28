@@ -188,7 +188,10 @@ struct TradeView: View {
             // 当前余额
             HStack {
                 Text("Current Balance")
-                Text("Currency.currencySymbol \(piggyBankItem.statistics.currentBalance.formattedWithTwoDecimalPlaces())")
+                HStack(spacing: 0) {
+                    Text("\(Currency.currencySymbol)")
+                    Text("\(piggyBankItem.statistics.currentBalance.formattedWithTwoDecimalPlaces())")
+                }
                 if status == .withdraw
                     && piggyBankItem.statistics.currentBalance > 0 {
                     Text("Withdraw All")

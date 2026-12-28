@@ -32944,6 +32944,18 @@
         }
       }
     },
+    "Enter a valid amount per deposit." : {
+      "comment" : "请输入有效的每次存款金额。",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请输入有效的每次存款金额。"
+          }
+        }
+      }
+    },
     "EUR" : {
       "comment" : "欧元",
       "extractionState" : "manual",
@@ -46275,6 +46287,18 @@
         }
       }
     },
+    "Leave empty if you don't have a savings target." : {
+      "comment" : "如果没有储蓄目标，请留空。",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果没有储蓄目标，请留空。"
+          }
+        }
+      }
+    },
     "Let the code show in the sun" : {
       "comment" : "让代码展现在阳光下",
       "extractionState" : "manual",
@@ -58046,6 +58070,18 @@
         }
       }
     },
+    "Optional" : {
+      "comment" : "可选",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可选"
+          }
+        }
+      }
+    },
     "Participate" : {
       "comment" : "参与",
       "extractionState" : "manual",
@@ -60316,18 +60352,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请输入存钱罐名称。"
-          }
-        }
-      }
-    },
-    "Please enter a valid deposit amount." : {
-      "comment" : "请输入有效的存款金额。",
-      "extractionState" : "manual",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请输入有效的存款金额。"
           }
         }
       }
@@ -75080,372 +75104,6 @@
         }
       }
     },
-    "Set a fixed deposit amount for the piggy bank." : {
-      "comment" : "设定存钱罐的定期存款金额。",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تعيين مبلغ الإيداع الثابت للحافظة."
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yığım qutusunun dövri əmanət məbləğini təyin edin."
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Задайте сумата на периодичния депозит за касичката."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "পিগি ব্যাংকের মেয়াদী আমানতের পরিমাণ নির্ধারণ করুন।"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estableix l'import del dipòsit periòdic de la guardiola."
-          }
-        },
-        "ceb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Itakda ang regular nga kantidad sa deposito sa alkansiya."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavte částku pravidelného vkladu do pokladničky."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Indstil det faste indbetalingsbeløb for sparegrisen."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Legen Sie den regelmäßigen Einzahlungsbetrag für das Sparschwein fest."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ορίστε το ποσό τακτικής κατάθεσης του κουμπαρά."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Establece la cantidad del depósito periódico de la alcancía."
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Määrake rahakassa regulaarne hoiusumma."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مبلغ سپرده‌گذاری دوره‌ای قلک را تعیین کنید."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aseta säästölippaan säännöllinen talletussumma."
-          }
-        },
-        "fil" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Itakda ang regular na halaga ng deposito ng alkansya."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Définissez le montant du dépôt périodique de la tirelire."
-          }
-        },
-        "ga" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Socraigh suim taisce sheasta na muice sparáin."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "પિગી બેંકની નિયમિત જમા રકમ સેટ કરો."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "הגדר את סכום ההפקדה הקבועה לקופת החיסכון."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पिग्गी बैंक की नियमित जमा राशि निर्धारित करें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Postavite iznos redovitog depozita za kasicu prasicu."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Állítsa be a persely rendszeres befizetési összegét."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tetapkan jumlah setoran berkala celengan."
-          }
-        },
-        "is" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stilltu reglulega innlagnarupphæð fyrir sparibaukinn."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Imposta l'importo del deposito ricorrente del salvadanaio."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "貯金箱の定期預金額を設定してください。"
-          }
-        },
-        "jv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atur jumlah simpenan rutin celengan."
-          }
-        },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Жинақ сандықшасының мерзімді депозит сомасын орнатыңыз."
-          }
-        },
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "កំណត់ចំនួនទឹកប្រាក់ដាក់សន្សំតាមកាលកំណត់របស់ធនាគារសន្សំប្រាក់។"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಪಿಗ್ಗಿ ಬ್ಯಾಂಕ್‌ಗೆ ನಿಯಮಿತ ಠೇವಣಿ ಮೊತ್ತವನ್ನು ಹೊಂದಿಸಿ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "저금통의 정기 저축 금액을 설정하세요."
-          }
-        },
-        "lt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nustatykite taupyklės periodinio indėlio sumą."
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iestatiet krājkasītes regulāro iemaksu summu."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "പിഗ്ഗി ബാങ്കിന്റെ സ്ഥിര നിക്ഷേപ തുക സജ്ജമാക്കുക."
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पिगी बँकेसाठी नियमित ठेवीची रक्कम सेट करा."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tetapkan jumlah simpanan berkala tabung simpanan."
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "စုဘူးအတွက် ပုံမှန်ငွေသွင်းမည့် ပမာဏကို သတ်မှတ်ပါ။"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Angi fast innskuddsbeløp for sparebøssen."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stel het periodieke stortingsbedrag van de spaarpot in."
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ପିଗି ବ୍ୟାଙ୍କ ପାଇଁ ନିୟମିତ ଜମା ରାଶି ସେଟ୍ କରନ୍ତୁ।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਗੁੱਲਕ ਦੀ ਨਿਯਮਤ ਜਮ੍ਹਾਂ ਰਕਮ ਸੈੱਟ ਕਰੋ।"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ustal kwotę regularnych wpłat do skarbonki."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Defina o valor do depósito regular do cofrinho."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Setează suma de depunere periodică a pușculiței."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Установите сумму регулярного пополнения копилки."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavte sumu pravidelného vkladu do pokladničky."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavite znesek rednega pologa v hranilnik."
-          }
-        },
-        "sq" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vendosni shumën e depozitës periodike të arkës së kursimit."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ställ in belopp för regelbunden insättning i spargrisen."
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weka kiasi cha amana ya mara kwa mara ya kibubu."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "உண்டியலின் வழக்கமான வைப்புத் தொகையை அமைக்கவும்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "పిగ్గీ బ్యాంక్ ఆవర్తన డిపాజిట్ మొత్తాన్ని సెట్ చేయండి."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "กำหนดจำนวนเงินฝากประจำสำหรับกระปุกออมสิน"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kumbaranın düzenli mevduat tutarını ayarlayın."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Встановіть суму регулярного поповнення скарбнички."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "گلک کے لیے باقاعدہ جمع کی رقم مقرر کریں۔"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pul yig'ish qutisi uchun muntazam depozit summasini belgilang."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thiết lập số tiền gửi định kỳ cho heo đất."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "设定存钱罐的定期存款金额。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定存錢筒的定期存款金額。"
-          }
-        }
-      }
-    },
     "Set a target amount for your piggy bank." : {
       "comment" : "设定存钱罐的目标金额。",
       "extractionState" : "manual",
@@ -76174,6 +75832,372 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定存錢筒的截止日期。"
+          }
+        }
+      }
+    },
+    "Set the amount for each deposit." : {
+      "comment" : "设定存钱罐的定期存款金额。",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعيين مبلغ الإيداع الثابت للحافظة."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yığım qutusunun dövri əmanət məbləğini təyin edin."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Задайте сумата на периодичния депозит за касичката."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পিগি ব্যাংকের মেয়াদী আমানতের পরিমাণ নির্ধারণ করুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estableix l'import del dipòsit periòdic de la guardiola."
+          }
+        },
+        "ceb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itakda ang regular nga kantidad sa deposito sa alkansiya."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavte částku pravidelného vkladu do pokladničky."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indstil det faste indbetalingsbeløb for sparegrisen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legen Sie den regelmäßigen Einzahlungsbetrag für das Sparschwein fest."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ορίστε το ποσό τακτικής κατάθεσης του κουμπαρά."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Establece la cantidad del depósito periódico de la alcancía."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Määrake rahakassa regulaarne hoiusumma."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مبلغ سپرده‌گذاری دوره‌ای قلک را تعیین کنید."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aseta säästölippaan säännöllinen talletussumma."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itakda ang regular na halaga ng deposito ng alkansya."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Définissez le montant du dépôt périodique de la tirelire."
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Socraigh suim taisce sheasta na muice sparáin."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પિગી બેંકની નિયમિત જમા રકમ સેટ કરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגדר את סכום ההפקדה הקבועה לקופת החיסכון."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिग्गी बैंक की नियमित जमा राशि निर्धारित करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postavite iznos redovitog depozita za kasicu prasicu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Állítsa be a persely rendszeres befizetési összegét."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tetapkan jumlah setoran berkala celengan."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stilltu reglulega innlagnarupphæð fyrir sparibaukinn."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imposta l'importo del deposito ricorrente del salvadanaio."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "貯金箱の定期預金額を設定してください。"
+          }
+        },
+        "jv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atur jumlah simpenan rutin celengan."
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жинақ сандықшасының мерзімді депозит сомасын орнатыңыз."
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "កំណត់ចំនួនទឹកប្រាក់ដាក់សន្សំតាមកាលកំណត់របស់ធនាគារសន្សំប្រាក់។"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಪಿಗ್ಗಿ ಬ್ಯಾಂಕ್‌ಗೆ ನಿಯಮಿತ ಠೇವಣಿ ಮೊತ್ತವನ್ನು ಹೊಂದಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저금통의 정기 저축 금액을 설정하세요."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nustatykite taupyklės periodinio indėlio sumą."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iestatiet krājkasītes regulāro iemaksu summu."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പിഗ്ഗി ബാങ്കിന്റെ സ്ഥിര നിക്ഷേപ തുക സജ്ജമാക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिगी बँकेसाठी नियमित ठेवीची रक्कम सेट करा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tetapkan jumlah simpanan berkala tabung simpanan."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "စုဘူးအတွက် ပုံမှန်ငွေသွင်းမည့် ပမာဏကို သတ်မှတ်ပါ။"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angi fast innskuddsbeløp for sparebøssen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stel het periodieke stortingsbedrag van de spaarpot in."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପିଗି ବ୍ୟାଙ୍କ ପାଇଁ ନିୟମିତ ଜମା ରାଶି ସେଟ୍ କରନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਗੁੱਲਕ ਦੀ ਨਿਯਮਤ ਜਮ੍ਹਾਂ ਰਕਮ ਸੈੱਟ ਕਰੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustal kwotę regularnych wpłat do skarbonki."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Defina o valor do depósito regular do cofrinho."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setează suma de depunere periodică a pușculiței."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установите сумму регулярного пополнения копилки."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavte sumu pravidelného vkladu do pokladničky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavite znesek rednega pologa v hranilnik."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vendosni shumën e depozitës periodike të arkës së kursimit."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ställ in belopp för regelbunden insättning i spargrisen."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weka kiasi cha amana ya mara kwa mara ya kibubu."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உண்டியலின் வழக்கமான வைப்புத் தொகையை அமைக்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పిగ్గీ బ్యాంక్ ఆవర్తన డిపాజిట్ మొత్తాన్ని సెట్ చేయండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำหนดจำนวนเงินฝากประจำสำหรับกระปุกออมสิน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kumbaranın düzenli mevduat tutarını ayarlayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встановіть суму регулярного поповнення скарбнички."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گلک کے لیے باقاعدہ جمع کی رقم مقرر کریں۔"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pul yig'ish qutisi uchun muntazam depozit summasini belgilang."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thiết lập số tiền gửi định kỳ cho heo đất."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设定存钱罐的定期存款金额。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定存錢筒的定期存款金額。"
           }
         }
       }
@@ -76922,7 +76946,7 @@
         }
       }
     },
-    "Set up a fixed deposit for your piggy bank." : {
+    "Set up recurring deposits for your piggy bank." : {
       "comment" : "设定存钱罐的定期存款。",
       "extractionState" : "manual",
       "localizations" : {

@@ -81,7 +81,7 @@ struct CreateView: View {
             // 如果存钱罐的定期存款金额小于 0
             guard piggyBank.fixedDepositAmount > 0 else {
                 toast = ToastMessage(
-                    message: "Please enter a valid deposit amount.",
+                    message: "Enter a valid amount per deposit.",
                     status: .error
                 )
                 return false
@@ -124,7 +124,6 @@ struct CreateView: View {
         Task {
             // 使用 Vision 进行图片主体提取
             do {
-                
                 // MARK: 处理图片方向、提取前景图片并保存到 iCloud，返回 iCloud 文件名称
                 // 标准化原始图片方向
                 let normalizedSource = source.normalizedOrientation()
@@ -221,10 +220,16 @@ struct CreateView: View {
             Background()
         }
         .onDisappear {
+            print("进入 onDisappear 函数")
             // 如果没有成功创建存钱罐，清理临时上传的图片
             if status != .successful {
                 clearCustomImage()
             }
+            
+            print("创建新的临时模型")
+            
+            // 清理临时图片
+            selectedImage = nil
             
             status = .create
         }
@@ -437,7 +442,7 @@ struct CreateView: View {
                 Text("Target")
                     .modifier(TitleInfoModifier())
                 TextField(value: $piggyBank.optionalTargetAmount, format: .number) {
-                    Text(verbatim: "0")
+                    Text("Optional")
                 }
                 .frame(height: 22)
                 .font(.subheadline)
@@ -447,7 +452,7 @@ struct CreateView: View {
             .modifier(CreateInputModifier())
             .transition(.move(edge: .top).combined(with: .opacity))
             
-            CreateFootNoteView(footNote: .footNote("Set a target amount for your piggy bank."))
+            CreateFootNoteView(footNote: .footNote("Leave empty if you don't have a savings target."))
         }
     }
     
@@ -519,7 +524,7 @@ struct CreateView: View {
             .modifier(CreateInputModifier())
             .transition(.move(edge: .top).combined(with: .opacity))
             
-            CreateFootNoteView(footNote: .footNote("Set up a fixed deposit for your piggy bank."))
+            CreateFootNoteView(footNote: .footNote("Set up recurring deposits for your piggy bank."))
             
             if piggyBank.isFixedDeposit {
                 
@@ -567,7 +572,7 @@ struct CreateView: View {
                 .modifier(CreateInputModifier())
                 .transition(.move(edge: .top).combined(with: .opacity))
                 
-                CreateFootNoteView(footNote: .footNote("Set a fixed deposit amount for the piggy bank."))
+                CreateFootNoteView(footNote: .footNote("Set the amount for each deposit."))
             }
         }
     }
@@ -727,7 +732,7 @@ struct CreateView: View {
                 dismiss()
             }
         }, label: {
-            Text(statusString)
+            Text(LocalizedStringKey(statusString))
                 .modifier(ButtonModifier())
         })
     }

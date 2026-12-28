@@ -17,7 +17,7 @@ class PiggyBank {
     
     var isPrimary: Bool = false // 旧字段：暂时保留，后续不再用于列表管理
     var isPinned: Bool = false  // 新字段：是否置顶
-    var name: String = "PiggyBank" // 存钱罐名称
+    var name: String = "" // 存钱罐名称
     var icon: String = "piggybank"   // 图标名称
     
     // 新字段，数据版本 2
@@ -57,7 +57,7 @@ class PiggyBank {
     init(
         dataVersion: Int = 2,   // 数据版本
         isPinned: Bool = false, // 是否置顶
-        name: String = "PiggyBank", // 存钱罐名称
+        name: String = "", // 存钱罐名称
         icon: String = "piggybank", // 图标名称
         optionalTargetAmount: Double? = nil,    // 目标金额
         creationDate: Date = Date(),    // 创建日期

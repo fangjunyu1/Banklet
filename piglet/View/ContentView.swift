@@ -24,6 +24,7 @@ struct ContentView: View {
     @State private var isSlientMode = false // 静默视图
     @State private var lastTouchTime = Date()    // 最后点击时间，检测静默
     @State private var idleManager = IdleTimerManager.shared
+    @State private var createViewID = UUID()
     @State private var showCreateView = false
     
     var body: some View {
@@ -35,6 +36,7 @@ struct ContentView: View {
                             // 主页视图
                         case .home:
                             HomeView {
+                                createViewID = UUID()
                                 showCreateView = true
                             }
                             // 活动视图
@@ -47,6 +49,7 @@ struct ContentView: View {
                     }
                     // 液态玻璃 TabView 视图
                     MainTabView(selectedTab: $selectedTab) {
+                        createViewID = UUID()
                         showCreateView = true
                     }
                 }
@@ -88,6 +91,7 @@ struct ContentView: View {
                 }
                 .navigationDestination(isPresented: $showCreateView) {
                     CreateView()
+                        .id(createViewID)
                 }
                 .environment(activityVM)
             }

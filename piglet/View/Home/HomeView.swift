@@ -31,7 +31,6 @@ struct HomeView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.modelContext) var context
     @Environment(AppStorageManager.self) var appStorage
-    @State private var showCreateView = false
     @State private var showMoreInformation = false
     @State private var selectedTab: ProgressStatusTab = .all
     @State private var hiddenAmount = false
