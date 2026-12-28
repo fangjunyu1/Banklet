@@ -19,7 +19,7 @@ struct TradeView: View {
     @FocusState private var focus: Field?
     
     // 传入存钱罐对象
-    var piggyBank: PiggyBank
+    var piggyBankItem: PiggyBankItem
     // 存取状态
     var status: TradeType
     
@@ -45,9 +45,9 @@ struct TradeView: View {
         
         switch status {
         case .deposit:
-            result = piggyBank.deposit(amount: amount, context: context, note: note)
+            result = piggyBankItem.piggyBank.deposit(amount: amount, context: context, note: note)
         case .withdraw:
-            result = piggyBank.withdraw(amount: amount, context: context, note: note)
+            result = piggyBankItem.piggyBank.withdraw(amount: amount, context: context, note: note)
         }
         
         // 退出当前视图
@@ -60,7 +60,7 @@ struct TradeView: View {
     var recommendedAmount: [Double] {
         let defaultAmount = [50.0, 100.0, 500.0, 1000.0]
 
-        guard let target = piggyBank.effectiveTargetAmount else {
+        guard let target = piggyBankItem.piggyBank.effectiveTargetAmount else {
             return defaultAmount
         }
 
@@ -152,9 +152,9 @@ struct TradeView: View {
         VStack(alignment: .center, spacing: 14) {
             // 图标和名称
             HStack {
-                piggyBank.normalIconImageView
+                piggyBankItem.piggyBank.normalIconImageView
                     .frame(height: 16)
-                Text(piggyBank.name)
+                Text(piggyBankItem.piggyBank.name)
                     .font(.footnote)
                     .modifier(GrayTextModifier())
             }
@@ -188,14 +188,14 @@ struct TradeView: View {
             // 当前余额
             HStack {
                 Text("Current Balance")
-                Text(piggyBank.currentBalanceText)
+                Text("Currency.currencySymbol \(piggyBankItem.statistics.currentBalance.formattedWithTwoDecimalPlaces())")
                 if status == .withdraw
-                    && piggyBank.currentBalance > 0 {
+                    && piggyBankItem.statistics.currentBalance > 0 {
                     Text("Withdraw All")
                         .fontWeight(.medium)
                         .foregroundStyle(AppColor.appColor)
                         .onTapGesture {
-                            amount = piggyBank.currentBalance
+                            amount = piggyBankItem.statistics.currentBalance
                         }
                         .padding(.leading, 3)
                 }
@@ -286,8 +286,12 @@ struct PreviewTradeView: View {
         VStack {
             if let piggyBank = piggyBanks.first {
                 TradeView(
-                    piggyBank: piggyBank,
-                    status: .withdraw
+                    piggyBankItem: PiggyBankItem(
+                        piggyBank: piggyBank,
+                        statistics: PiggyBankStatistics(),
+                        progress: nil
+                    ),
+                    status: .withdraw,
                 )
             } else {
                 ContentUnavailableView(

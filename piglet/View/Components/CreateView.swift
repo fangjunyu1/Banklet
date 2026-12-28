@@ -7,18 +7,24 @@
 
 import SwiftUI
 
+// 创建视图输入框
+enum CreateField {
+    case name
+    case amount
+    case fixed
+}
+
 struct CreateView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) var context
-    // 临时创建存钱罐保存的数据
-    @State private var piggyBank = PiggyBankData()
-    // 创建成功后保存的存钱罐
-    @State private var createdPiggyBank: PiggyBank?
-    // 是否完成
-    @State private var isCompleted = false
+    
+    // 创建存钱罐
+    @State private var piggyBank = PiggyBank()
+    // 存钱罐状态
+    @State private var status: CreateStatus = CreateStatus.create
     // 临时保存的 UIImage 图片
-    @State private var selectedImage: UIImage? = nil
+    @State private var selectedImage: UIImage?
     // 吐司提示
     @State private var toast: ToastMessage?
     
@@ -28,54 +34,77 @@ struct CreateView: View {
     @State private var imagePickerType: CreateImagePickerType?
     
     // 焦点
-    @FocusState private var isNameFocus: Bool
-    @FocusState private var isAmountFocus: Bool
-    @FocusState private var isFixedFocus: Bool
+    @FocusState private var focusedField: CreateField?
     
     // 创建存钱罐
-    func createPiggyBank() -> Bool {
-        // 检查存钱罐未命名的场景
-        let name = piggyBank.name.isEmpty ? "PiggyBank" : piggyBank.name
-        // 创建存钱罐
-        let newPiggyBank = PiggyBank(
-            dataVersion: 2,
-            name: name,
-            icon: piggyBank.icon,
-            optionalTargetAmount: piggyBank.optionalTargetAmount,
-            optionalExpirationDate: piggyBank.optionalExpirationDate,
-            isFixedDeposit: piggyBank.isFixedDeposit,
-            fixedDepositType: piggyBank.fixedDepositType,
-            fixedDepositAmount: piggyBank.fixedDepositAmount ?? 0,
-            nextDepositDate: Date(),
-            fixedDepositWeekday: piggyBank.fixedDepositWeekday,
-            fixedDepositDay: piggyBank.fixedDepositDay,
-            fixedDepositTime: piggyBank.fixedDepositTime,
-            customImageFileName: piggyBank.customImageFilename
+    func createPiggyBank() {
+        // 检验存钱罐数据
+        guard validatePiggyBank() else {
+            return
+        }
+        
+        // 将存钱罐插入到当前上下文中
+        context.insert(piggyBank)
+        do {
+            // 尝试保存存钱罐
+            try context.save()
+            // 保存成功，播放完成音效
+            SoundManager.shared.playSound(named: "success")
+            // 标记完成状态
+            status = .successful
+        } catch {
+            print("Save failed:", error)
+            // 从当前上下文中删除存钱罐
+            context.delete(piggyBank)
+            // 标记失败状态
+            status = .failed
+        }
+    }
+    
+    // 验证存钱罐
+    private func validatePiggyBank() -> Bool {
+        // 检查存钱罐名称
+        let name = piggyBank.name.trimmingCharacters(
+            in: .whitespacesAndNewlines
         )
-        // 如果启用了定期存款，计算首次存款时间
-        if newPiggyBank.isFixedDeposit {
-            guard let nextDate = newPiggyBank.calculateNextDepositDate() else {
+        
+        guard !name.isEmpty else {
+            toast = ToastMessage(
+                message: "Please enter a piggy bank name.",
+                status: .error
+            )
+            return false
+        }
+        
+        // 检查定期存款
+        if piggyBank.isFixedDeposit {
+            // 如果存钱罐的定期存款金额小于 0
+            guard piggyBank.fixedDepositAmount > 0 else {
+                toast = ToastMessage(
+                    message: "Please enter a valid deposit amount.",
+                    status: .error
+                )
                 return false
             }
             
-            newPiggyBank.nextDepositDate = nextDate
+            // 计算存钱罐的下一次定期存款时间
+            guard let nextDate = piggyBank.calculateNextDepositDate() else {
+                toast = ToastMessage(
+                    message: "Unable to calculate the next deposit date.",
+                    status: .error
+                )
+                return false
+            }
+            piggyBank.nextDepositDate = nextDate
         }
-        context.insert(newPiggyBank)
-        do {
-            try context.save()
-            
-            // 保存成功后，记录创建的存钱罐
-            createdPiggyBank = newPiggyBank
-            return true
-        } catch {
-            print("Fetch failed:", error)
-            return false
-        }
+        
+        return true
     }
     
     // 获取用户拍摄/选择图片
     func presentImagePicker(_ type: CreateImagePickerType) {
         // 检查设备是否支持相机
+        // 如果当前类型为相机，并且相机不可用，返回相机不可用提示
         if type == .camera &&
             !UIImagePickerController.isSourceTypeAvailable(.camera) {
             toast = ToastMessage(
@@ -92,60 +121,51 @@ struct CreateView: View {
     
     // 获取用户的拍摄/选择的图片并进行抠图
     func removeBackground(from source: UIImage) {
-        // 使用 Vision 进行图片主体提取
-        do {
-            // 标准化原始图片方向
-            let normalizedSource = source.normalizedOrientation()
-            
-            // 使用 Vision 提取前景
-            let foreground = try InstanceMask.foregroundInstance(from: normalizedSource)
-            
-            // 标准化前景图片方向
-            let normalizedForeground = foreground.normalizedOrientation()
-            
-            // 保存到 iCloud
-            let newFilename = try ImageManager.saveImage(normalizedForeground)
-            
-            // 获取旧图片文件名
-            let oldFilename = piggyBank.customImageFilename
-            
-            print("更新前图片文件名:\(piggyBank.customImageFilename ?? "nil")")
-            
-            // 更新图片文件名
-            piggyBank.customImageFilename = newFilename
-            
-            print("更新后图片文件名:\(piggyBank.customImageFilename ?? "nil")")
-            // 删除旧图片
-            if let oldFilename, oldFilename != newFilename {
-                do {
-                    print("检测到旧图片，删除旧图片")
-                    try ImageManager.deleteImage(filename: oldFilename)
-                } catch {
-                    // 旧图片删除失败不影响新图片使用
-                    print("旧图片删除失败：\(error)")
+        Task {
+            // 使用 Vision 进行图片主体提取
+            do {
+                
+                // MARK: 处理图片方向、提取前景图片并保存到 iCloud，返回 iCloud 文件名称
+                // 标准化原始图片方向
+                let normalizedSource = source.normalizedOrientation()
+                // 在后台线程中，使用 Vision 提取前景
+                let foreground = try await Task.detached {
+                    try InstanceMask.foregroundInstance(from: normalizedSource)
+                }.value
+                // 标准化前景图片方向
+                let normalizedForeground = foreground.normalizedOrientation()
+                // 保存到 iCloud
+                let newFilename = try ImageManager.saveImage(normalizedForeground)
+                
+                // MARK: 更新存钱罐中的自定义图标名称
+                // 获取旧图片文件名
+                let oldFilename = piggyBank.customImageFileName
+                // 更新图片文件名
+                piggyBank.customImageFileName = newFilename
+                
+                // MARK: 尝试删除旧图片
+                if let oldFilename, oldFilename != newFilename {
+                    // 尝试删除旧图片
+                    try? ImageManager.deleteImage(filename: oldFilename)
                 }
+            } catch {
+                toast = ToastMessage(
+                    message: "Image cutout failed",
+                    status: .error
+                )
             }
-            
-            print("图片保存成功")
-        } catch {
-            
-            toast = ToastMessage(
-                message: "Image cutout failed",
-                status: .error
-            )
-            print("error")
         }
     }
     
     // 清除自定义图片
     func clearCustomImage() {
         
-        guard let filename = piggyBank.customImageFilename else {
+        guard let filename = piggyBank.customImageFileName else {
             return
         }
         
         // 清除图片引用
-        piggyBank.customImageFilename = nil
+        piggyBank.customImageFileName = nil
         
         // 删除旧图片
         do {
@@ -165,20 +185,21 @@ struct CreateView: View {
                 // 存钱罐图标
                 createIconView
                 
-                // 根据完成状态返回视图
+                // 根据状态返回视图
                 VStack(spacing: 10) {
                     // 未完成，返回存钱罐输入字段
-                    if !isCompleted {
-                        // 存钱罐名称
-                        createNameView
-                        // 存钱罐目标金额
-                        createTargetAmountView
-                        // 存钱罐定期存款
-                        createRegularView
-                        // 存钱罐截止日期
-                        createExpirationView
-                    }  else {
-                        // 创建完成，返回存钱罐字段
+                    if status == .create {
+                        VStack {
+                            // 存钱罐名称
+                            createNameView
+                            // 存钱罐目标金额
+                            createTargetAmountView
+                            // 存钱罐定期存款
+                            createRegularView
+                            // 存钱罐截止日期
+                            createExpirationView
+                        }
+                    } else if status == .successful {
                         createInfoView
                     }
                 }
@@ -186,8 +207,6 @@ struct CreateView: View {
                 
                 // 存钱罐按钮
                 createButtonView
-                
-                Color.clear.frame(height: 50)
             }
             .padding(.horizontal,40)
             .padding(.top,30)
@@ -195,36 +214,41 @@ struct CreateView: View {
         .toast(toast: $toast)
         .navigationTitle("Create")
         .navigationBarTitleDisplayMode(.inline)
+        .safeAreaInset(edge: .bottom) {
+            Spacer().frame(height: 50)
+        }
         .background {
             Background()
         }
         .onDisappear {
-            print("退出视图时，重置信息状态")
-            
             // 如果没有成功创建存钱罐，清理临时上传的图片
-            if createdPiggyBank == nil {
+            if status != .successful {
                 clearCustomImage()
             }
             
-            piggyBank = PiggyBankData()
-            isCompleted = false
+            status = .create
         }
+        
+        // 弹出系统提供的图标库
         .sheet(isPresented: $isShowIcon) {
             SelectIconView(
                 iconName: $piggyBank.icon,
                 onSelect: {
+                    // 如果用户选择系统提供的图标，清理用户上传的自定义图标
                     clearCustomImage()
                     // 关闭 Sheet
                     isShowIcon = false
                 },
                 onDismiss: {
-                    // 仅关闭 Sheet，不修改图片
+                    // 仅关闭 Sheet
                     isShowIcon = false
                 })
             .background {
                 Background()
             }
         }
+        
+        // 选择定期存款时间或者截止日期时，弹出 Picker 视图
         .sheet(item: $activePicker) { picker in
             NavigationStack {
                 VStack {
@@ -237,20 +261,33 @@ struct CreateView: View {
                 .navigationTitle("Select")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
+                    // 如果 Sheet 为截止时间，显示清理截止时间的清理按钮
                     if activePicker == .expiration {
                         ToolbarItem(placement: .cancellationAction) {
                             Button("Clear", role: .destructive) {
+                                // 清理存钱罐的截止日期
                                 piggyBank.optionalExpirationDate = nil
                                 activePicker = nil
                             }
                         }
                     }
+                    // 完成按钮
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Done") {
-                            // 处理截止日期
+                            // 如果当前为截止时间，存钱罐的截止时间为空
+                            // 默认使用当前时间延后一年时间，作为存钱罐的截止时间
                             if activePicker == .expiration,
-                                piggyBank.optionalExpirationDate == nil {
-                                piggyBank.optionalExpirationDate = Date()
+                               piggyBank.optionalExpirationDate == nil {
+                                let calendar = Calendar.current
+                                let now = Date()
+                                
+                                let in1Year = calendar.date(
+                                    byAdding: .year,
+                                    value: 1,
+                                    to: now
+                                )
+                                
+                                piggyBank.optionalExpirationDate = in1Year
                             }
                             activePicker = nil
                         }
@@ -263,13 +300,12 @@ struct CreateView: View {
         .toolbar {
             // 如果输入金额或者定期存款金额聚焦时，弹出“完成”按钮
             // 点击按钮可以取消聚焦
-            if isAmountFocus || isFixedFocus {
+            if focusedField == .amount || focusedField == .fixed {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
                     
                     Button("Completed") {
-                        isAmountFocus = false
-                        isFixedFocus = false
+                        focusedField = nil
                     }
                 }
             }
@@ -280,13 +316,32 @@ struct CreateView: View {
     private var createTitleView: some View {
         HStack {
             VStack(alignment: .leading,spacing: 10) {
-                Text(isCompleted ? "Creation completed" : "Create Piggy")
-                    .font(.title2)
-                    .fontWeight(.medium)
-                Text(isCompleted ? "Your piggy bank has been created. You can now start adding savings and tracking your goal progress." : "Please fill in your savings plan information completely, and set the name, goal and starting amount step by step.")
-                    .font(.footnote)
-                    .foregroundColor(AppColor.gray)
-                    .fixedSize(horizontal: false, vertical: true)
+                Group {
+                    switch status {
+                    case .create:
+                        Text("Create Piggy")
+                    case .successful:
+                        Text("Creation completed")
+                    case .failed:
+                        Text("Creation failed")
+                    }
+                }
+                .font(.title2)
+                .fontWeight(.medium)
+                
+                Group {
+                    switch status {
+                    case .create:
+                        Text("Please fill in your savings plan information completely, and set the name, goal and starting amount step by step.")
+                    case .successful:
+                        Text("Your piggy bank has been created. You can now start adding savings and tracking your goal progress.")
+                    case .failed:
+                        Text("Something went wrong while creating your piggy bank. Please try again.")
+                    }
+                }
+                .font(.footnote)
+                .foregroundColor(AppColor.gray)
+                .fixedSize(horizontal: false, vertical: true)
             }
             Spacer()
         }
@@ -296,55 +351,48 @@ struct CreateView: View {
     // MARK: 存钱罐图标视图
     private var createIconView: some View {
         // 存钱罐贴纸
-        ZStack {
-            if let name = piggyBank.customImageFilename {
-                // 显示自定义图片
-                AsyncOutlinedImageView(
-                    filename: name
-                )
-            } else {
-                // 显示默认图标
-                OutlinedImageView(
-                    name: piggyBank.getImg
-                )
-            }
-        }
-        .frame(maxWidth: 120, maxHeight: 120)
-        .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
-        .overlay {
-            Menu {
-                Button("Take Photo") {
-                    // 打开相机
-                    presentImagePicker(.camera)
-                }
-                Button("Choose from Photos") {
-                    // 打开照片图库
-                    presentImagePicker(.photoLibrary)
-                }
-                
-                Button("Choose Icon") {
-                    // 打开图标库
-                    if !isCompleted {
-                        isShowIcon.toggle()
+        piggyBank.iconImageView
+            .frame(maxWidth: 120, maxHeight: 120)
+            .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
+            .overlay {
+                if status == .create {
+                    Menu {
+                        Button("Take Photo") {
+                            // 打开相机
+                            presentImagePicker(.camera)
+                        }
+                        Button("Choose from Photos") {
+                            // 打开照片图库
+                            presentImagePicker(.photoLibrary)
+                        }
+                        
+                        Button("Choose Icon") {
+                            // 创建阶段，可以点击图标并打开图标库
+                            if status == .create {
+                                isShowIcon.toggle()
+                            }
+                        }
+                    } label: {
+                        Color.clear
                     }
                 }
-            } label: {
-                Color.clear
             }
-        }
-        .sheet(
-            item: $imagePickerType,
-            onDismiss: {
-                guard let image = selectedImage else { return }
-                removeBackground(from: image)
+            .sheet(
+                item: $imagePickerType,
+                onDismiss: {
+                    // 如果没有选择/拍摄图片，则退出
+                    guard let image = selectedImage else { return }
+                    // 如果选择/拍摄图片，移除图片背景，并将图片名称更新到存钱罐中
+                    removeBackground(from: image)
+                }
+            ) { type in
+                // 相机/相册选择视图
+                ImagePicker(
+                    sourceType: type.sourceType,
+                    selectedImage: $selectedImage
+                )
+                .ignoresSafeArea()
             }
-        ) { type in
-            ImagePicker(
-                sourceType: type.sourceType,
-                selectedImage: $selectedImage
-            )
-            .ignoresSafeArea()
-        }
     }
     
     // MARK: 存钱罐名称视图
@@ -360,7 +408,7 @@ struct CreateView: View {
                 TextField("Set the name of the piggy bank", text: $piggyBank.name)
                     .frame(height: 22)
                     .font(.subheadline)
-                    .focused($isNameFocus)
+                    .focused($focusedField, equals: .name)
                     .minimumScaleFactor(0.5)
                     .onChange(of: piggyBank.name) {
                         if piggyBank.name.count > 30 {
@@ -393,7 +441,7 @@ struct CreateView: View {
                 }
                 .frame(height: 22)
                 .font(.subheadline)
-                .focused($isAmountFocus)
+                .focused($focusedField, equals: .amount)
                 .keyboardType(.decimalPad)   // 数字 + 小数点键盘
             }
             .modifier(CreateInputModifier())
@@ -453,6 +501,7 @@ struct CreateView: View {
                 .yearly
         }
     }
+    
     // MARK: 定期存款
     private var createRegularView: some View {
         
@@ -492,10 +541,10 @@ struct CreateView: View {
                 // 根据定期类型显示对应位置
                 CreateSettingRow(
                     title: "Deposit time",
-                    value: LocalizedStringKey(ReturnsStoredTimed(type:  piggyBank.fixedDepositType, time: piggyBank.fixedDepositTime, weekday: piggyBank.fixedDepositWeekday, day: piggyBank.fixedDepositDay))
+                    value: LocalizedStringKey(ReturnsStoredTimed(type:  FixedDepositEnum(rawValue: piggyBank.fixedDepositType) ?? FixedDepositEnum.Daily, time: piggyBank.fixedDepositTime, weekday: piggyBank.fixedDepositWeekday, day: piggyBank.fixedDepositDay))
                 ) {
                     // 点击并弹出每天选择 Sheet
-                    activePicker = calculateActivePicker(type: piggyBank.fixedDepositType)
+                    activePicker = calculateActivePicker(type: FixedDepositEnum(rawValue: piggyBank.fixedDepositType) ?? FixedDepositEnum.Daily)
                 }
                 CreateFootNoteView(
                     footNote: .footNote("Set the recurring deposit schedule.")
@@ -512,7 +561,7 @@ struct CreateView: View {
                     }
                     .frame(height: 22)
                     .font(.subheadline)
-                    .focused($isFixedFocus)
+                    .focused($focusedField, equals: .fixed)
                     .keyboardType(.decimalPad)   // 数字 + 小数点键盘
                 }
                 .modifier(CreateInputModifier())
@@ -527,17 +576,17 @@ struct CreateView: View {
     private var createExpirationView: some View {
         VStack {
             // 如果开启截止日期，显示截止日期字段
-                CreateSettingRow(
-                    title: "Expiration",
-                    value: LocalizedStringKey(
-                        piggyBank.optionalExpirationDate?.formatted(
+            CreateSettingRow(
+                title: "Expiration",
+                value: LocalizedStringKey(
+                    piggyBank.optionalExpirationDate?.formatted(
                         date: .abbreviated,
                         time: .omitted
-                        ) ?? "Year / Month / Day")
-                ) {
-                    // 点击并弹出每周选择 Sheet
-                    activePicker = .expiration
-                }
+                    ) ?? "Year / Month / Day")
+            ) {
+                // 点击并弹出每周选择 Sheet
+                activePicker = .expiration
+            }
             
             CreateFootNoteView(footNote: .footNote("Set an expiration date for the piggy bank."))
         }
@@ -575,108 +624,110 @@ struct CreateView: View {
         }
     }
     
-    // MARK: 用户创建存钱罐后，显示存钱罐字段
+    // MARK: 创建成功，显示存钱罐字段
     @ViewBuilder
     private var createInfoView: some View {
-        if let piggyBank = createdPiggyBank {
-            CreateFootNoteView(footNote: .footNote("Details"))
-            VStack(spacing: 14) {
-                // 存钱罐名称
-                infoRow(title: "Name", value: piggyBank.name)
-                
+        CreateFootNoteView(footNote: .footNote("Details"))
+        VStack(spacing: 14) {
+            // 存钱罐名称
+            infoRow(title: "Name", value: piggyBank.name)
+            
+            // 存钱罐目标金额
+            if let amount = piggyBank.targetAmountText {
+                Divider()
+                    .padding(.horizontal, 10)
                 // 存钱罐目标金额
-                if let amount = piggyBank.targetAmountText {
-                    Divider()
-                        .padding(.horizontal, 10)
-                    // 存钱罐目标金额
-                    infoRow(title: "Target", value: amount)
-                }
+                infoRow(title: "Target", value: amount)
+            }
+            
+            // 存钱罐定期存款
+            if piggyBank.isFixedDeposit, let type = FixedDepositEnum(rawValue: piggyBank.fixedDepositType) {
+                Divider()
+                    .padding(.horizontal, 10)
+                // 定期存款
+                infoRow(
+                    title: "Recurring",
+                    value: recurringTypeName(piggyBank.fixedDepositType)
+                )
                 
-                // 存钱罐定期存款
-                if piggyBank.isFixedDeposit, let type = FixedDepositEnum(rawValue: piggyBank.fixedDepositType) {
-                    Divider()
-                        .padding(.horizontal, 10)
-                    // 定期存款
-                    infoRow(
-                        title: "Recurring",
-                        value: recurringTypeName(piggyBank.fixedDepositType)
-                    )
-                    
-                    Divider()
-                        .padding(.horizontal, 10)
-                    
-                    // 存入时间
-                    infoRow(
-                        title: "Deposit time",
-                        value: ReturnsStoredTimed(type:  type, time: piggyBank.fixedDepositTime, weekday: piggyBank.fixedDepositWeekday, day: piggyBank.fixedDepositDay)
-                    )
-                    
-                    Divider()
-                        .padding(.horizontal, 10)
-                    
-                    // 定期存款金额
-                    infoRow(
-                        title: "Per Deposit",
-                        value: piggyBank.fixedDepositAmountText
-                    )
-                    
-                    Divider()
-                        .padding(.horizontal, 10)
-                    
-                    // 下一次存入时间（触发时间）
-                    infoRow(
-                        title: "Trigger time",
-                        value: piggyBank.nextDepositDate.formatted(
-                            date: .abbreviated,
-                            time: .omitted
-                        )
-                    )
-                }
+                Divider()
+                    .padding(.horizontal, 10)
                 
-                // 存钱罐截止日期
-                if let expirationDate = piggyBank.optionalExpirationDate {
-                    Divider()
-                        .padding(.horizontal, 10)
-                    // 存钱罐目标金额
-                    infoRow(title: "Expiration", value: expirationDate.formatted(
+                // 存入时间
+                infoRow(
+                    title: "Deposit time",
+                    value: ReturnsStoredTimed(type:  type, time: piggyBank.fixedDepositTime, weekday: piggyBank.fixedDepositWeekday, day: piggyBank.fixedDepositDay)
+                )
+                
+                Divider()
+                    .padding(.horizontal, 10)
+                
+                // 定期存款金额
+                infoRow(
+                    title: "Per Deposit",
+                    value: piggyBank.fixedDepositAmountText
+                )
+                
+                Divider()
+                    .padding(.horizontal, 10)
+                
+                // 下一次存入时间（触发时间）
+                infoRow(
+                    title: "Trigger time",
+                    value: piggyBank.nextDepositDate.formatted(
                         date: .abbreviated,
                         time: .omitted
-                    ))
-                }
+                    )
+                )
             }
-            .padding(.vertical, 12)
-            .padding(.horizontal, 14)
-            .frame(maxWidth: 400)
-            .background {
-                RoundedRectangle(cornerRadius: 10)
-                    .foregroundStyle(Color("defaultBackground"))
-                    .cornerRadius(10)
+            
+            // 存钱罐截止日期
+            if let expirationDate = piggyBank.optionalExpirationDate {
+                Divider()
+                    .padding(.horizontal, 10)
+                // 存钱罐目标金额
+                infoRow(title: "Expiration", value: expirationDate.formatted(
+                    date: .abbreviated,
+                    time: .omitted
+                ))
             }
+        }
+        .padding(.vertical, 12)
+        .padding(.horizontal, 14)
+        .frame(maxWidth: 400)
+        .background {
+            RoundedRectangle(cornerRadius: 10)
+                .foregroundStyle(Color("defaultBackground"))
+                .cornerRadius(10)
         }
     }
     
     // MARK: 完成按钮
     private var createButtonView: some View {
-        Button(action: {
+        
+        let statusString: String = switch status {
+        case .create:
+            "Continue"
+        case .successful:
+            "Completed"
+        case .failed:
+            "Quit"
+        }
+        
+        return Button(action: {
             // 振动
             HapticManager.shared.selectionChanged()
-            // 如果是最后一个 tab
-            if isCompleted {
+            
+            switch status {
+            case .create:
+                // 调用创建存钱罐
+                createPiggyBank()
+            case .successful, .failed:
                 // 关闭创建存钱罐视图
                 dismiss()
-            } else {
-                // 创建存钱罐
-                if createPiggyBank() {
-                    // 保存并播放完成音效
-                    SoundManager.shared.playSound(named: "success")
-                    // 标记完成状态
-                    isCompleted = true
-                } else {
-                    print("创建失败")
-                }
             }
         }, label: {
-            Text(isCompleted ? "Completed" :  "Continue")
+            Text(statusString)
                 .modifier(ButtonModifier())
         })
     }
@@ -745,11 +796,21 @@ struct CreateView: View {
             .datePickerStyle(.wheel)
             .labelsHidden()
             
+            // 截止日期
         case .expiration:
+            let calendar = Calendar.current
+            let now = Date()
+            
+            let in1Year = calendar.date(
+                byAdding: .year,
+                value: 1,
+                to: now
+            )
+            
             DatePicker(
                 selection: Binding(
                     get: {
-                        piggyBank.optionalExpirationDate ?? Date()
+                        piggyBank.optionalExpirationDate ?? in1Year!
                     },
                     set: {
                         piggyBank.optionalExpirationDate = $0
@@ -764,6 +825,14 @@ struct CreateView: View {
         }
     }
 }
+
+
+enum CreateStatus {
+    case create
+    case successful
+    case failed
+}
+
 
 // 输入框样式
 struct CreateInputModifier: ViewModifier {
@@ -866,5 +935,11 @@ enum CreateImagePickerType: Identifiable, Equatable {
 #Preview {
     NavigationStack {
         CreateView()
+            .modelContainer(PiggyBank.preview)
+            .environment(SoundManager.shared)
+            .environment(AppStorageManager.shared)
+            .environment(IAPManager.shared)
+            .environment(ModelConfigManager.shared)    // 加载 iCloud 配置环境
+            .environment(IdleTimerManager.shared)
     }
 }

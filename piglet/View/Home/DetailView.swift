@@ -30,13 +30,13 @@ struct DetailView: View {
     @State private var displayedBalance: Double?    // 显示金额
     
     // 当前存钱罐
-    var piggyBank: PiggyBank
+    var piggyBankItem: PiggyBankItem
     let namespace: Namespace.ID
     // 删除存钱罐闭包
     let onDelete: () -> Void
     
     private var records: [SavingsRecord] {
-        piggyBank.records ?? []
+        piggyBankItem.piggyBank.records ?? []
     }
     
     // 调用评分弹窗
@@ -57,10 +57,6 @@ struct DetailView: View {
     }
     
     var body: some View {
-        let statistics = piggyBank.calculateStatistics()
-        let progress = piggyBank.calculateProgress(
-            balance: statistics.currentBalance
-        )
         
         // 存钱罐信息
         ScrollView(showsIndicators: false) {
@@ -69,7 +65,7 @@ struct DetailView: View {
                 imageSection
                 VStack {
                     // 当前余额
-                    balanceSection(balance: displayedBalance ?? statistics.currentBalance)
+                    balanceSection(balance: displayedBalance ?? piggyBankItem.statistics.currentBalance)
                     // 存钱进度
                     progressSection
                     // 存钱概览
@@ -86,7 +82,7 @@ struct DetailView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 NavigationLink {
-                    InformationView(piggyBank: piggyBank)
+                    InformationView(piggyBank: piggyBankItem.piggyBank)
                 } label: {
                     Image(systemName: "slider.horizontal.3")
                 }
@@ -96,13 +92,13 @@ struct DetailView: View {
             bottomBar
         }
         .toast(toast: $toast)
-        .navigationTitle(piggyBank.name)
+        .navigationTitle(piggyBankItem.piggyBank.name)
         .navigationBarTitleDisplayMode(.inline)
         
         // MARK: 存取金额弹窗
         
         .sheet(item: $tradeStatus, onDismiss: {
-            let newBalance = piggyBank.calculateStatistics().currentBalance
+            let newBalance = piggyBankItem.piggyBank.calculateStatistics().currentBalance
             
             withAnimation(.easeInOut(duration: 0.5)) {
                 displayedBalance = newBalance
@@ -111,7 +107,7 @@ struct DetailView: View {
         }) { status in
             NavigationStack {
                 // 存取视图
-                TradeView(piggyBank: piggyBank, status: status) { result in
+                TradeView(piggyBankItem: piggyBankItem, status: status) { result in
                     switch result {
                     case .invalidAmount:
                         toast = ToastMessage(message: "Invalid Amount", status: .error)
@@ -145,11 +141,11 @@ struct DetailView: View {
         TabView {
             // 第一页：存钱罐
             // 存钱罐贴纸
-            piggyBank.iconImageView
+            piggyBankItem.piggyBank.iconImageView
                 .frame(maxWidth: 300, maxHeight: 200)
                 .shadow(color: colorScheme == .light ? .gray : .black.opacity(0.5), radius: 2, x:0, y: 3)
             // 第二页和其他页：展示图片
-            ForEach(piggyBank.displayImageFileList, id: \.self) { name in
+            ForEach(piggyBankItem.piggyBank.displayImageFileList, id: \.self) { name in
                 // 显示自定义图片
                 AsyncImageView(
                     filename: name
@@ -178,7 +174,7 @@ struct DetailView: View {
         }
         .onAppear {
             if displayedBalance == nil {
-                displayedBalance = piggyBank.currentBalance
+                displayedBalance = piggyBankItem.piggyBank.currentBalance
             }
         }
     }
@@ -204,7 +200,7 @@ struct DetailView: View {
         HStack(spacing: 12) {
             // 存取记录页面
             NavigationLink(destination: {
-                AccessTimesView(piggyBank: piggyBank)
+                AccessTimesView(piggyBank: piggyBankItem.piggyBank)
             }, label: {
                 Image(systemName: "list.dash")
                     .font(.headline)
@@ -252,7 +248,7 @@ struct DetailView: View {
     
     NavigationView {
         DetailView(
-            piggyBank: PiggyBank.PiggyBanks[1],
+            piggyBankItem: PiggyBankItem(piggyBank: PiggyBank.PiggyBanks[1], statistics: PiggyBankStatistics(), progress: 0),
             namespace: namespace
         ) {
             // 不传递删除逻辑

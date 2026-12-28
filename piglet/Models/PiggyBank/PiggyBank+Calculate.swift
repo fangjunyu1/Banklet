@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 // MARK: PiggyBank 计算属性
 extension PiggyBank {
@@ -198,7 +199,10 @@ extension PiggyBank {
             return result
         }
         
+        result.recordCount = records.count
+        
         for record in records {
+            
             if record.saveMoney {
                 result.totalDeposited += record.amount
                 result.currentBalance += record.amount
@@ -219,4 +223,17 @@ struct PiggyBankStatistics {
     var totalDeposited: Double = 0
     // 累计取款
     var totalWithdrawn: Double = 0
+    // 存取记录次数
+    var recordCount: Int = 0
+}
+
+
+// 存钱罐条目
+struct PiggyBankItem: Identifiable {
+    var id: PersistentIdentifier {
+        piggyBank.persistentModelID
+    }
+    let piggyBank: PiggyBank
+    let statistics: PiggyBankStatistics
+    let progress: Double?
 }

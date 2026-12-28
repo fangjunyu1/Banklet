@@ -35,7 +35,7 @@ struct HomeView: View {
     @State private var showMoreInformation = false
     @State private var selectedTab: ProgressStatusTab = .all
     @State private var hiddenAmount = false
-    @State private var selectedDeleteItem: PiggyBank? = nil
+    @State private var selectedDeleteItem: PiggyBankItem? = nil
     // 吐司提示
     @State private var toastMessage: ToastMessage?
     
@@ -58,67 +58,88 @@ struct HomeView: View {
     // 视图容器宽度
     @State private var containerWidth: CGFloat = 0
     
-    // 搜索存钱罐
-    private var filteredPiggyBanks: [PiggyBank] {
-        
-        let filtered = switch selectedTab {
-        case .all:
-            allPiggyBank
-        case .active:
-            allPiggyBank.filter {
-                $0.progressStatus == .active
-            }
-        case .done:
-            allPiggyBank.filter {
-                $0.progressStatus == .done
-            }
-        }
-        
-        let filterList = filtered.filter {
-            searchText.isEmpty ||
-            $0.name.localizedCaseInsensitiveContains(searchText)
-        }
-        
-        return filterList
-    }
-    
     // 存钱罐总数
     private var totalPiggyBankCount: Int {
         allPiggyBank.count
     }
     
-    // 存入总金额
-    private var totalAmount: Double {
-        allPiggyBank.reduce(0) { $0 + $1.currentBalance }
-    }
-    
-    // 存钱罐数量
-    var piggyBankCounts: [ProgressStatusTab: Int] {
-        
-        var counts: [ProgressStatusTab: Int] = [
-            .all: allPiggyBank.count,
-            .active: 0,
-            .done: 0
-        ]
-        
-        for piggyBank in allPiggyBank {
-            switch piggyBank.progressStatus {
-            case .all:
-                break
-            case .active:
-                counts[.active, default: 0] += 1
-            case .done:
-                counts[.done, default: 0] += 1
-            }
-        }
-        
-        return counts
-    }
-    
     // 创建存钱罐闭包
     let onCreatePiggyBank: () -> Void
     
+    // 筛选存钱罐
+    private func filteredPiggyBanks(
+        from items: [PiggyBankItem]
+    ) -> [PiggyBankItem] {
+
+        items.filter { item in
+            let matchesTab: Bool
+
+            switch selectedTab {
+            case .all:
+                matchesTab = true
+            case .active:
+                matchesTab = item.progress != 1
+            case .done:
+                matchesTab = item.progress == 1
+            }
+
+            let matchesSearch = searchText.isEmpty ||
+                item.piggyBank.name.localizedCaseInsensitiveContains(searchText)
+
+            return matchesTab && matchesSearch
+        }
+    }
+    
+    // 全部存钱罐统计数据
+    private func calculatePiggyBankStatistics() -> [PiggyBankItem] {
+        allPiggyBank.map { piggyBank in
+            let statistics = piggyBank.calculateStatistics()
+
+            let progress = piggyBank.calculateProgress(
+                balance: statistics.currentBalance
+            )
+
+            return PiggyBankItem(
+                piggyBank: piggyBank,
+                statistics: statistics,
+                progress: progress
+            )
+        }
+    }
+    
+    // 计算首页概览数据
+    private func calculateOverview(
+        from items: [PiggyBankItem]
+    ) -> (
+        totalAmount: Double,
+        counts: [ProgressStatusTab: Int]
+    ) {
+        var totalAmount = 0.0
+
+        var counts: [ProgressStatusTab: Int] = [
+            .all: items.count,
+            .active: 0,
+            .done: 0
+        ]
+
+        // 遍历每个存钱罐的完成进度
+        for item in items {
+            totalAmount += item.statistics.currentBalance
+
+            if item.progress == 1 {
+                counts[.done, default: 0] += 1
+            } else {
+                counts[.active, default: 0] += 1
+            }
+        }
+
+        return (totalAmount, counts)
+    }
+    
     var body: some View {
+        
+        let piggyBankStatistics = calculatePiggyBankStatistics()
+        let overview = calculateOverview(from: piggyBankStatistics)
         
         ZStack {
             // 固定背景，不参与 ScrollView 的滚动
@@ -133,20 +154,27 @@ struct HomeView: View {
                             // 存钱概览视图
                             SavingsOverviewView (
                                 totalCount: totalPiggyBankCount,
-                                totalAmount: totalAmount,
+                                totalAmount: overview.totalAmount,
                                 hiddenAmount: $hiddenAmount
                             )
+                            
                             // 搜索视图
                             searchPiggyBankView
+                            
                             // 标签按钮
                             ProgressStatusTabView(
-                                counts: piggyBankCounts,
+                                counts: overview.counts,
                                 selectedTab: $selectedTab
                             )
                         }
                         .padding(.horizontal, 20)
+                        
                         //  所有存钱罐列表
-                        filterPiggyBankView(width: containerWidth)
+                        filterPiggyBankView(
+                            width: containerWidth,
+                            items: piggyBankStatistics
+                        )
+                        
                         // 底部空白
                         Spacer().frame(height: 80)
                     } else {
@@ -294,54 +322,61 @@ struct HomeView: View {
     
     // 轮流分配队列
     private func distributePiggyBanks(
-        _ items: [PiggyBank],
+        _ items: [PiggyBankItem],
         columnCount: Int
-    ) -> [[PiggyBank]] {
-        
+    ) -> [[PiggyBankItem]] {
+
         var columns = Array(
-            repeating: [PiggyBank](),
+            repeating: [PiggyBankItem](),
             count: columnCount
         )
-        
+
         for (index, item) in items.enumerated() {
             let columnIndex = index % columnCount
             columns[columnIndex].append(item)
         }
-        
+
         return columns
     }
     
     // 存钱罐列表
-    private func filterPiggyBankView(width: CGFloat) -> some View {
-        
+    private func filterPiggyBankView(
+        width: CGFloat,
+        items: [PiggyBankItem]
+    ) -> some View {
+
         // 动态计算获得列数
-        let count = calculateColumnCount(
-            width: width
-        )
-        
+        let count = calculateColumnCount(width: width)
+
+        // 获取筛选后的存钱罐列表
+        let filteredItems = filteredPiggyBanks(from: items)
+
+        // 获取存钱罐队列
         let columns = distributePiggyBanks(
-            filteredPiggyBanks,
+            filteredItems,
             columnCount: count
         )
-        
+
+        // 列表间距
         let spacing: CGFloat = 0
-        
+
         let columnWidth = max(
             0,
             (width - spacing * CGFloat(count - 1)) / CGFloat(count)
         )
-        
+
         return HStack(alignment: .top, spacing: spacing) {
             ForEach(columns.indices, id: \.self) { index in
                 LazyVStack(spacing: 30) {
                     ForEach(
                         columns[index],
-                        id: \.persistentModelID
-                    ) { piggyBank in
+                        id: \.piggyBank.persistentModelID
+                    ) { item in
                         piggyBankNavigationLink(
                             selectedDeleteItem: $selectedDeleteItem,
                             namespace: namespace,
-                            piggyBank: piggyBank,
+                            piggyBankItem: item,
+                            progress: item.progress,
                             width: columnWidth
                         )
                     }
@@ -355,14 +390,24 @@ struct HomeView: View {
     private struct PiggyBankCard: View {
         @Environment(\.colorScheme) var colorScheme
         @Environment(\.modelContext) var context
-        var piggyBank: PiggyBank
+        var piggyBankItem: PiggyBankItem
+        let progress: Double?
+        
         let width: CGFloat
         let namespace: Namespace.ID
         let onDelete: () -> Void
         
-        init(piggyBank: PiggyBank, width: CGFloat, namespace: Namespace.ID, onDelete: @escaping () -> Void) {
+        init(
+            piggyBankItem: PiggyBankItem,
+            progress: Double?,
+            width: CGFloat,
+            namespace: Namespace.ID,
+            onDelete: @escaping () -> Void
+        ) {
             let padding = 20.0
-            self.piggyBank = piggyBank
+            
+            self.piggyBankItem = piggyBankItem
+            self.progress = progress
             self.width = width - padding * 2
             self.namespace = namespace
             self.onDelete = onDelete
@@ -371,14 +416,15 @@ struct HomeView: View {
         var body: some View {
             let safeWidth = width.isFinite ? max(0, width) : 0
             
-            let progress = piggyBank.progress
             let progressText = progress.map {
-                piggyBank.progressText(for: $0)
+                piggyBankItem.piggyBank.progressText(for: $0)
             }
+            
+            let piggyBank = piggyBankItem.piggyBank
             
             VStack(spacing: 2) {
                 // 存满后显示
-                if piggyBank.isCompleted  {
+                if progress == 1  {
                     HStack {
                         Text("Finished")
                             .font(.subheadline)
@@ -454,21 +500,24 @@ struct HomeView: View {
     }
     
     private struct piggyBankNavigationLink: View {
-        @Binding var selectedDeleteItem: PiggyBank?
+        @Binding var selectedDeleteItem: PiggyBankItem?
         var namespace: Namespace.ID
-        var piggyBank: PiggyBank
+        var piggyBankItem: PiggyBankItem
+        var progress: Double?
         var width: CGFloat
         
         var body: some View {
+            let piggyBank = piggyBankItem.piggyBank
+            
             NavigationLink {
                 // 在 iOS 18 中新增缩放导航转场动画
                 // navigationTransition 标记目标页面的导航转场效果
                 if #available(iOS 18.0, *) {
                     DetailView(
-                        piggyBank: piggyBank,
+                        piggyBankItem: piggyBankItem,
                         namespace: namespace
                     ) {
-                        selectedDeleteItem = piggyBank
+                        selectedDeleteItem = piggyBankItem
                     }
                     .navigationTransition(
                         .zoom(
@@ -478,10 +527,10 @@ struct HomeView: View {
                     )
                 } else {
                     DetailView(
-                        piggyBank: piggyBank,
+                        piggyBankItem: piggyBankItem,
                         namespace: namespace
                     ) {
-                        selectedDeleteItem = piggyBank
+                        selectedDeleteItem = piggyBankItem
                     }
                 }
             } label: {
@@ -489,11 +538,12 @@ struct HomeView: View {
                 // matchedTransitionSource 标记导航转场的起始视图
                 if #available(iOS 18.0, *) {
                     PiggyBankCard(
-                        piggyBank: piggyBank,
+                        piggyBankItem: piggyBankItem,
+                        progress: progress,
                         width: width,
                         namespace: namespace
                     ) {
-                        selectedDeleteItem = piggyBank
+                        selectedDeleteItem = piggyBankItem
                     }
                     .matchedTransitionSource(
                         id: piggyBank.id,
@@ -501,11 +551,12 @@ struct HomeView: View {
                     )
                 } else {
                     PiggyBankCard(
-                        piggyBank: piggyBank,
+                        piggyBankItem: piggyBankItem,
+                        progress: progress,
                         width: width,
                         namespace: namespace
                     ) {
-                        selectedDeleteItem = piggyBank
+                        selectedDeleteItem = piggyBankItem
                     }
                 }
             }
@@ -557,7 +608,7 @@ private struct HomeDeleteSheet: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.modelContext) var context
     @Binding var toast: ToastMessage?
-    @Binding var item: PiggyBank?
+    @Binding var item: PiggyBankItem?
     var body: some View {
         VStack {
             VStack(spacing: 24) {
@@ -589,14 +640,14 @@ private struct HomeDeleteSheet: View {
                     // 存钱罐贴纸
                     if let item = item {
                         // 存钱罐贴纸
-                        Group {
-                            if item.customImageFileName != nil {
+                        VStack {
+                            if item.piggyBank.customImageFileName != nil {
                                 // 显示自定义图片
-                                item.iconImageView
+                                item.piggyBank.iconImageView
                             } else {
                                 // 显示默认图标
                                 OutlinedImageView(
-                                    name: item.getImg
+                                    name: item.piggyBank.getImg
                                 )
                             }
                         }
@@ -607,7 +658,7 @@ private struct HomeDeleteSheet: View {
                     
                     VStack {
                         OutlinedText(
-                            text: item?.name ?? "None",
+                            text: item?.piggyBank.name ?? "None",
                             fontSize: 16,
                             fontWeight: .bold,
                             foregroundColor: .black,
@@ -615,7 +666,7 @@ private struct HomeDeleteSheet: View {
                             strokeWidth: 10,
                             maxWidth: 100
                         )
-                        Text(verbatim: item?.progressText(for: item?.progress ?? 0) ?? "0")
+                        Text(verbatim: item?.progress?.formatted(.percent.precision(.fractionLength(0...1))) ?? "0%")
                             .fontWeight(.semibold)
                             .font(.subheadline)
                             .foregroundStyle(AppColor.gray)
@@ -630,7 +681,7 @@ private struct HomeDeleteSheet: View {
                             "delete_piggy_bank_warning",
                             comment: ""
                         ),
-                        item?.records?.count ?? 0
+                        item?.statistics.recordCount ?? 0
                     )
                 )
                 .modifier(FootNoteModifier1())
@@ -663,10 +714,10 @@ private struct HomeDeleteSheet: View {
                     guard let item else { return }
                     do {
                         // 删除存钱罐的全部图片
-                        try ImageManager.deleteAllImage(piggyBank: item)
+                        try ImageManager.deleteAllImage(piggyBank: item.piggyBank)
                         
                         // 删除存钱罐
-                        context.delete(item)
+                        context.delete(item.piggyBank)
                         
                         // 保存数据
                         try context.save()

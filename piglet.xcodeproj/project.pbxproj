@@ -315,7 +315,6 @@
 		1DD14EE22EC033DE00325DF7 /* GIFView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD14EE12EC033DD00325DF7 /* GIFView.swift */; };
 		1DD14EE42EC06B0600325DF7 /* BackgroundImgView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD14EE32EC06B0500325DF7 /* BackgroundImgView.swift */; };
 		1DD151C12D25B042004B0936 /* PiggyBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD151C02D25B042004B0936 /* PiggyBank.swift */; };
-		1DD151C32D264209004B0936 /* PiggyBankData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD151C22D264209004B0936 /* PiggyBankData.swift */; };
 		1DD1AF862FD2AF3100AD62F4 /* RotatingBorderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD1AF852FD2AF3000AD62F4 /* RotatingBorderView.swift */; };
 		1DD3D48A30D965EC0043EB69 /* Bool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD3D48930D965EB0043EB69 /* Bool.swift */; };
 		1DD55AF42FCECB6D00A32B61 /* UIDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD55AF32FCECB6C00A32B61 /* UIDevice.swift */; };
@@ -701,7 +700,6 @@
 		1DD14EE12EC033DD00325DF7 /* GIFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIFView.swift; sourceTree = "<group>"; };
 		1DD14EE32EC06B0500325DF7 /* BackgroundImgView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundImgView.swift; sourceTree = "<group>"; };
 		1DD151C02D25B042004B0936 /* PiggyBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiggyBank.swift; sourceTree = "<group>"; };
-		1DD151C22D264209004B0936 /* PiggyBankData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiggyBankData.swift; sourceTree = "<group>"; };
 		1DD1AF852FD2AF3000AD62F4 /* RotatingBorderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RotatingBorderView.swift; sourceTree = "<group>"; };
 		1DD3D48930D965EB0043EB69 /* Bool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bool.swift; sourceTree = "<group>"; };
 		1DD55AF32FCECB6C00A32B61 /* UIDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIDevice.swift; sourceTree = "<group>"; };
@@ -1206,7 +1204,6 @@
 			isa = PBXGroup;
 			children = (
 				1D9E3F7130D246C000C056BB /* PiggyBank */,
-				1DD151C22D264209004B0936 /* PiggyBankData.swift */,
 				1D1124552EE1115300E87CCC /* PiggyBankDraft.swift */,
 				1DE164402D324CDA0010A78A /* SavingsRecord.swift */,
 				1D3663E72D72FD34003C1052 /* AppStorageManager.swift */,
@@ -1723,7 +1720,6 @@
 				1D292D1630C318170025652C /* InstanceMask.swift in Sources */,
 				1D2A5EF62EBEE14A00C1F831 /* ThanksView.swift in Sources */,
 				1D292D1430C2FA120025652C /* View.swift in Sources */,
-				1DD151C32D264209004B0936 /* PiggyBankData.swift in Sources */,
 				1DCB0C552D3759D00037153C /* GeneralView.swift in Sources */,
 				1D5D778F2D91894F0044DEE5 /* Int.swift in Sources */,
 				1DD1AF862FD2AF3100AD62F4 /* RotatingBorderView.swift in Sources */,
@@ -2125,7 +2121,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/piglet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 96;
+				CURRENT_PROJECT_VERSION = 97;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -2177,7 +2173,7 @@
 				CODE_SIGN_ENTITLEMENTS = piglet/pigletRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 96;
+				CURRENT_PROJECT_VERSION = 97;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
