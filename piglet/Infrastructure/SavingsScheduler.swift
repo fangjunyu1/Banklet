@@ -28,7 +28,7 @@ struct SavingsScheduler {
             
             // 检查是否启用定期存款
             guard piggyBank.isFixedDeposit else {
-                print("存钱罐 \(piggyBank.name) 未启用定期存款")
+//                print("存钱罐 \(piggyBank.name) 未启用定期存款")
                 continue
             }
             

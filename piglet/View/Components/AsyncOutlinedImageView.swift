@@ -24,7 +24,7 @@ struct AsyncOutlinedImageView: View {
     @State private var loadedFilename: String?
     
     init(filename: String) {
-        print("初始化图片视图：\(filename)")
+//        print("初始化图片视图：\(filename)")
         self.filename = filename
         
         // 1. 检查 Asset 图片
@@ -74,8 +74,8 @@ struct AsyncOutlinedImageView: View {
             }
         }
         .task(id: filename) {
-            print("执行图片任务：\(filename)")
-            print("当前已加载文件：\(loadedFilename ?? "nil")")
+//            print("执行图片任务：\(filename)")
+//            print("当前已加载文件：\(loadedFilename ?? "nil")")
             
             // 当前图片已经对应目标文件
             if loadedFilename == filename {

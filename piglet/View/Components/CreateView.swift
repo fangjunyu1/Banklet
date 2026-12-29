@@ -220,18 +220,17 @@ struct CreateView: View {
             Background()
         }
         .onDisappear {
-            print("进入 onDisappear 函数")
             // 如果没有成功创建存钱罐，清理临时上传的图片
             if status != .successful {
                 clearCustomImage()
             }
             
-            print("创建新的临时模型")
-            
             // 清理临时图片
             selectedImage = nil
-            
-            status = .create
+        }
+        .onChange(of: piggyBank) {
+            print("piggyBank 状态发生变化")
+            print("当前对象：", ObjectIdentifier(piggyBank))
         }
         
         // 弹出系统提供的图标库

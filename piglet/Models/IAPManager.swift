@@ -77,7 +77,7 @@ class IAPManager:ObservableObject {
                     info: iapProduct
                 )
             }
-            print("成功加载产品: \(displayProducts)")    // 输出内购商品数组信息
+//            print("成功加载产品: \(displayProducts)")    // 输出内购商品数组信息
         } catch {
             print("加载产品失败：\(error)")    // 输出报错
         }
