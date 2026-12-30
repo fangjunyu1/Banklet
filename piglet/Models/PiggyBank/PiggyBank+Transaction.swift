@@ -81,6 +81,15 @@ extension PiggyBank {
         
         print("成功存款：\(actualAmount)")
         
+        // 5. 检查是否达到目标金额
+        if let targetAmount = optionalTargetAmount,
+           currentBalance >= targetAmount,
+           optionalCompletionDate == nil {
+            optionalCompletionDate = date
+            print("存钱罐 \(name) 已达到目标")
+            return .piggyBankFull
+        }
+        
         return .deposited(actualAmount: actualAmount)
     }
     
@@ -113,7 +122,6 @@ extension PiggyBank {
         if isDebtModel {
             // 允许负债，按照用户输入金额取款
             actualAmount = amount
-            
         } else {
             // 不允许负债，余额必须大于 0
             guard balance > 0 else {
@@ -151,6 +159,15 @@ extension PiggyBank {
         self.records = records
         
         print("成功取款：\(actualAmount)")
+        
+        // 9. 检查是否是否目标金额
+        if let targetAmount = optionalTargetAmount,
+           currentBalance < targetAmount,
+           optionalCompletionDate != nil
+        {
+            optionalCompletionDate = nil
+            print("存钱罐 \(name) 当前不是满的，将完成时间置空")
+        }
         
         return .withdrawn(actualAmount: actualAmount)
     }

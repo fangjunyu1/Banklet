@@ -39,7 +39,7 @@ struct DetailView: View {
     }
     
     // 调用评分弹窗
-    func requestAppReview() {
+    private func requestAppReview() {
         print("尝试调用评分弹窗")
         guard !appStorage.isRatingWindow else {
             print("已经调用过评分弹窗，不再重复调用")
@@ -69,7 +69,18 @@ struct DetailView: View {
                     progressSection
                     // 存钱概览
                     statisticsSection
+                    
                     // 定期存款
+#if DEBUG
+                    // 测试环境下执行的代码
+                    fixedDepositSection
+#else
+                    // 发布环境下执行的代码（可选）
+                    if piggyBank.isFixedDeposit {
+                        fixedDepositSection
+                    }
+#endif
+                    
                     fixedDepositSection
                 }
                 .padding(.horizontal, 20)
@@ -109,7 +120,7 @@ struct DetailView: View {
                         toast = ToastMessage(message: "Insufficient Balance", status: .error)
                         
                     case .piggyBankFull:
-                        toast = ToastMessage(message: "Piggy Bank Full", status: .error)
+                        toast = ToastMessage(message: "Piggy Bank Full", status: .success)
                         
                     case .deposited(let amount):
                         let value = amount.formatted(.number.precision(.fractionLength(2)))
@@ -129,7 +140,7 @@ struct DetailView: View {
     }
     
     // MARK: 图片区域
-    var imageSection: some View {
+    private var imageSection: some View {
         TabView {
             // 第一页：存钱罐
             // 存钱罐贴纸
@@ -149,7 +160,8 @@ struct DetailView: View {
     }
     
     // MARK: 当前余额
-    func balanceSection(balance: Double) -> some View {
+    
+    private func balanceSection(balance: Double) -> some View {
         VStack(spacing: 10) {
             Text("Current Balance")
                 .font(.caption)
@@ -157,7 +169,7 @@ struct DetailView: View {
                 .foregroundStyle(.secondary)
                 .tracking(1.2)
             
-            Text("\(Currency.currencySymbol) \(balance.formattedWithTwoDecimalPlaces())")
+            Text(verbatim: "\(Currency.currencySymbol) \(balance.formattedWithTwoDecimalPlaces())")
                 .font(.system(size: 38, weight: .bold, design: .rounded))
                 .contentTransition(.numericText(value: balance))
                 .minimumScaleFactor(0.7)
@@ -167,22 +179,134 @@ struct DetailView: View {
     }
     
     // MARK: 存钱进度
-    var progressSection: some View {
-        Text(verbatim: "存钱进度")
+    @ViewBuilder
+    private var progressSection: some View {
+        if let target = piggyBankItem.piggyBank.effectiveTargetAmount,
+           target > 0,
+           let progress = piggyBankItem.progress {
+            VStack(alignment: .leading, spacing: 18) {
+                
+                HStack {
+                    Text("Saving Progress")
+                        .font(.headline)
+                    
+                    Spacer()
+                    
+                    Text(
+                        progress.formatted(
+                            .percent.precision(.fractionLength(0...1))
+                        )
+                    )
+                        .font(.title2)
+                        .fontWeight(.bold)
+                        .foregroundStyle(AppColor.appColor)
+                }
+                
+                ProgressView(value: progress)
+                    .tint(AppColor.appColor)
+                    .scaleEffect(x: 1, y: 1.5, anchor: .center)
+                
+                HStack {
+                    
+                    VStack(alignment: .leading, spacing: 5) {
+                        
+                        Text("Saved")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        
+                        Text(
+                            Currency.currencySymbol + " "
+                            + piggyBankItem.statistics.currentBalance
+                                .formattedWithTwoDecimalPlaces()
+                        )
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                    }
+                    
+                    Spacer()
+                    
+                    VStack(alignment: .trailing, spacing: 5) {
+                        
+                        Text("Target")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        
+                        Text(
+                            Currency.currencySymbol + " "
+                            + target.formattedWithTwoDecimalPlaces()
+                        )
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                    }
+                }
+                
+                Divider()
+                
+                HStack {
+                    
+                    // 如果完成目标金额，显示“目标已达成”和完成时间
+                    if piggyBankItem.progress != 1 {
+                        
+                        Label(
+                            "Goal Completed",
+                            systemImage: "checkmark.circle.fill"
+                        )
+                        .foregroundStyle(.green)
+                        
+                        Spacer()
+                        
+                        // 如果有完成日期，显示完成日期
+                        if let completionDate = piggyBankItem.piggyBank.optionalCompletionDate {
+                            VStack(alignment: .trailing, spacing: 5) {
+                                Text("Target")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                
+                                Text(
+                                    Currency.currencySymbol + " "
+                                    + target.formattedWithTwoDecimalPlaces()
+                                )
+                                .font(.subheadline)
+                                .fontWeight(.semibold)
+                            }
+                        }
+                        
+                    } else {
+                        
+                        Text("Remaining")
+                            .foregroundStyle(.secondary)
+                        
+                        Spacer()
+                        
+                        Text(
+                            Currency.currencySymbol + " "
+                            + (piggyBankItem.piggyBank.remainingAmount ?? 0)
+                                .formattedWithTwoDecimalPlaces()
+                        )
+                        .fontWeight(.semibold)
+                    }
+                }
+                .font(.subheadline)
+            }
+            .padding(20)
+            .background(Color("defaultBackground"))
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+        }
     }
     
     // MARK: 存钱概览
-    var statisticsSection: some View {
+    private var statisticsSection: some View {
         Text(verbatim: "存钱概览")
+        
     }
     
     // MARK: 定期存款
-    var fixedDepositSection: some View {
+    private var fixedDepositSection: some View {
         Text(verbatim: "定期存款")
     }
     
     // MARK: 底部 Bar
-    var bottomBar: some View {
+    private var bottomBar: some View {
         // 底部 TabView
         HStack(spacing: 12) {
             // 存取记录页面

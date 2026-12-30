@@ -213,7 +213,7 @@ struct HomeView: View {
                 Text("Piggy Bank")
                     .foregroundStyle(AppColor.gray)
                 
-                Text("\(totalCount)")
+                Text(verbatim: "\(totalCount)")
                     .fontWeight(.semibold)
                 
                 Spacer(minLength: 12)
@@ -288,7 +288,7 @@ struct HomeView: View {
                             }, label: {
                                 HStack {
                                     Text(LocalizedStringKey(tab.title))
-                                    Text("\(count)")
+                                    Text(verbatim: "\(count)")
                                 }
                                 .font(.footnote)
                                 .foregroundStyle(isSelected ? .defaultBackground : .inverseBackground)

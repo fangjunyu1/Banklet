@@ -182,7 +182,7 @@ struct AccessTimesView: View {
                         .foregroundStyle(Color.gray)
                     HStack {
                         Text(Currency.currencySymbol)
-                        Text("\(piggyBank.totalDeposited.formatted())")
+                        Text(verbatim: "\(piggyBank.totalDeposited.formatted())")
                     }
                     .font(.title3)
                     .fontWeight(.bold)
@@ -204,7 +204,7 @@ struct AccessTimesView: View {
                     
                     HStack {
                         Text(Currency.currencySymbol)
-                        Text("\(piggyBank.totalWithdrawn.formatted())")
+                        Text(verbatim: "\(piggyBank.totalWithdrawn.formatted())")
                     }
                     .font(.title3)
                     .fontWeight(.bold)
@@ -373,11 +373,11 @@ struct AccessTimesView: View {
             // 3、存钱罐金额
             Group {
                 if record.amount == 0 {
-                    Text("0")
+                    Text(verbatim: "0")
                 } else if record.saveMoney {
-                    Text("+ \(record.amount.formatted())")
+                    Text(verbatim: "+ \(record.amount.formatted())")
                 } else {
-                    Text(" - \(abs(record.amount).formatted())")
+                    Text(verbatim: " - \(abs(record.amount).formatted())")
                 }
             }
             .fontWeight(.medium)
@@ -390,7 +390,7 @@ struct AccessTimesView: View {
     private func title(for type: AccessTimesType) -> Text {
         switch type {
         case .all:
-            Text("all") + Text(" \(piggyBank.records?.count ?? 0)")
+            Text("all") + Text(verbatim: " \(piggyBank.records?.count ?? 0)")
         case .deposit:
             Text("Deposit")
         case .withdraw:

@@ -189,8 +189,8 @@ struct TradeView: View {
             HStack {
                 Text("Current Balance")
                 HStack(spacing: 0) {
-                    Text("\(Currency.currencySymbol)")
-                    Text("\(piggyBankItem.statistics.currentBalance.formattedWithTwoDecimalPlaces())")
+                    Text(verbatim: "\(Currency.currencySymbol)")
+                    Text(verbatim: "\(piggyBankItem.statistics.currentBalance.formattedWithTwoDecimalPlaces())")
                 }
                 if status == .withdraw
                     && piggyBankItem.statistics.currentBalance > 0 {
@@ -212,7 +212,7 @@ struct TradeView: View {
                     Button(action: {
                         amount = num
                     }, label: {
-                        Text("\(Int(num))")
+                        Text(verbatim: "\(Int(num))")
                             .font(.footnote)
                             .fontWeight(.medium)
                             .frame(width: 60, height: 30)
@@ -298,7 +298,7 @@ struct PreviewTradeView: View {
                 )
             } else {
                 ContentUnavailableView(
-                    "暂无存钱罐",
+                    "No piggy bank?",
                     systemImage: "tray"
                 )
             }

@@ -1,28 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    " - %@" : {
-
-    },
-    " %lld" : {
-
-    },
-    "%@" : {
-
-    },
-    "%@ %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@"
-          }
-        }
-      }
-    },
-    "%lld" : {
-
-    },
     "%lld Day" : {
       "comment" : "某某日",
       "extractionState" : "manual",
@@ -34,12 +12,6 @@
           }
         }
       }
-    },
-    "+ %@" : {
-
-    },
-    "0" : {
-
     },
     "A lifetime membership is a one-time purchase that is valid indefinitely and requires no renewal." : {
       "comment" : "永久会员一次购买，永久有效，无需续费。",
@@ -36669,6 +36641,17 @@
         }
       }
     },
+    "Goal Completed" : {
+      "comment" : "目标已达成",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目标已达成"
+          }
+        }
+      }
+    },
     "Guaranteed Month" : {
       "comment" : "保障月份",
       "extractionState" : "manual",
@@ -72140,6 +72123,18 @@
         }
       }
     },
+    "Saved" : {
+      "comment" : "已存入",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已存入"
+          }
+        }
+      }
+    },
     "Saving every dream" : {
       "comment" : "储蓄每一个梦想",
       "extractionState" : "manual",
@@ -72506,7 +72501,7 @@
         }
       }
     },
-    "Saving progress" : {
+    "Saving Progress" : {
       "comment" : "存钱进度",
       "extractionState" : "manual",
       "localizations" : {
@@ -96553,9 +96548,6 @@
           }
         }
       }
-    },
-    "暂无存钱罐" : {
-
     }
   },
   "version" : "1.0"

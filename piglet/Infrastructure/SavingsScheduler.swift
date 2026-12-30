@@ -126,7 +126,7 @@ struct SavingsScheduler {
                     print("自动存款失败：存款金额已满")
                     break
                     
-                case .deposited(let actualAmount):
+                case .deposited(_):
                     print("自动存款失败：当前为取出金额")
                     break
                 }
@@ -134,16 +134,22 @@ struct SavingsScheduler {
                 // 7. 检查是否达到目标金额
                 if let targetAmount = piggyBank.optionalTargetAmount,
                    currentBalance >= targetAmount {
-                    
-                    piggyBank.optionalCompletionDate = scheduledDate
-                    piggyBank.isFixedDeposit = false
-                    
+
+                    // 如果尚未记录完成日期，则更新完成日期
+                    if piggyBank.optionalCompletionDate == nil {
+                        piggyBank.optionalCompletionDate = scheduledDate
+                        print("存钱罐 \(piggyBank.name) 已达到目标，更新完成日期")
+                    }
+
+                    // 关闭定期存款
+                    if piggyBank.isFixedDeposit {
+                        piggyBank.isFixedDeposit = false
+                        print("存钱罐 \(piggyBank.name) 已达到目标，关闭自动存款")
+                    }
+
                     hasChanges = true
-                    
-                    print("存钱罐 \(piggyBank.name) 已达到目标，关闭自动存款")
                     break
                 }
-                
                 
                 // 8. 计算下一次存款时间
                 guard let nextDate = piggyBank.calculateNextDepositDate(
