@@ -27,7 +27,6 @@ struct DetailView: View {
     
     @State private var tradeStatus:TradeType? = nil
     @State private var toast: ToastMessage?
-    @State private var displayedBalance: Double?    // 显示金额
     
     // 当前存钱罐
     var piggyBankItem: PiggyBankItem
@@ -65,7 +64,7 @@ struct DetailView: View {
                 imageSection
                 VStack {
                     // 当前余额
-                    balanceSection(balance: displayedBalance ?? piggyBankItem.statistics.currentBalance)
+                    balanceSection(balance: piggyBankItem.statistics.currentBalance)
                     // 存钱进度
                     progressSection
                     // 存钱概览
@@ -97,14 +96,7 @@ struct DetailView: View {
         
         // MARK: 存取金额弹窗
         
-        .sheet(item: $tradeStatus, onDismiss: {
-            let newBalance = piggyBankItem.piggyBank.calculateStatistics().currentBalance
-            
-            withAnimation(.easeInOut(duration: 0.5)) {
-                displayedBalance = newBalance
-            }
-            
-        }) { status in
+        .sheet(item: $tradeStatus) { status in
             NavigationStack {
                 // 存取视图
                 TradeView(piggyBankItem: piggyBankItem, status: status) { result in
@@ -171,11 +163,6 @@ struct DetailView: View {
                 .minimumScaleFactor(0.7)
                 .lineLimit(1)
                 .animation(.easeInOut(duration: 0.5), value: balance)
-        }
-        .onAppear {
-            if displayedBalance == nil {
-                displayedBalance = piggyBankItem.piggyBank.currentBalance
-            }
         }
     }
     

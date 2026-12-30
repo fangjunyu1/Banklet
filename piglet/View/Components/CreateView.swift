@@ -456,7 +456,7 @@ struct CreateView: View {
     }
     
     // MARK: 根据存入类型返回存入时间字符串
-    private func ReturnsStoredTimed(
+    private func formattedDepositTime(
         type: FixedDepositEnum,
         time: Date,
         weekday: Int,
@@ -465,12 +465,9 @@ struct CreateView: View {
         
         // 计算星期名称
         let symbols = Calendar.current.weekdaySymbols
-        var weekdayString: String = ""
-        if (1...7).contains(weekday) {
-            weekdayString = symbols[weekday - 1]
-        } else {
-            weekdayString = ""
-        }
+        let weekdayString = (1...7).contains(weekday)
+            ? symbols[weekday - 1]
+            : ""
         
         let timeString = switch type {
         case .Daily:
@@ -545,7 +542,7 @@ struct CreateView: View {
                 // 根据定期类型显示对应位置
                 CreateSettingRow(
                     title: "Deposit time",
-                    value: LocalizedStringKey(ReturnsStoredTimed(type:  FixedDepositEnum(rawValue: piggyBank.fixedDepositType) ?? FixedDepositEnum.Daily, time: piggyBank.fixedDepositTime, weekday: piggyBank.fixedDepositWeekday, day: piggyBank.fixedDepositDay))
+                    value: formattedDepositTime(type:  FixedDepositEnum(rawValue: piggyBank.fixedDepositType) ?? FixedDepositEnum.Daily, time: piggyBank.fixedDepositTime, weekday: piggyBank.fixedDepositWeekday, day: piggyBank.fixedDepositDay)
                 ) {
                     // 点击并弹出每天选择 Sheet
                     activePicker = calculateActivePicker(type: FixedDepositEnum(rawValue: piggyBank.fixedDepositType) ?? FixedDepositEnum.Daily)
@@ -582,11 +579,10 @@ struct CreateView: View {
             // 如果开启截止日期，显示截止日期字段
             CreateSettingRow(
                 title: "Expiration",
-                value: LocalizedStringKey(
-                    piggyBank.optionalExpirationDate?.formatted(
-                        date: .abbreviated,
-                        time: .omitted
-                    ) ?? "Year / Month / Day")
+                value: piggyBank.optionalExpirationDate?.formatted(
+                    date: .abbreviated,
+                    time: .omitted
+                ) ?? String(localized: "Year / Month / Day")
             ) {
                 // 点击并弹出每周选择 Sheet
                 activePicker = .expiration
@@ -609,22 +605,6 @@ struct CreateView: View {
             
             Text(verbatim: value)
                 .modifier(FootInfoModifier())
-        }
-    }
-    
-    // MARK: 定期存款类型转换方法 -> 返回定期存款类型
-    private func recurringTypeName(_ rawValue: String) -> String {
-        switch FixedDepositEnum(rawValue: rawValue) {
-        case .Daily:
-            return String(localized: "Daily")
-        case .Weekly:
-            return String(localized: "Weekly")
-        case .Monthly:
-            return String(localized: "Monthly")
-        case .Yearly:
-            return String(localized: "Yearly")
-        case .none:
-            return ""
         }
     }
     
@@ -651,7 +631,7 @@ struct CreateView: View {
                 // 定期存款
                 infoRow(
                     title: "Recurring",
-                    value: recurringTypeName(piggyBank.fixedDepositType)
+                    value: type.localizedName
                 )
                 
                 Divider()
@@ -660,7 +640,7 @@ struct CreateView: View {
                 // 存入时间
                 infoRow(
                     title: "Deposit time",
-                    value: ReturnsStoredTimed(type:  type, time: piggyBank.fixedDepositTime, weekday: piggyBank.fixedDepositWeekday, day: piggyBank.fixedDepositDay)
+                    value: formattedDepositTime(type:  type, time: piggyBank.fixedDepositTime, weekday: piggyBank.fixedDepositWeekday, day: piggyBank.fixedDepositDay)
                 )
                 
                 Divider()
@@ -805,21 +785,22 @@ struct CreateView: View {
             let calendar = Calendar.current
             let now = Date()
             
-            let in1Year = calendar.date(
+            let defaultDate = calendar.date(
                 byAdding: .year,
                 value: 1,
                 to: now
-            )
+            ) ?? now
             
             DatePicker(
                 selection: Binding(
                     get: {
-                        piggyBank.optionalExpirationDate ?? in1Year!
+                        piggyBank.optionalExpirationDate ?? defaultDate
                     },
                     set: {
                         piggyBank.optionalExpirationDate = $0
                     }
                 ),
+                in: Date()...,
                 displayedComponents: .date
             ) {
                 Text(verbatim: "Expiration")
@@ -878,7 +859,7 @@ struct CreateFootNoteView: View{
 // 统一处理标题、当前值和点击事件
 struct CreateSettingRow: View {
     let title: LocalizedStringKey
-    let value: LocalizedStringKey
+    let value: String
     let action: () -> Void
     
     var body: some View {

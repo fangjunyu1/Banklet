@@ -107,6 +107,21 @@ enum FixedDepositEnum: String, CaseIterable, Identifiable {
     case Yearly
 }
 
+extension FixedDepositEnum {
+    var localizedName: String {
+        switch self {
+        case .Daily:
+            String(localized: "Daily")
+        case .Weekly:
+            String(localized: "Weekly")
+        case .Monthly:
+            String(localized: "Monthly")
+        case .Yearly:
+            String(localized: "Yearly")
+        }
+    }
+}
+
 enum PiggyBankType: String, CaseIterable, Identifiable {
     var id: String {
         self.rawValue
