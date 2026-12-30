@@ -15,9 +15,11 @@ extension PiggyBank {
     var currentBalance: Double {
         guard let records else { return 0 }
         
-        return records.reduce(0.0) {
+        let balance = records.reduce(0.0) {
             $0 + ($1.saveMoney ? $1.amount : -$1.amount)
         }
+        
+        return abs(balance) < 0.005 ? 0 : balance
     }
     
     // MARK: 当前余额
@@ -210,6 +212,11 @@ extension PiggyBank {
                 result.totalWithdrawn += record.amount
                 result.currentBalance -= record.amount
             }
+        }
+        
+        // 修复浮点数精度问题
+        if abs(result.currentBalance) < 0.005 {
+            result.currentBalance = 0
         }
         
         return result
