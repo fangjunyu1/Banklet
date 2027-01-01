@@ -14,7 +14,7 @@ enum AppColor {
     static let inverseBackground = Color("inverseBackground")
     
     // 绿色
-    static let green = Color(hex: "53ad43")  // 绿色，之前颜色为 Color("green")
+    static let green = Color(hex: "10AE4B")  // 绿色，之前颜色为 Color("green")
     
     // 灰色
     static let gray = Color("gray")

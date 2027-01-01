@@ -195,7 +195,7 @@ struct HomeView: View {
             containerWidth = newWidth
         }
         .sheet(item: $selectedDeleteItem) { item in
-            HomeDeleteSheet(
+            DeleteSheet(
                 toast: $toastMessage,
                 item: $selectedDeleteItem)
             .presentationDetents([.height(300), .height(350)])
@@ -603,7 +603,7 @@ struct HomeView: View {
 
 
 // 删除存钱罐视图
-private struct HomeDeleteSheet: View {
+private struct DeleteSheet: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.modelContext) var context
     @Binding var toast: ToastMessage?

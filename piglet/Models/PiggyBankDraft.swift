@@ -42,7 +42,7 @@ struct PiggyBankDraft {
         self.isFixedDeposit = model.isFixedDeposit
         self.fixedDepositType = model.fixedDepositType
         self.fixedDepositAmount = model.fixedDepositAmount
-        self.nextDepositDate = model.nextDepositDate
+        self.nextDepositDate = model.nextDepositDate ?? Date()
         self.fixedDepositWeekday = model.fixedDepositWeekday
         self.fixedDepositDay = model.fixedDepositDay
         self.fixedDepositTime = model.fixedDepositTime

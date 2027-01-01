@@ -20,7 +20,6 @@ enum AccessStatus {
 extension PiggyBank {
     
     // 存款
-    @MainActor
     func deposit(
         amount: Double,
         context: ModelContext,
@@ -94,7 +93,6 @@ extension PiggyBank {
     }
     
     // 取款
-    @MainActor
     func withdraw(
         amount: Double,
         context: ModelContext,

@@ -203,14 +203,23 @@ extension PiggyBank {
         
         result.recordCount = records.count
         
+        // 遍历存取记录
         for record in records {
-            
+            // 如果是存入金额
             if record.saveMoney {
+                // 新增累计存款
                 result.totalDeposited += record.amount
+                // 更新当前余额
                 result.currentBalance += record.amount
+                // 更新存入金额次数
+                result.depositCount += 1
             } else {
+                // 新增累计存款
                 result.totalWithdrawn += record.amount
+                // 更新当前余额
                 result.currentBalance -= record.amount
+                // 更新取出金额次数
+                result.withdrawalCount += 1
             }
         }
         
@@ -232,6 +241,10 @@ struct PiggyBankStatistics {
     var totalWithdrawn: Double = 0
     // 存取记录次数
     var recordCount: Int = 0
+    // 存入记录次数
+    var depositCount: Int = 0
+    // 取出记录次数
+    var withdrawalCount: Int = 0
 }
 
 

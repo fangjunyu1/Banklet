@@ -12,6 +12,9 @@ import WatchConnectivity
 @main
 struct pigletApp: App {
     @Environment(\.scenePhase) var scenePhase
+    
+    @State private var hasProcessedAutoDeposits = false
+    
     @State private var iapManager: IAPManager = IAPManager.shared   // AppStore 内购代码
     @State private var appStorage: AppStorageManager = AppStorageManager.shared // 集中管理 AppStorage
     @State private var modelConfigManager: ModelConfigManager = ModelConfigManager.shared   // ModelConfiguration 配置
@@ -21,6 +24,12 @@ struct pigletApp: App {
     
     @MainActor
     private func processAutoDeposits() {
+        // 防止同一个 App 生命周期内重复执行。
+        guard !hasProcessedAutoDeposits else {
+            return
+        }
+        // 防止重复执行
+        hasProcessedAutoDeposits = true
         do {
             try SavingsScheduler.processAutoDeposits(
                 context: modelContainerManager.context
@@ -29,6 +38,7 @@ struct pigletApp: App {
             print("自动存款处理失败：\(error)")
         }
     }
+    
     
     var body: some Scene {
         WindowGroup {
@@ -47,17 +57,12 @@ struct pigletApp: App {
                     // 加载内购信息
                     await iapManager.loadProduct() // 加载产品信息
                     await iapManager.handleTransactions()   // 加载内购交易更新
+                    
+                    // 检查定期存款
+                    await processAutoDeposits()
                 }
                 .task(id: appStorage.avatarUpdatedUUID) {   // 更新头像 ID 后，刷新视图以获取最新头像
                     await avatarImage.loadAvatar(appStorage: appStorage)    // 加载用户头像
-                }
-                // 检查存钱罐的定期存款逻辑
-                .onChange(of: scenePhase) { _, newValue in
-                    // 如果应用为活跃状态
-                    if newValue == .active {
-                        print("检查定期存款逻辑")
-                        processAutoDeposits()
-                    }
                 }
         }
         .environment(sound) // 加载音乐环境

@@ -34,10 +34,6 @@ struct DetailView: View {
     // 删除存钱罐闭包
     let onDelete: () -> Void
     
-    private var records: [SavingsRecord] {
-        piggyBankItem.piggyBank.records ?? []
-    }
-    
     // 调用评分弹窗
     private func requestAppReview() {
         print("尝试调用评分弹窗")
@@ -69,18 +65,7 @@ struct DetailView: View {
                     progressSection
                     // 存钱概览
                     statisticsSection
-                    
                     // 定期存款
-#if DEBUG
-                    // 测试环境下执行的代码
-                    fixedDepositSection
-#else
-                    // 发布环境下执行的代码（可选）
-                    if piggyBank.isFixedDeposit {
-                        fixedDepositSection
-                    }
-#endif
-                    
                     fixedDepositSection
                 }
                 .padding(.horizontal, 20)
@@ -185,35 +170,35 @@ struct DetailView: View {
            target > 0,
            let progress = piggyBankItem.progress {
             VStack(alignment: .leading, spacing: 18) {
-                
+                // 存钱进度
                 HStack {
                     Text("Saving Progress")
                         .font(.headline)
-                    
                     Spacer()
-                    
                     Text(
                         progress.formatted(
                             .percent.precision(.fractionLength(0...1))
                         )
                     )
-                        .font(.title2)
-                        .fontWeight(.bold)
-                        .foregroundStyle(AppColor.appColor)
+                    .font(.title2)
+                    .fontWeight(.bold)
+                    .foregroundStyle(AppColor.appColor)
                 }
                 
+                // 进度条
                 ProgressView(value: progress)
                     .tint(AppColor.appColor)
                     .scaleEffect(x: 1, y: 1.5, anchor: .center)
                 
+                // 已存入金额 + 目标金额
                 HStack {
-                    
+                    // 已存入金额
                     VStack(alignment: .leading, spacing: 5) {
-                        
+                        // 已存入
                         Text("Saved")
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                        
+                        // 已存入金额
                         Text(
                             Currency.currencySymbol + " "
                             + piggyBankItem.statistics.currentBalance
@@ -222,15 +207,12 @@ struct DetailView: View {
                         .font(.subheadline)
                         .fontWeight(.semibold)
                     }
-                    
                     Spacer()
-                    
+                    // 目标金额
                     VStack(alignment: .trailing, spacing: 5) {
-                        
                         Text("Target")
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                        
                         Text(
                             Currency.currencySymbol + " "
                             + target.formattedWithTwoDecimalPlaces()
@@ -242,42 +224,37 @@ struct DetailView: View {
                 
                 Divider()
                 
+                // 完成日期
                 HStack {
-                    
                     // 如果完成目标金额，显示“目标已达成”和完成时间
-                    if piggyBankItem.progress != 1 {
-                        
-                        Label(
-                            "Goal Completed",
-                            systemImage: "checkmark.circle.fill"
-                        )
-                        .foregroundStyle(.green)
-                        
-                        Spacer()
-                        
-                        // 如果有完成日期，显示完成日期
-                        if let completionDate = piggyBankItem.piggyBank.optionalCompletionDate {
-                            VStack(alignment: .trailing, spacing: 5) {
-                                Text("Target")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                    if piggyBankItem.progress == 1,
+                       let completionDate = piggyBankItem.piggyBank.optionalCompletionDate {
+                        HStack(spacing: 10) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.title3)
+                                .foregroundStyle(.green)
+                            
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Goal Achieved")
+                                    .font(.subheadline)
+                                    .fontWeight(.semibold)
                                 
                                 Text(
-                                    Currency.currencySymbol + " "
-                                    + target.formattedWithTwoDecimalPlaces()
+                                    completionDate.formatted(
+                                        date: .abbreviated,
+                                        time: .omitted
+                                    )
                                 )
-                                .font(.subheadline)
-                                .fontWeight(.semibold)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
                             }
+                            Spacer()
                         }
-                        
                     } else {
-                        
+                        // 否则，显示距离目标金额
                         Text("Remaining")
                             .foregroundStyle(.secondary)
-                        
                         Spacer()
-                        
                         Text(
                             Currency.currencySymbol + " "
                             + (piggyBankItem.piggyBank.remainingAmount ?? 0)
@@ -290,19 +267,144 @@ struct DetailView: View {
             }
             .padding(20)
             .background(Color("defaultBackground"))
-            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .cornerRadius(20)
         }
     }
     
     // MARK: 存钱概览
     private var statisticsSection: some View {
-        Text(verbatim: "存钱概览")
-        
+        VStack(alignment: .leading, spacing: 10) {
+            // 概览
+            Text("Overview")
+                .font(.headline)
+                .padding(.leading, 8)
+            LazyVGrid(
+                columns: [
+                    GridItem(.flexible()),
+                    GridItem(.flexible())
+                ],
+                spacing: 12
+            ) {
+                // 创建日期
+                overviewItem(
+                    title: "Created",
+                    value: piggyBankItem.piggyBank.creationDate.formatted(
+                        date: .abbreviated, time: .omitted
+                    ),
+                    icon: "calendar"
+                )
+                // 存入金额次数
+                overviewItem(
+                    title: "Deposits",
+                    value: "\(piggyBankItem.statistics.depositCount)",
+                    icon: "arrow.down.left"
+                )
+                // 取出金额次数
+                overviewItem(
+                    title: "Withdrawals",
+                    value: "\(piggyBankItem.statistics.withdrawalCount)",
+                    icon: "arrow.up.right"
+                )
+                // 如果有截止日期，显示截止日期
+                // 否则，显示存取次数
+                if let expirationDate = piggyBankItem.piggyBank.optionalExpirationDate {
+                    overviewItem(
+                        title: "Deadline",
+                        value: expirationDate.formatted(
+                            date: .abbreviated, time: .omitted
+                        ),
+                        icon: "calendar.badge.clock"
+                    )
+                } else {
+                    overviewItem(
+                        title: "Transactions",
+                        value: "\(piggyBankItem.statistics.recordCount)",
+                        icon: "list.bullet.rectangle"
+                    )
+                }
+            }
+        }
+        .padding(.vertical, 6)
     }
     
-    // MARK: 定期存款
+    // MARK: - 概况信息单元格
+    
+    private func overviewItem(
+        title: String,
+        value: String,
+        icon: String
+    ) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.title3)
+                .foregroundStyle(AppColor.appColor)
+                .frame(width: 36, height: 36)
+                .background(
+                    AppColor.appColor.opacity(0.1),
+                    in: RoundedRectangle(cornerRadius: 10)
+                )
+            VStack(alignment: .leading, spacing: 4) {
+                Text(LocalizedStringKey(title))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .frame(height: 16)
+                Text(value)
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .frame(height: 16)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color("defaultBackground"))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+    }
+    
+    // MARK: - 定期存款
+    @ViewBuilder
     private var fixedDepositSection: some View {
-        Text(verbatim: "定期存款")
+        if piggyBankItem.piggyBank.isFixedDeposit,
+           let nextDate =  piggyBankItem.piggyBank.nextDepositDate {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack {
+                    Text("Recurring Savings")
+                        .font(.headline)
+                    Spacer()
+                    Image(systemName: "repeat.circle.fill")
+                        .foregroundStyle(AppColor.appColor)
+                        .font(.title2)
+                }
+                HStack {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text("Deposit Amount")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Text(piggyBankItem.piggyBank.fixedDepositAmountText)
+                            .font(.title3)
+                            .fontWeight(.bold)
+                    }
+                    Spacer()
+                    VStack(alignment: .trailing, spacing: 5) {
+                        Text("Next Deposit")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Text(
+                            nextDate.formatted(
+                                date: .abbreviated, time: .omitted
+                            )
+                        )
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                    }
+                }
+            }
+            .padding(20)
+            .background(Color("defaultBackground"))
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+        }
     }
     
     // MARK: 底部 Bar

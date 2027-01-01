@@ -79,7 +79,9 @@ struct CreateView: View {
         // 检查定期存款
         if piggyBank.isFixedDeposit {
             // 如果存钱罐的定期存款金额小于 0
-            guard piggyBank.fixedDepositAmount > 0 else {
+            guard piggyBank.fixedDepositAmount.isFinite,
+                  piggyBank.fixedDepositAmount > 0
+            else {
                 toast = ToastMessage(
                     message: "Enter a valid amount per deposit.",
                     status: .error
@@ -625,7 +627,9 @@ struct CreateView: View {
             }
             
             // 存钱罐定期存款
-            if piggyBank.isFixedDeposit, let type = FixedDepositEnum(rawValue: piggyBank.fixedDepositType) {
+            if piggyBank.isFixedDeposit,
+                let type = FixedDepositEnum(rawValue: piggyBank.fixedDepositType),
+               let nextDate = piggyBank.nextDepositDate {
                 Divider()
                     .padding(.horizontal, 10)
                 // 定期存款
@@ -658,7 +662,7 @@ struct CreateView: View {
                 // 下一次存入时间（触发时间）
                 infoRow(
                     title: "Trigger time",
-                    value: piggyBank.nextDepositDate.formatted(
+                    value: nextDate.formatted(
                         date: .abbreviated,
                         time: .omitted
                     )

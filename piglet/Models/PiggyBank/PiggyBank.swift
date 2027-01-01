@@ -25,12 +25,13 @@ class PiggyBank {
     
     var creationDate: Date = Date()    // 创建日期
     
-    // 新字段，数据版本 2
+    // 新字段，数据版本 1
     var optionalExpirationDate: Date? = nil // 使用截止日期
+    
     var isFixedDeposit: Bool = false  // 定期存款
     var fixedDepositType: String = FixedDepositEnum.Daily.rawValue   //  定期存款类型
     var fixedDepositAmount: Double = 0.0    // 定期存款金额
-    var nextDepositDate: Date = Date()  // 最近一次定期存款日期
+    var nextDepositDate: Date? = nil  // 最近一次定期存款日期
     var fixedDepositWeekday: Int = 1    // 定期存款-周几（1表示日，1表示一，范围1-7）
     var fixedDepositDay: Int = 1     // 定期存款-每月（1-31）
     var fixedDepositTime: Date = Date() // 定期存款-每天时分、每年月日
@@ -65,7 +66,7 @@ class PiggyBank {
         isFixedDeposit:Bool = false,    // 启用定期存款
         fixedDepositType:FixedDepositEnum = FixedDepositEnum.Daily,  // 定期存款类型
         fixedDepositAmount: Double = 0.0,   // 定期存款金额
-        nextDepositDate: Date = Date(),     // 下一次定期存款时间
+        nextDepositDate: Date? = nil,     // 下一次定期存款时间
         fixedDepositWeekday: Int = 1,   // 定期存款-周（1-7）
         fixedDepositDay: Int = 1,   // 定期存款-日（1-31）
         fixedDepositTime: Date = Date(),    // 定期存款-每天/每年

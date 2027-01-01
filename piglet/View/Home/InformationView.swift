@@ -38,7 +38,7 @@ struct InformationView: View {
                 }
                 // 存钱罐信息列表 - 定期存款
                 VStack(alignment: .leading) {
-                    Footnote(text: "Fixed deposit")
+                    Footnote(text: "Recurring Savings")
                    InformationList2(piggyBank:piggyBank,draft: $draft,isEdit:isEdit,isFocused: $isFocused)
                 }
                 
@@ -50,7 +50,7 @@ struct InformationView: View {
                 // 存钱罐信息列表 - 存钱次数
                 if (piggyBank.records != nil) {
                     VStack(alignment: .leading) {
-                        Footnote(text: "Tx Count")
+                        Footnote(text: "Transactions")
                         // 存钱罐信息列表
                         InformationList4(piggyBank: piggyBank, draft: $draft,isEdit:isEdit)
                     }
@@ -181,7 +181,7 @@ private struct InformationList2: View {
     @State private var isPickerDate: Bool = false
     var body: some View {
         VStack(spacing: 2) {
-            MoreInformationList(name: "Fixed deposit",number: .toggle($draft.isFixedDeposit),isEdit:isEdit)
+            MoreInformationList(name: "Recurring Savings",number: .toggle($draft.isFixedDeposit),isEdit:isEdit)
             // 定期存款类型
             if draft.isFixedDeposit {
                 Divider()
@@ -299,7 +299,7 @@ private struct InformationList4: View {
     var body: some View {
         VStack(spacing: 2) {
             // 存取次数
-            MoreInformationList(name: "Tx Count",number: .record(Double(piggyBank.records?.count ?? 0)), isEdit: isEdit)
+            MoreInformationList(name: "Transactions",number: .record(Double(piggyBank.records?.count ?? 0)), isEdit: isEdit)
         }
         .padding(.vertical,5)
         .padding(.horizontal, 10)
