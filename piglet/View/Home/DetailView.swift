@@ -62,7 +62,7 @@ struct DetailView: View {
                     // 当前余额
                     balanceSection(balance: piggyBankItem.statistics.currentBalance)
                     // 存钱进度
-                    progressSection
+                    progressSection(balance: piggyBankItem.statistics.currentBalance)
                     // 存钱概览
                     statisticsSection
                     // 定期存款
@@ -165,7 +165,7 @@ struct DetailView: View {
     
     // MARK: 存钱进度
     @ViewBuilder
-    private var progressSection: some View {
+    private func progressSection(balance: Double) -> some View {
         if let target = piggyBankItem.piggyBank.effectiveTargetAmount,
            target > 0,
            let progress = piggyBankItem.progress {
@@ -189,6 +189,7 @@ struct DetailView: View {
                 ProgressView(value: progress)
                     .tint(AppColor.appColor)
                     .scaleEffect(x: 1, y: 1.5, anchor: .center)
+                    .animation(.easeIn(duration: 1), value: balance)
                 
                 // 已存入金额 + 目标金额
                 HStack {
